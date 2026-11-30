@@ -1,81 +1,125 @@
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="La météo du cœur : un espace pour mieux comprendre ses émotions et cultiver ses relations.">
+
+    <meta name="description"
+        content="La météo du cœur : un espace pour mieux comprendre ses émotions et cultiver ses relations.">
 
     <title>La météo du cœur</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
 </head>
 
-<body>
+<body class="home-page">
 
+    <!-- EN-TÊTE -->
     <header class="header">
-        <a href="index.html" class="logo">La météo du cœur</a>
+        <a href="index.html" class="logo">
+            La météo <span>du cœur.</span>
+        </a>
 
         <nav class="navigation">
             <a href="#presentation">Découvrir</a>
-            <a href="connexion.html" class="btn-connexion">Se connecter</a>
+            <a href="connexion.html" class="btn-connexion">
+                Se connecter <span>↗</span>
+            </a>
+            <a href="inscription.html" class="btn-inscription">
+                Créer un compte <span>↗</span>
+            </a>
         </nav>
     </header>
 
+
     <main>
 
+        <!-- SECTION PRINCIPALE -->
         <section class="hero" id="presentation">
 
             <div class="hero-content">
-                <p class="subtitle">Un espace pour soi et pour les autres</p>
 
-                <h1>Apprends à écouter la météo de ton cœur.</h1>
+                <p class="subtitle">
+                    <span class="subtitle-line"></span>
+                    Un espace pour soi et pour les autres
+                </p>
+
+                <h1>
+                    Et si tu prenais
+                    le temps d'écouter
+                    <span>ton cœur ?</span>
+                </h1>
 
                 <p class="hero-description">
                     Comprendre ses émotions, mieux vivre ses relations
                     et prendre soin de soi, un jour après l'autre.
                 </p>
 
-                <div class="hero-buttons">
-                    <a href="inscription.html" class="btn-primary">
-                        Commencer l'aventure
-                    </a>
-
-                    <a href="#en-savoir-plus" class="btn-secondary">
-                        En savoir plus
-                    </a>
-                </div>
             </div>
 
+
             <div class="hero-illustration">
-                <img src="assets/images/illustration-accueil.jpg"
-                     alt="Illustration d'un cœur entouré d'éléments météorologiques">
+
+
+                <div class="illustration-frame">
+                    <img
+                        src="assets/images/illustration-accueil.jpg"
+                        alt="Illustration d'un cœur entouré d'éléments météorologiques"
+                    >
+                </div>
+
             </div>
 
         </section>
 
-        
+
+        <!-- SECTION DE PRESENTATION -->
         <section class="spaces" id="en-savoir-plus">
 
             <div class="spaces-heading">
-                <p class="subtitle">Deux espaces, un même objectif</p>
-                <h2>Un chemin qui te ressemble</h2>
-                <p>Que tu souhaites avancer individuellement ou avec les autres,
-                   trouve l'espace qui correspond à tes besoins.</p>
+
+                <p class="subtitle">
+                    <span class="subtitle-line"></span>
+                    Deux espaces, un même objectif
+                </p>
+
+                <h2>
+                    Un chemin qui
+                    <span>te ressemble.</span>
+                </h2>
+
+                <p>
+                    Que tu souhaites avancer individuellement ou avec les autres,
+                    trouve l'espace qui correspond à tes besoins.
+                </p>
+
             </div>
+
 
             <div class="spaces-container">
 
-                <!-- Espace Solo -->
+                <!-- ESPACE SOLO -->
                 <article class="space-card solo-card">
 
-                    <div class="space-icon">☀️</div>
+                    <div class="space-card-top">
+                        <span class="space-number">POUR SOI</span>
+                        <span class="space-icon">☀</span>
+                    </div>
 
                     <h3>L'espace Solo</h3>
 
-                    <p>Prends le temps de mieux te connaître, de comprendre
-                       tes émotions et de prendre soin de ton bien-être.</p>
+                    <p class="space-description">
+                        Un moment pour te retrouver, mieux te connaître
+                        et apprendre à accueillir tes émotions.
+                    </p>
 
                     <ul>
                         <li>Un journal émotionnel personnel</li>
@@ -84,21 +128,24 @@
                         <li>Un parcours personnel à ton rythme</li>
                     </ul>
 
-                    <a href="inscription.html" class="space-button">
-                        Découvrir l'espace Solo
-                    </a>
 
                 </article>
 
-                <!-- Espace Groupe -->
+
+                <!-- ESPACE GROUPE -->
                 <article class="space-card group-card">
 
-                    <div class="space-icon">🌿</div>
+                    <div class="space-card-top">
+                        <span class="space-number">ENSEMBLE</span>
+                        <span class="space-icon">✳</span>
+                    </div>
 
                     <h3>L'espace Groupe</h3>
 
-                    <p>Partage des expériences, développe ton empathie
-                       et construis des relations plus riches avec les autres.</p>
+                    <p class="space-description">
+                        Un lieu pour partager des expériences,
+                        développer ton empathie et renforcer tes liens.
+                    </p>
 
                     <ul>
                         <li>Un espace privé pour ton groupe</li>
@@ -107,21 +154,26 @@
                         <li>Un accompagnement pour le groupe</li>
                     </ul>
 
-                    <a href="inscription.html" class="space-button">
-                        Découvrir l'espace Groupe
-                    </a>
-
                 </article>
 
             </div>
 
         </section>
 
-
     </main>
 
+
+    <!-- PIED DE PAGE -->
     <footer class="footer">
-        <p>La météo du cœur · Un espace pour grandir ensemble.</p>
+        <a href="index.html" class="footer-logo">
+            La météo du cœur.
+        </a>
+
+        <p>
+            Un espace pour grandir, ensemble et individuellement.
+        </p>
+
+        <span class="footer-decoration">✳</span>
     </footer>
 
 </body>
