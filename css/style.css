@@ -671,6 +671,65 @@ body {
     font-size: 14px;
 }
 
+
+/* PAGE DE CREATION DE GROUPE */
+
+/* Champ de description */
+
+.auth-form .form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #D5D5D0;
+    border-radius: 10px;
+    background-color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+    outline: none;
+}
+
+.auth-form .form-group textarea:focus {
+    border-color: #829486;
+    box-shadow: 0 0 0 3px rgba(130, 148, 134, 0.15);
+}
+
+/* Champ de sélection de l'avatar */
+
+.auth-form .form-group input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px dashed #829486;
+    border-radius: 10px;
+    background-color: #fff;
+    color: #777;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.auth-form .form-group input[type="file"]::file-selector-button {
+    padding: 8px 12px;
+    margin-right: 12px;
+    border: none;
+    border-radius: 7px;
+    background-color: #DCE6DC;
+    color: #53675A;
+    cursor: pointer;
+}
+
+.back-link {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    color: #53675A;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
 /* ==============================
    8. Adaptation mobile
 ================================= */
