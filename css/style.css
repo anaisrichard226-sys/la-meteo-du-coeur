@@ -1,0 +1,308 @@
+
+/* ==============================
+   1. Variables et couleurs
+================================= */
+
+:root {
+    --cream: #F7F3EC;
+    --sage: #DCE6DC;
+    --lavender: #E9DDF0;
+    --pink: #F0D9D8;
+    --dark-green: #829486;
+    --text: #414A43;
+    --white: #FFFFFF;
+}
+
+/* ==============================
+   2. Réinitialisation
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* ==============================
+   3. En-tête et navigation
+================================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+}
+
+.logo {
+    color: var(--dark-green);
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navigation a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.navigation a:hover {
+    color: var(--dark-green);
+}
+
+.btn-connexion {
+    background-color: var(--sage);
+    padding: 10px 22px;
+    border-radius: 25px;
+}
+
+/* ==============================
+   4. Section principale
+================================= */
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    gap: 50px;
+    background:
+        radial-gradient(circle at 85% 20%, var(--lavender), transparent 30%),
+        radial-gradient(circle at 15% 85%, var(--pink), transparent 30%),
+        var(--cream);
+}
+
+.hero-content {
+    flex: 1.2;
+    max-width: 700px;
+}
+
+.hero-illustration {
+    flex: 0.8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-illustration img {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 25px;
+}
+
+.subtitle {
+    color: var(--dark-green);
+    font-weight: bold;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    line-height: 1.15;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.hero-description {
+    font-size: 1.15rem;
+    max-width: 550px;
+    margin-bottom: 35px;
+}
+
+/* ==============================
+   5. Boutons
+================================= */
+
+.hero-buttons {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--dark-green);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background-color: var(--white);
+    color: var(--text);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+    transform: translateY(-3px);
+}
+
+/* ==============================
+   6. Présentation des espaces
+================================= */
+
+.spaces {
+    padding: 90px 10%;
+    text-align: center;
+}
+
+.spaces-heading {
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.spaces-heading h2 {
+    color: var(--text);
+    font-size: 2.3rem;
+    margin-bottom: 15px;
+}
+
+.spaces-heading > p:last-child {
+    font-size: 1.05rem;
+}
+
+.spaces-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.space-card {
+    padding: 40px;
+    border-radius: 25px;
+    text-align: left;
+}
+
+.solo-card {
+    background-color: var(--lavender);
+}
+
+.group-card {
+    background-color: var(--sage);
+}
+
+.space-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.space-card h3 {
+    font-size: 1.7rem;
+    margin-bottom: 15px;
+    color: var(--text);
+}
+
+.space-card > p {
+    margin-bottom: 25px;
+}
+
+.space-card ul {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.space-card li {
+    margin-bottom: 12px;
+}
+
+.space-card li::before {
+    content: "✓";
+    color: var(--dark-green);
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.space-button {
+    display: inline-block;
+    background-color: var(--dark-green);
+    color: var(--white);
+    text-decoration: none;
+    padding: 13px 22px;
+    border-radius: 25px;
+    transition: transform 0.3s;
+}
+
+.space-button:hover {
+    transform: translateY(-3px);
+}
+
+/* ==============================
+   7. Pied de page
+================================= */
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    background-color: var(--sage);
+    font-size: 0.9rem;
+}
+
+/* ==============================
+   8. Adaptation mobile
+================================= */
+
+@media (max-width: 700px) {
+
+    .header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navigation {
+        gap: 18px;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 70px 8%;
+        min-height: 65vh;
+    }
+
+    .hero-illustration img {
+        max-width: 350px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .spaces-container {
+        grid-template-columns: 1fr;
+    }
+
+    .spaces {
+        padding: 60px 8%;
+    }
+
+    .space-card {
+        padding: 30px;
+    }
+}
