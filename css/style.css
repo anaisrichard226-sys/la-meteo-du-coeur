@@ -264,6 +264,156 @@ body {
     font-size: 0.9rem;
 }
 
+
+/* ==============================
+   8. Page de connexion
+================================= */
+
+.auth-page {
+    min-height: 100vh;
+}
+
+.back-home {
+    text-decoration: none;
+    color: var(--text);
+}
+
+.auth-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 75vh;
+    padding: 40px 8%;
+    gap: 50px;
+    align-items: center;
+}
+
+.auth-illustration {
+    background:
+        radial-gradient(circle at 80% 20%, var(--lavender), transparent 40%),
+        radial-gradient(circle at 20% 80%, var(--pink), transparent 40%),
+        var(--sage);
+    border-radius: 30px;
+    padding: 60px;
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+}
+
+.auth-illustration-content h1 {
+    font-size: 2.8rem;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.auth-illustration-content > p:last-of-type {
+    font-size: 1.1rem;
+}
+
+.auth-decoration {
+    font-size: 2.5rem;
+    margin-top: 40px;
+}
+
+.auth-form-section {
+    display: flex;
+    justify-content: center;
+}
+
+.auth-form-container {
+    width: 100%;
+    max-width: 430px;
+}
+
+.auth-form-container h2 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.auth-description {
+    margin-bottom: 35px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input {
+    padding: 15px;
+    border: 1px solid #D5D5D0;
+    border-radius: 12px;
+    background-color: var(--white);
+    font-size: 1rem;
+}
+
+.form-group input:focus {
+    outline: 2px solid var(--dark-green);
+    border-color: transparent;
+}
+
+
+/* Affichage du mot de passe */
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 50px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--dark-green);
+    font-size: 1.2rem;
+}
+
+.forgot-password {
+    display: block;
+    text-align: right;
+    margin-top: 10px;
+    color: var(--dark-green);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+
+.auth-submit {
+    width: 100%;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.signup-link {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.signup-link a {
+    color: var(--dark-green);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+
 /* ==============================
    8. Adaptation mobile
 ================================= */
@@ -304,5 +454,19 @@ body {
 
     .space-card {
         padding: 30px;
+    }
+
+    .auth-container {
+        grid-template-columns: 1fr;
+        padding: 30px 8%;
+    }
+
+    .auth-illustration {
+        min-height: 300px;
+        padding: 35px;
+    }
+
+    .auth-illustration-content h1 {
+        font-size: 2rem;
     }
 }
