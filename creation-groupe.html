@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un groupe - La météo du cœur</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="auth-container">
+        <a href="choix-groupe.html" class="back-link">
+            ← Retour
+        </a>
+
+        <section class="auth-illustration">
+            <a href="index.html" class="auth-logo">La météo du cœur</a>
+
+            <div class="auth-illustration-content">
+                <h1>Un espace à construire ensemble.</h1>
+                <p>
+                    Crée un lieu d'échange et de partage
+                    où chacun pourra trouver sa place.
+                </p>
+            </div>
+        </section>
+
+        <section class="auth-form-container">
+
+            <form class="auth-form">
+
+                <h2>Créer un groupe</h2>
+
+                <p class="auth-subtitle">
+                    Donne vie à ton nouvel espace collectif.
+                </p>
+
+                <div class="form-group">
+                    <label for="group-name">Nom du groupe</label>
+                    <input
+                        type="text"
+                        id="group-name"
+                        name="group-name"
+                        placeholder="Exemple : Notre petit cercle"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="group-description">Description</label>
+                    <textarea
+                        id="group-description"
+                        name="group-description"
+                        placeholder="Présente ton groupe en quelques mots..."
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="group-pseudo">Ton pseudonyme dans le groupe</label>
+                    <input
+                        type="text"
+                        id="group-pseudo"
+                        name="group-pseudo"
+                        placeholder="Comment souhaites-tu apparaître ?"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="group-avatar">Avatar (facultatif)</label>
+                    <input
+                        type="file"
+                        id="group-avatar"
+                        name="group-avatar"
+                        accept="image/*"
+                    >
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Créer mon groupe
+                </button>
+
+                <p class="auth-switch">
+                    Tu souhaites plutôt rejoindre un groupe ?
+                    <a href="rejoindre-groupe.html">Utiliser un code d'invitation</a>
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
