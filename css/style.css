@@ -414,6 +414,217 @@ body {
 }
 
 
+/* PAGE D'INSCRIPTION */
+
+.auth-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #F7F3EC;
+}
+
+/* Partie illustration */
+
+.auth-illustration {
+    width: 45%;
+    padding: 45px;
+    background-color: #DCE6DC;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.auth-logo {
+    color: #53675A;
+    font-size: 22px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-illustration-content {
+    max-width: 430px;
+    margin: auto;
+}
+
+.auth-illustration-content h1 {
+    color: #53675A;
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.auth-illustration-content p {
+    color: #59665C;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* Partie formulaire */
+
+.auth-form-container {
+    width: 55%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 30px;
+}
+
+.auth-form {
+    width: 100%;
+    max-width: 430px;
+}
+
+.auth-form h2 {
+    color: #53675A;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.auth-form .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.auth-form .form-group label {
+    color: #53675A;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.auth-form .form-group input {
+    padding: 13px 15px;
+    border: 1px solid #D5D5D0;
+    border-radius: 10px;
+    background-color: #fff;
+    font-size: 15px;
+    outline: none;
+}
+
+.auth-form .form-group input:focus {
+    border-color: #829486;
+    box-shadow: 0 0 0 3px rgba(130, 148, 134, 0.15);
+}
+
+/* Case à cocher */
+
+.form-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.form-checkbox input {
+    margin-top: 4px;
+    accent-color: #829486;
+}
+
+.form-checkbox label {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Bouton et lien de connexion */
+
+.auth-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background-color: #829486;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.auth-button:hover {
+    background-color: #6D8273;
+}
+
+.auth-switch {
+    margin-top: 25px;
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+}
+
+.auth-switch a {
+    color: #6D8273;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* Adaptation aux petits écrans */
+
+@media (max-width: 700px) {
+    .auth-container {
+        flex-direction: column;
+    }
+
+    .auth-illustration {
+        width: 100%;
+        min-height: 230px;
+        padding: 25px;
+    }
+
+    .auth-illustration-content {
+        margin: 35px 0 10px;
+    }
+
+    .auth-illustration-content h1 {
+        font-size: 30px;
+    }
+
+    .auth-form-container {
+        width: 100%;
+        padding: 35px 25px;
+    }
+
+
+    /* Affichage et masquage des mots de passe */
+
+    .password-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .password-container input {
+        width: 100%;
+        padding-right: 45px !important;
+    }
+
+    .toggle-password {
+        position: absolute;
+        right: 12px;
+        background: none;
+        border: none;
+        color: #829486;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    .password-hint {
+        margin-top: 7px;
+        color: #888;
+        font-size: 12px;
+    }
+
+}
+
+
 /* ==============================
    8. Adaptation mobile
 ================================= */
