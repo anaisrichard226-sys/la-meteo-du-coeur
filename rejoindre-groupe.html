@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rejoindre un groupe - La météo du cœur</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/rejoindre-groupe.css">
+</head>
+
+<body class="join-group-page">
+
+    <header class="header">
+        <a href="index.html" class="logo">La météo du cœur</a>
+        <a href="choix-groupe.html" class="back-home">Retour</a>
+    </header>
+
+    <main class="join-group-container">
+
+        <section class="join-group-intro">
+            <p class="join-group-eyebrow">Un espace à partager</p>
+            <h1>Retrouvons-nous au même endroit.</h1>
+            <p>
+                Saisis le code d'invitation qui t'a été communiqué
+                pour découvrir le groupe et demander à le rejoindre.
+            </p>
+        </section>
+
+        <section class="join-group-form-section">
+            <form id="join-group-form">
+                <label for="invite-code">Code d'invitation</label>
+                <input
+                    type="text"
+                    id="invite-code"
+                    name="invite-code"
+                    placeholder="Ex. : METEO-2026"
+                    required
+                >
+
+                <button type="submit">Découvrir le groupe</button>
+            </form>
+
+
+            <div id="group-preview" class="group-preview" hidden>
+                <p class="preview-eyebrow">Groupe trouvé</p>
+
+                <h2 id="group-name"></h2>
+
+                <p id="group-description"></p>
+
+                <button id="request-join-button" type="button">
+                    Rejoindre le groupe
+                </button>
+
+                <button id="back-to-code-button" type="button">
+                    Utiliser un autre code
+                </button>
+            </div>
+
+            <p id="join-message" role="status" aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+    <script src="js/rejoindre-groupe.js"></script>
+
+</body>
+</html>
