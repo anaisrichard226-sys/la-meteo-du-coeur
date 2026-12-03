@@ -326,3 +326,325 @@
     font-size: 15px;
     margin-top: 12px;
 }
+
+
+/* ==============================
+   MENU MON PROFIL
+================================= */
+
+.profile-menu {
+    position: relative;
+}
+
+#profile-toggle {
+    background-color: #829486;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 22px;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#profile-toggle:hover {
+    background-color: #65796A;
+}
+
+#profile-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 220px;
+    padding: 20px;
+    background-color: #FFFFFF;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+    z-index: 10;
+}
+
+#profile-dropdown[hidden] {
+    display: none;
+}
+
+#profile-dropdown h3 {
+    margin-top: 0;
+    color: #414A43;
+}
+
+#profile-dropdown p {
+    color: #65796A;
+    font-size: 14px;
+}
+
+#profile-dropdown a {
+    display: block;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #F7F3EC;
+    border-radius: 10px;
+    color: #414A43;
+    text-align: center;
+    text-decoration: none;
+}
+
+#profile-dropdown a:hover {
+    background-color: #DCE6DC;
+}
+
+
+
+/* ==============================
+   ÉCRAN MES EXERCICES
+================================= */
+
+.exercises-panel {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 30px;
+}
+
+#back-from-exercises {
+    padding: 12px 18px;
+    border: 1px solid #AAB9AC;
+    border-radius: 10px;
+    background-color: transparent;
+    color: #414A43;
+    font: inherit;
+    cursor: pointer;
+}
+
+#back-from-exercises:hover {
+    background-color: #E5EBE3;
+}
+
+.exercises-heading {
+    margin: 35px 0;
+}
+
+.exercises-heading > p:first-child {
+    color: #718675;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.exercises-heading h1 {
+    font-size: 2.8rem;
+    color: #414A43;
+    margin: 15px 0;
+}
+
+.exercises-heading > p:last-child {
+    color: #707A71;
+    line-height: 1.7;
+}
+
+.exercise-card {
+    max-width: 650px;
+    padding: 35px;
+    background-color: #FFFFFF;
+    border-radius: 20px;
+    border-left: 6px solid #A9BCA9;
+    box-shadow: 0 8px 25px rgba(65, 74, 67, 0.08);
+}
+
+.exercise-category {
+    color: #718675;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.exercise-card h2 {
+    color: #414A43;
+    font-size: 1.8rem;
+}
+
+.exercise-card > p:not(.exercise-category) {
+    color: #707A71;
+    line-height: 1.7;
+}
+
+#open-emotion-wheel {
+    margin-top: 15px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #718675;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#open-emotion-wheel:hover {
+    background-color: #566D5B;
+}
+
+@media (max-width: 700px) {
+    .exercises-panel {
+        padding: 35px 20px;
+    }
+
+    .exercises-heading h1 {
+        font-size: 2.2rem;
+    }
+
+    .exercise-card {
+        padding: 25px;
+    }
+}
+
+
+
+/* ==============================
+   CHOIX DES ÉMOTIONS
+================================= */
+
+.emotion-step {
+    margin: 35px 0;
+    padding: 28px;
+    background-color: #FFFFFF;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(65, 74, 67, 0.05);
+}
+
+.emotion-step h2 {
+    margin-bottom: 12px;
+    color: #414A43;
+}
+
+.emotion-step > p {
+    color: #707A71;
+    margin-bottom: 20px;
+}
+
+.emotion-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.emotion-options button,
+#no-secondary-emotion {
+    padding: 12px 18px;
+    border: 2px solid #D5DED5;
+    border-radius: 12px;
+    background-color: #F7F9F6;
+    color: #414A43;
+    font: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.emotion-options button:hover,
+#no-secondary-emotion:hover {
+    background-color: #E5EDE4;
+    border-color: #829985;
+}
+
+/* Émotion sélectionnée */
+
+.emotion-options button.selected,
+#no-secondary-emotion.selected {
+    background-color: #718675;
+    border-color: #415B46;
+    color: #FFFFFF;
+    font-weight: 700;
+    box-shadow: 0 0 0 3px rgba(113, 134, 117, 0.2);
+}
+
+.emotion-options button:focus-visible,
+#no-secondary-emotion:focus-visible {
+    outline: 3px solid #415B46;
+    outline-offset: 3px;
+}
+
+/* Intensité */
+
+#emotion-intensity {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin-top: 15px;
+    accent-color: #718675;
+}
+
+/* Zone de description */
+
+#emotion-situation {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    box-sizing: border-box;
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #C9D5C9;
+    border-radius: 12px;
+    background-color: #F7F9F6;
+    color: #414A43;
+    font: inherit;
+    resize: vertical;
+}
+
+#emotion-situation:focus {
+    outline: none;
+    border-color: #718675;
+    box-shadow: 0 0 0 3px rgba(113, 134, 117, 0.15);
+}
+
+
+
+/* ==============================
+   HISTORIQUE DES ÉMOTIONS
+================================= */
+
+.emotion-history {
+    margin-top: 40px;
+}
+
+.emotion-history h2 {
+    color: #414A43;
+    margin-bottom: 22px;
+}
+
+.emotion-entry-card {
+    margin: 18px 0;
+    padding: 25px;
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    border-left: 5px solid #718675;
+    box-shadow: 0 5px 18px rgba(65, 74, 67, 0.06);
+}
+
+.emotion-entry-date {
+    color: #718675;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.emotion-entry-card h3 {
+    color: #414A43;
+    font-size: 1.4rem;
+}
+
+.emotion-entry-card p {
+    color: #707A71;
+    line-height: 1.6;
+}
+
+.delete-emotion-entry {
+    margin-top: 12px;
+    padding: 10px 15px;
+    border: 1px solid #D9C6C6;
+    border-radius: 9px;
+    background-color: #FAF3F3;
+    color: #865B5B;
+    font: inherit;
+    cursor: pointer;
+}
+
+.delete-emotion-entry:hover {
+    background-color: #F1E2E2;
+}
