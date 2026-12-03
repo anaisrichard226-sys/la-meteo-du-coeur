@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Espace Solo - La météo du cœur</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/solo.css">
+</head>
+
+<body class="solo-page">
+
+    <header class="solo-header">
+        <a href="index.html" class="solo-logo">
+            La météo du cœur
+        </a>
+
+        <a href="choix-espace.html" class="back-link">
+            Changer d'espace
+        </a>
+    </header>
+
+    <main class="solo-container">
+
+        <section class="solo-welcome">
+            <p class="solo-subtitle">MON ESPACE PERSONNEL</p>
+
+            <h1>Bienvenue dans ton espace Solo 🌷</h1>
+
+            <p>
+                Prends un moment pour toi, écoute tes émotions
+                et avance à ton rythme.
+            </p>
+        </section>
+
+        <section class="solo-weather">
+            <h2>Quelle est ta météo intérieure aujourd'hui ?</h2>
+
+            <p>
+                Choisis le symbole qui représente le mieux ton humeur.
+            </p>
+
+            <div class="mood-options">
+                <button type="button">☀️<span>Heureux·se</span></button>
+                <button type="button">🌤️<span>Bien</span></button>
+                <button type="button">☁️<span>Pensif·ve</span></button>
+                <button type="button">🌧️<span>Triste</span></button>
+                <button type="button">⛈️<span>Débordé·e</span></button>
+            </div>
+        </section>
+
+        <section class="solo-features">
+
+            <article class="solo-card">
+                <div class="solo-card-icon">📖</div>
+
+                <h2>Mon journal</h2>
+
+                <p>
+                    Mets des mots sur tes émotions et raconte
+                    librement ta journée.
+                </p>
+
+                <button type="button" id="open-journal">
+                    Écrire dans mon journal
+                </button>
+            </article>
+
+            <article class="solo-card">
+                <div class="solo-card-icon">🌿</div>
+
+                <h2>Mes exercices</h2>
+
+                <p>
+                    Découvre des activités simples pour te détendre,
+                    prendre du recul et te recentrer.
+                </p>
+
+                <button type="button">Découvrir les exercices</button>
+            </article>
+
+        </section>
+
+
+<!-- Journal émotionnel -->
+
+<section class="journal-panel" id="journal-panel" hidden>
+
+    <div class="journal-heading">
+        <h2>📖 Mon journal émotionnel</h2>
+        <p>Un petit moment pour mettre des mots sur tes émotions.</p>
+    </div>
+
+    <form id="journal-form">
+
+        <label for="journal-entry">
+            Qu'aimerais-tu raconter aujourd'hui ?
+        </label>
+
+        <textarea
+            id="journal-entry"
+            placeholder="Aujourd'hui, je me sens... Parce que..."
+            rows="5"
+            maxlength="1000"
+            required>
+        </textarea>
+
+        <p class="journal-hint">
+            Tes pensées restent personnelles. Écris librement, sans jugement.
+        </p>
+
+        <button type="submit" class="journal-save">
+            Enregistrer mon entrée
+        </button>
+        <p id="journal-feedback" class="journal-feedback" aria-live="polite"></p>
+
+    </form>
+
+    <div class="journal-history">
+        <h3>Mes dernières entrées</h3>
+
+        <div id="journal-entries">
+            <p class="empty-journal">
+                Tu n'as pas encore écrit d'entrée.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+    </main>
+
+    <script src="js/solo.js"></script>
+
+</body>
+</html>
