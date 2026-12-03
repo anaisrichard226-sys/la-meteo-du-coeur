@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#F7F3EC" name="theme-color"/>
+<title>Mon profil et mon espace groupe - La météo du cœur</title>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="css/groupe-accueil.css" rel="stylesheet"/>
+</head>
+<body class="group-home-page">
+<header class="gh-header">
+<a class="gh-brand" href="index.html">La météo <em>du cœur</em></a>
+<nav aria-label="Navigation de l’espace groupe" class="gh-nav">
+<button class="gh-nav-link is-current" data-view="accueil" type="button">Accueil</button>
+<button class="gh-nav-link" data-view="exercices" type="button">Exercices</button>
+<button class="gh-nav-link" data-view="discussion" type="button">Discussion</button>
+<button class="gh-nav-link" data-view="membres" type="button">Solo</button>
+<button class="gh-nav-link" data-view="profil" type="button">Mon profil</button></nav>
+<button class="gh-profile" data-view="profil" type="button">
+<span class="gh-avatar gh-avatar-self">M</span><span class="gh-profile-label">Mon profil</span>
+</button>
+</header>
+<main class="gh-shell">
+<section aria-labelledby="home-title" class="gh-view is-active" id="view-accueil">
+<div class="gh-welcome">
+<div class="gh-welcome-copy">
+<p class="gh-eyebrow"><span></span> TON ESPACE PARTAGÉ</p>
+<h1 id="home-title">Un petit coin<br/>pour <em>se retrouver.</em></h1>
+<p class="gh-intro">Un espace commun pour échanger, faire des exercices ensemble, s’écouter et avancer à son rythme.</p>
+<button class="gh-primary-link" data-view="discussion" type="button">Rejoindre la discussion <span>↗</span></button>
+</div>
+<aside class="gh-group-card">
+<div class="gh-card-topline"><span class="gh-card-kicker">NOTRE PETIT GROUPE</span><span class="gh-private"><span></span> Privé</span></div>
+<div class="gh-group-symbol">♧</div>
+<h2>Les jours en couleurs</h2>
+<p class="gh-group-description">Un espace doux pour partager, s’encourager et prendre des nouvelles.</p>
+<div class="gh-group-bottom"><div class="gh-avatar-stack"><span class="gh-avatar avatar-peach">A</span><span class="gh-avatar avatar-lilac">L</span><span class="gh-avatar avatar-sage">S</span><span class="gh-avatar avatar-cream">M</span></div><span>4 membres</span></div>
+</aside>
+</div>
+<div class="gh-home-grid">
+<section class="gh-panel gh-mood-panel">
+<div class="gh-section-heading"><div><p class="gh-eyebrow">PRENDRE UN INSTANT POUR SOI</p><h2>Quelle est ta météo <em>aujourd’hui ?</em></h2></div><span class="gh-section-mark">☼</span></div>
+<p class="gh-section-intro">Il n’y a pas de bonne ou de mauvaise météo. Choisis celle qui te ressemble.</p>
+<form id="mood-form">
+<div aria-label="Choisir ma météo" class="gh-mood-options" role="group">
+<button aria-pressed="false" class="gh-mood-option" data-mood="Ensoleillée" type="button"><span>☀️</span>Ensoleillée</button>
+<button aria-pressed="false" class="gh-mood-option" data-mood="Nuageuse" type="button"><span>☁️</span>Nuageuse</button>
+<button aria-pressed="false" class="gh-mood-option" data-mood="Pluvieuse" type="button"><span>🌧️</span>Pluvieuse</button>
+<button aria-pressed="false" class="gh-mood-option" data-mood="Orageuse" type="button"><span>⛈️</span>Orageuse</button>
+<button aria-pressed="false" class="gh-mood-option" data-mood="Changeante" type="button"><span>🌈</span>Changeante</button>
+</div>
+<label class="gh-label" for="mood-note">Un petit mot (facultatif)</label>
+<textarea id="mood-note" maxlength="240" placeholder="J’ai envie de partager…" rows="2"></textarea>
+<div class="gh-form-footer"><p aria-live="polite" class="gh-feedback" id="mood-feedback">Ton partage est visible dans cette démonstration sur cet appareil.</p><button class="gh-button" type="submit">Déposer ma météo ↗</button></div>
+</form>
+</section>
+<section class="gh-panel gh-shortcuts">
+<p class="gh-eyebrow">RETROUVER LE GROUPE</p><h2>On fait quoi <em>ensemble ?</em></h2>
+<button class="gh-shortcut" data-view="exercices" type="button"><span class="gh-shortcut-icon lilac">✎</span><span><strong>Les exercices</strong><small>Des activités à faire à plusieurs</small></span><b>→</b></button>
+<button class="gh-shortcut" data-view="discussion" type="button"><span class="gh-shortcut-icon sage">☏</span><span><strong>La discussion</strong><small>Un salon commun pour tous les membres</small></span><b>→</b></button>
+<button class="gh-shortcut" data-view="assistant" type="button"><span class="gh-shortcut-icon pink">✧</span><span><strong>Assistant IA</strong><small>Une aide disponible à tout moment</small></span><b>→</b></button>
+<button class="gh-shortcut" data-view="membres" type="button"><span class="gh-shortcut-icon cream">♡</span><span><strong>Mon espace solo</strong><small>Ton espace personnel et confidentiel</small></span><b>→</b></button>
+</section>
+</div>
+</section>
+<section aria-labelledby="exercise-title" class="gh-view" hidden="" id="view-exercices">
+<div class="gh-page-heading"><p class="gh-eyebrow">À FAIRE ENSEMBLE</p><h1 id="exercise-title">Nos exercices <em>de groupe.</em></h1><p>Choisissez une activité, ouvrez sa fiche et avancez à votre rythme. Les exercices s’appuient sur les questions de votre tableau qui se prêtent le mieux à une pratique collective.</p></div>
+<div class="gh-exercise-guidance"><strong>Un cadre bienveillant :</strong> vous pouvez toujours passer votre tour, utiliser une situation fictive et ne pas partager d’information personnelle. L’objectif est d’apprendre ensemble, pas de juger les réponses.</div>
+<div class="gh-exercise-grid" id="exercise-list">
+<button class="gh-exercise-card" data-exercise="q2" type="button"><span class="gh-exercise-number">Q2</span><span class="gh-exercise-tag">Communication</span><strong>Comprendre émotions et besoins</strong><small>À partir d’une situation fictive, repérer observation, sentiment, besoin et demande.</small><span class="gh-exercise-open">Ouvrir l’exercice →</span></button>
+<button class="gh-exercise-card" data-exercise="q5" type="button"><span class="gh-exercise-number">Q5</span><span class="gh-exercise-tag">Empathie</span><strong>Lire les émotions en contexte</strong><small>Observer des indices, proposer des hypothèses et reconnaître qu’on peut se tromper.</small><span class="gh-exercise-open">Ouvrir l’exercice →</span></button>
+<button class="gh-exercise-card" data-exercise="q6" type="button"><span class="gh-exercise-number">Q6</span><span class="gh-exercise-tag">Écoute active</span><strong>Écouter et reformuler en trinôme</strong><small>Un participant parle, un autre écoute et reformule, le troisième observe.</small><span class="gh-exercise-open">Ouvrir l’exercice →</span></button>
+<button class="gh-exercise-card" data-exercise="q8" type="button"><span class="gh-exercise-number">Q8</span><span class="gh-exercise-tag">Esprit critique</span><strong>Quand l’IA ne suffit plus</strong><small>Discuter de situations fictives et identifier le soutien humain approprié.</small><span class="gh-exercise-open">Ouvrir l’exercice →</span></button>
+<button class="gh-exercise-card" data-exercise="q9" type="button"><span class="gh-exercise-number">Q9</span><span class="gh-exercise-tag">Éthique</span><strong>Débattre d’un dilemme éthique</strong><small>Confronter les points de vue et anticiper les conséquences de différentes décisions.</small><span class="gh-exercise-open">Ouvrir l’exercice →</span></button>
+<button class="gh-exercise-card" data-exercise="q10" type="button"><span class="gh-exercise-number">Q10</span><span class="gh-exercise-tag">Confidentialité</span><strong>Respecter la vie privée</strong><small>Étudier un cas de partage d’informations et discuter du consentement.</small><span class="gh-exercise-open">Ouvrir l’exercice →</span></button>
+<button class="gh-exercise-card" data-exercise="q11" type="button"><span class="gh-exercise-number">Q11</span><span class="gh-exercise-tag">Feedback</span><strong>Faire un retour constructif</strong><small>En binôme, formuler un feedback avec le modèle Situation – Comportement – Impact.</small><span class="gh-exercise-open">Ouvrir l’exercice →</span></button>
+<button class="gh-exercise-card" data-exercise="q12" type="button"><span class="gh-exercise-number">Q12</span><span class="gh-exercise-tag">Progression</span><strong>Accueillir un feedback</strong><small>Transformer un retour reçu en trois actions concrètes de progression.</small><span class="gh-exercise-open">Ouvrir l’exercice →</span></button>
+</div>
+<section aria-live="polite" class="gh-panel gh-exercise-detail" hidden="" id="exercise-detail">
+<button class="gh-back-link" id="exercise-back" type="button">← Retour aux exercices</button>
+<p class="gh-eyebrow" id="exercise-category">EXERCICE DE GROUPE</p>
+<h2 id="exercise-name">Titre de l’exercice</h2>
+<p class="gh-exercise-question" id="exercise-question"></p>
+<div class="gh-exercise-detail-grid">
+<div><h3>Comment faire ?</h3><ol id="exercise-steps"></ol></div>
+<div><h3>Questions pour échanger</h3><ul id="exercise-prompts"></ul></div>
+</div>
+<div class="gh-exercise-evidence"><strong>Trace ou résultat attendu</strong><p id="exercise-evidence"></p></div>
+<div class="gh-exercise-reflection"><label for="exercise-notes">Notes du groupe (sur cet appareil en mode démonstration)</label><textarea id="exercise-notes" maxlength="3000" placeholder="Notez ici vos idées ou les conclusions du groupe…" rows="4"></textarea><div class="gh-form-footer"><p class="gh-feedback" id="exercise-save-status">Les notes restent locales à cet appareil.</p><button class="gh-button" id="exercise-save" type="button">Enregistrer les notes</button></div></div>
+<button class="gh-primary-link" data-view="discussion" type="button">Poursuivre la discussion du groupe ↗</button>
+</section>
+</section>
+<section aria-labelledby="discussion-title" class="gh-view" hidden="" id="view-discussion">
+<div class="gh-page-heading"><p class="gh-eyebrow">GARDER LE LIEN</p><h1 id="discussion-title">La discussion <em>du groupe.</em></h1><p>Un salon commun pour que tous les membres puissent participer à la conversation.</p></div>
+<div class="gh-chat-layout">
+<aside class="gh-chat-aside gh-panel"><p class="gh-eyebrow">SALON PRIVÉ</p><h2>Les jours en couleurs</h2><p class="gh-muted">Une conversation commune pour les 4 membres.</p><div class="gh-chat-member"><span class="gh-avatar avatar-peach">A</span><span><strong>Amélie</strong><small>Administratrice</small></span></div><div class="gh-chat-member"><span class="gh-avatar avatar-lilac">L</span><span><strong>Lucas</strong><small>Membre</small></span></div><div class="gh-chat-member"><span class="gh-avatar avatar-sage">S</span><span><strong>Sarah</strong><small>Membre</small></span></div><div class="gh-chat-member"><span class="gh-avatar avatar-cream">M</span><span><strong>Moi</strong><small>Membre</small></span></div><button class="gh-ai-shortcut" data-view="assistant" type="button">✧ Consulter l’assistant IA</button></aside>
+<section class="gh-chat-panel gh-panel">
+<div class="gh-chat-top"><div><strong>Conversation du groupe</strong><small id="chat-status">Mode démonstration locale</small></div><span class="gh-private"><span></span> Privé</span></div>
+<div aria-live="polite" class="gh-chat-messages" id="chat-messages"><div class="gh-chat-date">Aujourd’hui</div><article class="gh-chat-bubble received"><strong>Amélie</strong><p>Bienvenue dans notre espace de discussion ! Vous pouvez laisser un message ici. ♡</p><small>Exemple</small></article></div>
+<form class="gh-chat-form" id="chat-form"><label class="sr-only" for="chat-input">Écrire un message au groupe</label><textarea id="chat-input" maxlength="1500" placeholder="Écris un message au groupe…" required="" rows="2"></textarea><button class="gh-button" type="submit">Envoyer ↗</button></form>
+<p class="gh-note" id="chat-feedback">Démonstration : les messages restent sur cet appareil. Pour une vraie conversation partagée, un serveur et une base de données en temps réel sont nécessaires.</p>
+</section>
+</div>
+</section>
+<section aria-labelledby="assistant-title" class="gh-view" hidden="" id="view-assistant">
+<div class="gh-page-heading"><p class="gh-eyebrow">À VOS CÔTÉS À TOUT MOMENT</p><h1 id="assistant-title">L’assistant <em>du groupe.</em></h1><p>Un espace pour poser une question, demander une reformulation ou trouver une idée d’activité.</p></div>
+<section class="gh-ai-panel gh-panel">
+<div class="gh-ai-intro"><span class="gh-ai-avatar">✧</span><div><h2>Bonjour, je suis votre assistant.</h2><p>Je peux vous aider à réfléchir, clarifier une idée ou préparer un échange. Je ne remplace pas l’écoute des membres ni un professionnel.</p></div></div>
+<div class="gh-suggestions"><span>Tu peux me demander :</span><button data-prompt="Propose une façon bienveillante de commencer notre discussion." type="button">Comment commencer notre discussion ?</button><button data-prompt="Aide-nous à reformuler cette question pour que chacun puisse y répondre librement." type="button">Reformuler une question</button><button data-prompt="Propose une activité collective courte pour apprendre à mieux nous écouter." type="button">Une idée d’activité collective</button></div>
+<div aria-live="polite" class="gh-ai-conversation" id="ai-conversation"><div class="gh-ai-message">Je suis là pour vous aider. Que souhaitez-vous aborder ensemble ?</div></div>
+<form class="gh-ai-form" id="ai-form"><label class="sr-only" for="ai-input">Votre question à l’assistant</label><textarea id="ai-input" maxlength="2000" placeholder="Pose ta question à l’assistant…" required="" rows="2"></textarea><button class="gh-button" type="submit">Envoyer ↗</button></form>
+<p class="gh-note" id="ai-status">Assistant en mode aperçu : pour obtenir de vraies réponses IA, il faut connecter un service IA côté serveur. Aucune clé secrète ne doit être placée dans ce fichier.</p>
+</section>
+</section>
+<section aria-label="Mon profil" class="gh-view" hidden="" id="view-profil">
+<section aria-label="Profil personnel" class="gh-profile-social gh-panel">
+<div class="gh-profile-cover" aria-hidden="true"></div>
+<div class="gh-profile-social-main">
+<div class="gh-profile-social-avatar-wrap">
+<span class="gh-solo-avatar gh-profile-social-avatar" id="solo-avatar-preview">M</span>
+<label class="gh-avatar-upload" for="solo-avatar-file" title="Ajouter une photo de profil">＋<span class="sr-only">Ajouter une photo de profil</span></label>
+<input accept="image/png,image/jpeg,image/webp" hidden="" id="solo-avatar-file" type="file"/>
+</div>
+<div class="gh-profile-social-info">
+<div class="gh-profile-social-title"><div><h2 id="solo-name-preview">Mon profil</h2><p id="solo-handle-preview">@monpseudo</p></div><span class="gh-status-pill" id="solo-status-preview">Disponible</span></div>
+<p class="gh-profile-bio-preview" id="solo-bio-preview">Ajoute quelques mots pour te présenter…</p>
+<div class="gh-profile-stats"><div><strong>1</strong><span>espace groupe</span></div><div><strong>8</strong><span>exercices</span></div><div><strong>Privé</strong><span>mon carnet</span></div></div>
+</div>
+<button class="gh-edit-profile-button" id="solo-edit-profile" type="button">Modifier le profil</button>
+</div>
+<div aria-label="Accéder à mes espaces" class="gh-profile-space-switch">
+<div><p class="gh-eyebrow">MES ESPACES</p><strong>Où souhaites-tu aller ?</strong></div>
+<div class="gh-profile-space-actions">
+<button class="gh-space-switch-button" data-view="accueil" type="button"><span class="gh-space-switch-icon group">♧</span><span><strong>Espace Groupe</strong><small>Retrouver les échanges et exercices</small></span><b>→</b></button>
+<button class="gh-space-switch-button" data-view="membres" type="button"><span class="gh-space-switch-icon solo">☼</span><span><strong>Espace Solo</strong><small>Mon carnet et mon assistant personnel</small></span><b>✓</b></button>
+</div>
+</div>
+</section>
+<div class="gh-profile-settings">
+<section class="gh-panel gh-profile-panel" id="solo-profile-editor">
+<div class="gh-solo-heading"><div><p class="gh-eyebrow">MES INFORMATIONS</p><h2>Modifier mon profil</h2></div><span class="gh-private"><span></span> Personnel</span></div>
+<form class="gh-profile-form" id="solo-profile-form">
+<div class="gh-profile-fields"><label>Nom affiché<input id="solo-name" maxlength="60" placeholder="Ton prénom ou nom d’affichage" type="text"/></label><label>Pseudo<input id="solo-handle" maxlength="30" placeholder="monpseudo" type="text"/></label><label>Adresse e-mail<input autocomplete="email" id="solo-email" maxlength="120" placeholder="nom@exemple.fr" type="email"/></label><label>Ma petite présentation<textarea id="solo-bio" maxlength="280" placeholder="Quelques mots pour te présenter…" rows="3"></textarea></label><label>Mon statut<select id="solo-status"><option value="Disponible">Disponible</option><option value="En pause">En pause</option><option value="Je prends du temps pour moi">Je prends du temps pour moi</option></select></label></div>
+<div class="gh-form-footer"><p class="gh-feedback" id="solo-profile-status">Ces informations sont enregistrées localement dans cette démonstration.</p><button class="gh-button" type="submit">Enregistrer mon profil</button></div>
+</form>
+</section>
+<section class="gh-panel gh-theme-panel"><p class="gh-eyebrow">PERSONNALISATION</p><h2>Mon ambiance</h2><p class="gh-section-intro">Choisis les couleurs dans lesquelles tu te sens bien.</p>
+<div aria-label="Choisir un thème" class="gh-theme-options" role="group"><button aria-pressed="true" class="gh-theme-choice" data-theme-choice="nature" type="button"><span class="gh-theme-swatch theme-nature"></span><strong>Nature</strong><small>Sauge et crème</small></button><button aria-pressed="false" class="gh-theme-choice" data-theme-choice="lavande" type="button"><span class="gh-theme-swatch theme-lavande"></span><strong>Lavande</strong><small>Douce et apaisante</small></button><button aria-pressed="false" class="gh-theme-choice" data-theme-choice="rose" type="button"><span class="gh-theme-swatch theme-rose"></span><strong>Rose poudré</strong><small>Chaleureuse</small></button><button aria-pressed="false" class="gh-theme-choice" data-theme-choice="nuit" type="button"><span class="gh-theme-swatch theme-nuit"></span><strong>Soirée calme</strong><small>Plus profonde</small></button></div>
+</section>
+
+
+</div>
+
+</section><section aria-labelledby="solo-page-title" class="gh-view" hidden="True" id="view-membres"><div class="gh-page-heading"><p class="gh-eyebrow">TON ESPACE PERSONNEL</p><h1 id="solo-page-title">Mon espace <em>solo.</em></h1><p>Un espace à toi pour prendre du recul, écrire librement et échanger avec ton assistant personnel.</p></div><div class="gh-solo-private-layout"><section class="gh-panel gh-journal-panel"><p class="gh-eyebrow">MON CARNET PERSONNEL</p><h2>Un moment pour <em>moi.</em></h2><p class="gh-section-intro">Tu peux déposer ici ce que tu souhaites garder pour toi.</p><label class="gh-label" for="solo-journal">Mes pensées</label><textarea id="solo-journal" maxlength="6000" placeholder="Écris librement. Tu n’as pas besoin de tout partager…" rows="7"></textarea><div class="gh-form-footer"><p class="gh-feedback" id="solo-journal-status">Carnet enregistré uniquement sur cet appareil en mode démonstration.</p><button class="gh-button" id="solo-journal-save" type="button">Enregistrer mon carnet</button></div>
+</section><section class="gh-panel gh-solo-ai-panel"><div class="gh-ai-intro"><span class="gh-ai-avatar">✧</span><div><p class="gh-eyebrow">MON ASSISTANT PERSONNEL</p><h2>Tu peux en parler ici.</h2><p>Pose une question, demande de l’aide pour mettre des mots sur une émotion ou cherche une piste pour avancer. L’assistant ne partage pas tes échanges dans le salon du groupe.</p></div></div>
+<div class="gh-suggestions"><span>Quelques idées :</span><button data-solo-prompt="Aide-moi à mettre des mots sur ce que je ressens." type="button">Identifier une émotion</button><button data-solo-prompt="Propose-moi un petit exercice de respiration et de recentrage." type="button">Faire une pause</button><button data-solo-prompt="Aide-moi à préparer une demande d’aide à une personne de confiance." type="button">Demander de l’aide</button></div>
+<div aria-live="polite" class="gh-ai-conversation" id="solo-ai-conversation"><div class="gh-ai-message">Bonjour. Je suis là pour t’aider à réfléchir, sans jugement. Qu’aimerais-tu déposer aujourd’hui ?</div></div>
+<form class="gh-ai-form" id="solo-ai-form"><label class="sr-only" for="solo-ai-input">Ta question à l’assistant personnel</label><textarea id="solo-ai-input" maxlength="2000" placeholder="Écris à ton assistant personnel…" required="" rows="2"></textarea><button class="gh-button" type="submit">Envoyer ↗</button></form>
+<p class="gh-note" id="solo-ai-status">Assistant en mode aperçu : un service IA côté serveur doit être connecté pour générer des réponses. Évite de saisir des informations très sensibles.</p>
+</section></div><p class="gh-privacy-note"><strong>À propos de la confidentialité :</strong> dans cette version de démonstration, le profil et le carnet sont conservés dans le navigateur utilisé. Pour garantir un espace réellement privé à chaque membre, il faudra une connexion individuelle, des droits d’accès côté serveur et un stockage séparé par compte. L’assistant devra également être relié à un service sécurisé.</p></section>
+</main>
+<footer class="gh-footer"><a class="gh-brand gh-footer-brand" href="index.html">La météo <em>du cœur</em></a><p>Un espace pour accueillir toutes les météos.</p><a href="choix-groupe.html">Changer d’espace</a></footer>
+<script src="js/groupe-accueil.js"></script>
+</body>
+</html>
