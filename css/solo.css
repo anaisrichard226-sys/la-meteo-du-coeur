@@ -1,0 +1,328 @@
+/* ==============================
+   ESPACE SOLO
+================================= */
+
+.solo-page {
+    background-color: #F7F3EC;
+    color: #414A43;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+/* En-tête */
+
+.solo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background-color: #FFFFFF;
+}
+
+.solo-logo {
+    color: #414A43;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-link {
+    color: #829486;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+/* Contenu principal */
+
+.solo-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+/* Présentation */
+
+.solo-welcome {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.solo-subtitle {
+    color: #829486;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.solo-welcome h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.solo-welcome p {
+    font-size: 17px;
+}
+
+/* Météo intérieure */
+
+.solo-weather {
+    background-color: #DCE6DC;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.solo-weather h2 {
+    font-size: 25px;
+}
+
+.mood-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.mood-options button {
+    background-color: #FFFFFF;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    padding: 15px 20px;
+    font-size: 30px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mood-options button span {
+    display: block;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.mood-options button:hover {
+    border-color: #829486;
+    transform: translateY(-4px);
+}
+
+/* Cartes */
+
+.solo-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.solo-card {
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.solo-card-icon {
+    font-size: 35px;
+}
+
+.solo-card h2 {
+    font-size: 23px;
+}
+
+.solo-card p {
+    line-height: 1.6;
+}
+
+.solo-card button {
+    background-color: #829486;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 22px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.solo-card button:hover {
+    background-color: #65796A;
+}
+
+/* Adaptation aux petits écrans */
+
+@media screen and (max-width: 700px) {
+
+    .solo-header {
+        padding: 18px;
+    }
+
+    .solo-welcome h1 {
+        font-size: 28px;
+    }
+
+    .solo-features {
+        grid-template-columns: 1fr;
+    }
+
+    .solo-weather {
+        padding: 25px 15px;
+    }
+}
+
+/* Météo sélectionnée */
+
+.mood-options button.selected {
+    border: 2px solid #829486;
+    background-color: #E9DDF0;
+    transform: translateY(-4px);
+}
+
+#mood-message {
+    margin-top: 20px;
+    color: #414A43;
+    font-weight: bold;
+}
+
+
+/* ==============================
+   JOURNAL ÉMOTIONNEL
+================================= */
+
+.journal-panel {
+    background-color: #FFFFFF;
+    padding: 35px;
+    margin-top: 35px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.journal-panel[hidden] {
+    display: none;
+}
+
+.journal-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.journal-heading h2 {
+    font-size: 28px;
+    color: #414A43;
+}
+
+.journal-heading p {
+    color: #65796A;
+    font-size: 16px;
+}
+
+#journal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#journal-form label {
+    font-weight: bold;
+    font-size: 17px;
+}
+
+#journal-entry {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 150px;
+    padding: 18px;
+    border: 1px solid #DCE6DC;
+    border-radius: 12px;
+    background-color: #F7F3EC;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    resize: vertical;
+}
+
+#journal-entry:focus {
+    outline: 2px solid #829486;
+    border-color: #829486;
+}
+
+.journal-hint {
+    color: #829486;
+    font-size: 13px;
+}
+
+.journal-save {
+    align-self: flex-start;
+    background-color: #829486;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 25px;
+    padding: 13px 25px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.journal-save:hover {
+    background-color: #65796A;
+}
+
+.journal-history {
+    margin-top: 35px;
+    border-top: 1px solid #DCE6DC;
+    padding-top: 20px;
+}
+
+.journal-history h3 {
+    font-size: 22px;
+}
+
+.empty-journal {
+    color: #829486;
+    font-size: 14px;
+}
+
+
+/* Cartes de l'historique du journal */
+
+.journal-entry-card {
+    background-color: #F7F3EC;
+    border: 1px solid #DCE6DC;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.journal-entry-card h4 {
+    color: #829486;
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.journal-entry-card p {
+    color: #414A43;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.delete-entry {
+    margin-top: 15px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 20px;
+    background-color: #F0D9D8;
+    color: #414A43;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.delete-entry:hover {
+    background-color: #E8C4C2;
+}
+
+.journal-feedback {
+    color: #65796A;
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 12px;
+}
