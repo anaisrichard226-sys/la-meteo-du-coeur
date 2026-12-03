@@ -80,10 +80,57 @@
                     prendre du recul et te recentrer.
                 </p>
 
-                <button type="button">Découvrir les exercices</button>
+                <button type="button" id="open-exercises">
+                    Découvrir les exercices
+                </button>
             </article>
 
         </section>
+
+
+<!-- Exercices de bien-être -->
+<section class="exercises-panel" id="exercises-panel" hidden>
+
+    <div class="exercises-heading">
+        <h2>🌿 Mes exercices de bien-être</h2>
+        <p>Prends quelques minutes pour toi. Choisis une activité selon tes besoins du moment.</p>
+    </div>
+
+    <article class="exercise-card">
+
+        <div class="exercise-icon">🌬️</div>
+
+        <h3>Respiration guidée</h3>
+
+        <p>
+            Accorde-toi une petite pause pour ralentir ton rythme
+            et retrouver un moment de calme.
+        </p>
+
+        <p class="exercise-duration">⏱️ Durée : environ 2 minutes</p>
+
+        <button type="button" id="start-breathing">
+            Commencer l'exercice
+        </button>
+
+        <div class="breathing-area" id="breathing-area" hidden>
+            <h3 id="breathing-instruction">Prêt·e à commencer ?</h3>
+            
+            <div class="breathing-circle" id="breathing-circle">
+                🌬️
+            </div>
+            
+            <p id="breathing-timer">4</p>
+            
+            <p id="breathing-cycle">Cycle 0</p>
+            
+            <button type="button" id="stop-breathing">
+                Arrêter l'exercice
+            </button>
+        </div>
+    </article>
+
+</section>
 
 
 <!-- Journal émotionnel -->
