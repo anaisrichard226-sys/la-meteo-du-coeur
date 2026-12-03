@@ -19,12 +19,27 @@
             La météo du cœur
         </a>
 
-        <a href="choix-espace.html" class="back-link">
-            Changer d'espace
-        </a>
+        <div class="profile-menu">
+
+            <button type="button" id="profile-toggle" aria-expanded="false">
+                Mon profil
+            </button>
+
+            <div id="profile-dropdown" hidden>
+                <h3>Mon profil</h3>
+                <p>Mon pseudonyme</p>
+
+                <a href="choix-espace.html">
+                    Changer d'espace
+                </a>
+            </div>
+
+        </div>
     </header>
 
     <main class="solo-container">
+
+        <div id="solo-dashboard">
 
         <section class="solo-welcome">
             <p class="solo-subtitle">MON ESPACE PERSONNEL</p>
@@ -80,15 +95,141 @@
                     prendre du recul et te recentrer.
                 </p>
 
-                <button type="button">Découvrir les exercices</button>
+                <button type="button" id="open-exercises">
+                    Découvrir les exercices
+                </button>
+            </article>
+
+        </section>
+
+        </div>
+
+        <!-- Écran des exercices -->
+        <section id="exercises-panel" class="exercises-panel" hidden>
+
+            <button type="button" id="back-from-exercises">
+                ← Retour à mon espace
+            </button>
+
+            <div class="exercises-heading">
+                <p>MON PARCOURS PERSONNEL</p>
+                <h1>Mes exercices</h1>
+                <p>Avance à ton rythme et prends le temps de mieux te connaître.</p>
+            </div>
+
+            <article class="exercise-card">
+                <p class="exercise-category">A1 – Reconnaître et nommer ses émotions</p>
+                <h2>🌷 La roue des émotions</h2>
+                <p>Apprends à identifier tes émotions, à les nommer
+                   et à reconnaître leur intensité.</p>
+                <button type="button" id="open-emotion-wheel">
+                    Commencer l'exercice
+                </button>
             </article>
 
         </section>
 
 
+        <!-- Exercice : roue des émotions -->
+        <section id="emotion-wheel-panel" class="emotion-wheel-panel" hidden>
+
+            <button type="button" id="back-to-exercises">
+                ← Retour aux exercices
+            </button>
+
+            <div class="exercises-heading">
+                <p>EXERCICE A1 – QUESTION 1</p>
+                <h1>🌷 La roue des émotions</h1>
+                <p>
+                    Prends un moment pour identifier ce que tu ressens.
+                    Il n'y a pas de bonne ou de mauvaise réponse.
+                </p>
+            </div>
+
+        <div class="emotion-step">
+            <h2>1. Quelle est ton émotion principale ?</h2>
+            <p>Choisis celle qui correspond le mieux à ce que tu ressens.</p>
+
+            <div class="emotion-options">
+                <button type="button" data-emotion="Joie">☀️ Joie</button>
+                <button type="button" data-emotion="Confiance">💚 Confiance</button>
+                <button type="button" data-emotion="Peur">🌧️ Peur</button>
+                <button type="button" data-emotion="Surprise">✨ Surprise</button>
+                <button type="button" data-emotion="Tristesse">💙 Tristesse</button>
+                <button type="button" data-emotion="Dégoût">🌿 Dégoût</button>
+                <button type="button" data-emotion="Colère">🔥 Colère</button>
+                <button type="button" data-emotion="Anticipation">🌱 Anticipation</button>
+            </div>
+        </div>
+
+        <div class="emotion-step">
+            <h2>2. Ressens-tu une émotion secondaire ?</h2>
+            <p>Tu peux en choisir une autre si plusieurs émotions sont présentes.</p>
+
+            <div class="emotion-options">
+                <button type="button" data-secondary-emotion="Joie">☀️ Joie</button>
+                <button type="button" data-secondary-emotion="Confiance">💚 Confiance</button>
+                <button type="button" data-secondary-emotion="Peur">🌧️ Peur</button>
+                <button type="button" data-secondary-emotion="Surprise">✨ Surprise</button>
+                <button type="button" data-secondary-emotion="Tristesse">💙 Tristesse</button>
+                <button type="button" data-secondary-emotion="Dégoût">🌿 Dégoût</button>
+                <button type="button" data-secondary-emotion="Colère">🔥 Colère</button>
+                <button type="button" data-secondary-emotion="Anticipation">🌱 Anticipation</button>
+            </div>
+
+            <button type="button" id="no-secondary-emotion">
+                Je n'ai pas d'émotion secondaire
+            </button>
+        </div>
+
+        <div class="emotion-step">
+            <h2>3. Quelle est l'intensité de ton émotion principale ?</h2>
+            <label for="emotion-intensity">Intensité : <span id="intensity-value">3</span>/5</label>
+            <input type="range" id="emotion-intensity" min="1" max="5" value="3">
+        </div>
+
+        <div class="emotion-step">
+            <h2>4. Dans quelle situation as-tu ressenti cette émotion ?</h2>
+            <textarea
+                id="emotion-situation"
+                rows="4"
+                maxlength="1000"
+                placeholder="Décris la situation avec tes mots...">
+            </textarea>
+        </div>
+
+        <button type="button" id="save-emotion-entry">
+            Enregistrer mon entrée
+        </button>
+
+        <p id="emotion-feedback" aria-live="polite"></p>
+
+        <p id="emotion-entry-count" aria-live="polite">
+            0 situation enregistrée
+        </p>
+
+        <!-- Historique des situations émotionnelles -->
+    <div class="emotion-history">
+        <h2>Mes situations enregistrées</h2>
+
+        <div id="emotion-entries-list">
+            <p class="empty-emotion-history">
+                Tu n'as pas encore enregistré de situation.
+            </p>
+        </div>
+    </div>
+
+    </section>
+
+
+
 <!-- Journal émotionnel -->
 
 <section class="journal-panel" id="journal-panel" hidden>
+
+    <button type="button" id="back-to-dashboard">
+        ← Retour à mon espace
+    </button>
 
     <div class="journal-heading">
         <h2>📖 Mon journal émotionnel</h2>
