@@ -494,3 +494,949 @@ if (saveEmotionButton) {
 // Afficher les anciennes situations au chargement de la page
 updateEmotionEntryCount();
 displayEmotionEntries();
+
+
+
+// Navigation vers l'exercice de communication non violente
+const openCnvButton = document.getElementById("open-cnv");
+const cnvPanel = document.getElementById("cnv-panel");
+const backToExercisesFromCnv = document.getElementById("back-to-exercises-from-cnv");
+
+if (openCnvButton && cnvPanel && exercisesPanel) {
+    openCnvButton.addEventListener("click", function () {
+        exercisesPanel.hidden = true;
+        cnvPanel.hidden = false;
+        cnvPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+if (backToExercisesFromCnv && cnvPanel && exercisesPanel) {
+    backToExercisesFromCnv.addEventListener("click", function () {
+        cnvPanel.hidden = true;
+        exercisesPanel.hidden = false;
+        exercisesPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+
+
+// =====================================
+// EXERCICE Q2 : COMMUNICATION NON VIOLENTE
+// =====================================
+
+const cnvObservation = document.getElementById("cnv-observation");
+const cnvFeeling = document.getElementById("cnv-feeling");
+const cnvNeed = document.getElementById("cnv-need");
+const cnvRequest = document.getElementById("cnv-request");
+
+const saveCnvButton = document.getElementById("save-cnv-entry");
+const cnvFeedback = document.getElementById("cnv-feedback");
+const cnvEntriesList = document.getElementById("cnv-entries-list");
+
+// Récupérer les exercices déjà enregistrés
+let cnvEntries = JSON.parse(localStorage.getItem("cnvEntries")) || [];
+
+// Afficher l'historique
+function displayCnvEntries() {
+    cnvEntriesList.innerHTML = "";
+
+    if (cnvEntries.length === 0) {
+        cnvEntriesList.innerHTML =
+            "<p>Aucun exercice enregistré pour le moment.</p>";
+        return;
+    }
+
+    cnvEntries.forEach(function (entry, index) {
+        const card = document.createElement("article");
+        card.classList.add("emotion-entry-card");
+
+        const date = document.createElement("p");
+        date.classList.add("emotion-entry-date");
+        date.textContent = entry.date;
+
+        const observation = document.createElement("p");
+        observation.textContent = "Observation : " + entry.observation;
+
+        const feeling = document.createElement("p");
+        feeling.textContent = "Sentiment : " + entry.feeling;
+
+        const need = document.createElement("p");
+        need.textContent = "Besoin : " + entry.need;
+
+        const request = document.createElement("p");
+        request.textContent = "Demande : " + entry.request;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.classList.add("delete-emotion-entry");
+        deleteButton.textContent = "Supprimer";
+
+        deleteButton.addEventListener("click", function () {
+            cnvEntries.splice(index, 1);
+            localStorage.setItem("cnvEntries", JSON.stringify(cnvEntries));
+            displayCnvEntries();
+        });
+
+        card.append(date, observation, feeling, need, request, deleteButton);
+        cnvEntriesList.appendChild(card);
+    });
+}
+
+// Enregistrer un exercice
+if (saveCnvButton) {
+    saveCnvButton.addEventListener("click", function () {
+        const observation = cnvObservation.value.trim();
+        const feeling = cnvFeeling.value.trim();
+        const need = cnvNeed.value.trim();
+        const request = cnvRequest.value.trim();
+
+        if (!observation || !feeling || !need || !request) {
+            cnvFeedback.textContent =
+                "Merci de compléter les quatre étapes avant d'enregistrer.";
+            return;
+        }
+
+        const newEntry = {
+            date: new Date().toLocaleDateString("fr-FR"),
+            observation: observation,
+            feeling: feeling,
+            need: need,
+            request: request
+        };
+
+        cnvEntries.unshift(newEntry);
+
+        localStorage.setItem("cnvEntries", JSON.stringify(cnvEntries));
+
+        cnvFeedback.textContent = "Ton exercice a bien été enregistré !";
+
+        cnvObservation.value = "";
+        cnvFeeling.value = "";
+        cnvNeed.value = "";
+        cnvRequest.value = "";
+
+        displayCnvEntries();
+    });
+}
+
+// Afficher les exercices enregistrés au chargement
+displayCnvEntries();
+
+
+// =====================================
+// NAVIGATION VERS L'EXERCICE Q3
+// =====================================
+
+const openRegulationButton = document.getElementById("open-regulation");
+const regulationPanel = document.getElementById("regulation-panel");
+const backToExercisesFromRegulation = document.getElementById("back-to-exercises-from-regulation");
+
+if (openRegulationButton && regulationPanel && exercisesPanel) {
+    openRegulationButton.addEventListener("click", function () {
+        exercisesPanel.hidden = true;
+        regulationPanel.hidden = false;
+        regulationPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+if (backToExercisesFromRegulation && regulationPanel && exercisesPanel) {
+    backToExercisesFromRegulation.addEventListener("click", function () {
+        regulationPanel.hidden = true;
+        exercisesPanel.hidden = false;
+        exercisesPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+// =====================================
+// Q3 : SÉLECTION D'UNE STRATÉGIE
+// =====================================
+
+const regulationOptions = document.querySelectorAll(".regulation-option");
+
+regulationOptions.forEach(function (option) {
+    option.addEventListener("click", function () {
+
+        // Retirer la sélection des autres stratégies
+        regulationOptions.forEach(function (otherOption) {
+            otherOption.classList.remove("selected");
+        });
+
+        // Sélectionner la stratégie choisie
+        option.classList.add("selected");
+    });
+});
+
+// =====================================
+// Q3 : ENREGISTREMENT DES EXERCICES
+// =====================================
+
+const regulationSituation = document.getElementById("regulation-situation");
+const regulationEmotion = document.getElementById("regulation-emotion");
+const regulationReason = document.getElementById("regulation-reason");
+
+const saveRegulationButton = document.getElementById("save-regulation-entry");
+const regulationFeedback = document.getElementById("regulation-feedback");
+const regulationEntriesList = document.getElementById("regulation-entries-list");
+
+// Récupérer les exercices enregistrés
+let regulationEntries =
+    JSON.parse(localStorage.getItem("regulationEntries")) || [];
+
+// Afficher l'historique
+function displayRegulationEntries() {
+    regulationEntriesList.innerHTML = "";
+
+    if (regulationEntries.length === 0) {
+        regulationEntriesList.innerHTML =
+            "<p>Aucun exercice enregistré pour le moment.</p>";
+        return;
+    }
+
+    regulationEntries.forEach(function (entry, index) {
+        const card = document.createElement("article");
+        card.classList.add("emotion-entry-card");
+
+        const date = document.createElement("p");
+        date.classList.add("emotion-entry-date");
+        date.textContent = entry.date;
+
+        const situation = document.createElement("p");
+        situation.textContent = "Situation : " + entry.situation;
+
+        const emotion = document.createElement("p");
+        emotion.textContent = "Émotion : " + entry.emotion;
+
+        const strategy = document.createElement("p");
+        strategy.textContent = "Stratégie choisie : " + entry.strategy;
+
+        const reason = document.createElement("p");
+        reason.textContent = "Pourquoi : " + entry.reason;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.classList.add("delete-emotion-entry");
+        deleteButton.textContent = "Supprimer";
+
+        deleteButton.addEventListener("click", function () {
+            regulationEntries.splice(index, 1);
+            localStorage.setItem(
+                "regulationEntries",
+                JSON.stringify(regulationEntries)
+            );
+            displayRegulationEntries();
+        });
+
+        card.append(date, situation, emotion, strategy, reason, deleteButton);
+        regulationEntriesList.appendChild(card);
+    });
+}
+
+// Enregistrer un exercice
+if (saveRegulationButton) {
+    saveRegulationButton.addEventListener("click", function () {
+        const situation = regulationSituation.value.trim();
+        const emotion = regulationEmotion.value.trim();
+        const reason = regulationReason.value.trim();
+
+        const selectedOption = document.querySelector(
+            ".regulation-option.selected"
+        );
+
+        if (!situation || !emotion || !selectedOption || !reason) {
+            regulationFeedback.textContent =
+                "Merci de compléter toutes les étapes avant d'enregistrer.";
+            return;
+        }
+
+        const newEntry = {
+            date: new Date().toLocaleDateString("fr-FR"),
+            situation: situation,
+            emotion: emotion,
+            strategy: selectedOption.dataset.strategy,
+            reason: reason
+        };
+
+        regulationEntries.unshift(newEntry);
+
+        localStorage.setItem(
+            "regulationEntries",
+            JSON.stringify(regulationEntries)
+        );
+
+        regulationFeedback.textContent =
+            "Ton exercice a bien été enregistré !";
+
+        regulationSituation.value = "";
+        regulationEmotion.value = "";
+        regulationReason.value = "";
+
+        selectedOption.classList.remove("selected");
+
+        displayRegulationEntries();
+    });
+}
+
+// Afficher les exercices enregistrés au chargement
+displayRegulationEntries();
+
+// =====================================
+// NAVIGATION VERS L'EXERCICE Q4
+// =====================================
+
+const openBreathingButton = document.getElementById("open-breathing");
+const breathingPanel = document.getElementById("breathing-panel");
+const backToExercisesFromBreathing = document.getElementById("back-to-exercises-from-breathing");
+
+if (openBreathingButton && breathingPanel && exercisesPanel) {
+    openBreathingButton.addEventListener("click", function () {
+        exercisesPanel.hidden = true;
+        breathingPanel.hidden = false;
+        breathingPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+if (backToExercisesFromBreathing && breathingPanel && exercisesPanel) {
+    backToExercisesFromBreathing.addEventListener("click", function () {
+        breathingPanel.hidden = true;
+        exercisesPanel.hidden = false;
+        exercisesPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+// =====================================
+// Q4 : INTERACTION DES CURSEURS
+// =====================================
+
+const breathingIntensityBefore = document.getElementById("breathing-intensity-before");
+const breathingBeforeValue = document.getElementById("breathing-before-value");
+
+const breathingIntensityAfter = document.getElementById("breathing-intensity-after");
+const breathingAfterValue = document.getElementById("breathing-after-value");
+
+// Mettre à jour l'intensité avant l'activité
+breathingIntensityBefore.addEventListener("input", function () {
+    breathingBeforeValue.textContent = this.value + " / 5";
+});
+
+// Mettre à jour l'intensité après l'activité
+breathingIntensityAfter.addEventListener("input", function () {
+    breathingAfterValue.textContent = this.value + " / 5";
+});
+
+
+// =====================================
+// Q4 : ENREGISTREMENT DES EXERCICES
+// =====================================
+
+const breathingEmotionBefore = document.getElementById("breathing-emotion-before");
+const breathingEmotionAfter = document.getElementById("breathing-emotion-after");
+const breathingComment = document.getElementById("breathing-comment");
+
+const saveBreathingButton = document.getElementById("save-breathing-entry");
+const breathingFeedback = document.getElementById("breathing-feedback");
+const breathingEntriesList = document.getElementById("breathing-entries-list");
+
+// Récupérer les exercices enregistrés
+let breathingEntries =
+    JSON.parse(localStorage.getItem("breathingEntries")) || [];
+
+// Afficher l'historique
+function displayBreathingEntries() {
+    breathingEntriesList.innerHTML = "";
+
+    if (breathingEntries.length === 0) {
+        breathingEntriesList.innerHTML =
+            "<p>Aucun exercice enregistré pour le moment.</p>";
+        return;
+    }
+
+    breathingEntries.forEach(function (entry, index) {
+        const card = document.createElement("article");
+        card.classList.add("emotion-entry-card");
+
+        const date = document.createElement("p");
+        date.classList.add("emotion-entry-date");
+        date.textContent = entry.date;
+
+        const emotionBefore = document.createElement("p");
+        emotionBefore.textContent =
+            "Avant : " + entry.emotionBefore +
+            " (intensité : " + entry.intensityBefore + "/5)";
+
+        const emotionAfter = document.createElement("p");
+        emotionAfter.textContent =
+            "Après : " + entry.emotionAfter +
+            " (intensité : " + entry.intensityAfter + "/5)";
+
+        const comment = document.createElement("p");
+        comment.textContent = "Mon ressenti : " + entry.comment;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.classList.add("delete-emotion-entry");
+        deleteButton.textContent = "Supprimer";
+
+        deleteButton.addEventListener("click", function () {
+            breathingEntries.splice(index, 1);
+
+            localStorage.setItem(
+                "breathingEntries",
+                JSON.stringify(breathingEntries)
+            );
+
+            displayBreathingEntries();
+        });
+
+        card.append(date, emotionBefore, emotionAfter, comment, deleteButton);
+        breathingEntriesList.appendChild(card);
+    });
+}
+
+// Enregistrer un exercice
+if (saveBreathingButton) {
+    saveBreathingButton.addEventListener("click", function () {
+        const emotionBefore = breathingEmotionBefore.value.trim();
+        const emotionAfter = breathingEmotionAfter.value.trim();
+        const comment = breathingComment.value.trim();
+
+        if (!emotionBefore || !emotionAfter || !comment) {
+            breathingFeedback.textContent =
+                "Merci de compléter toutes les étapes avant d'enregistrer.";
+            return;
+        }
+
+        const newEntry = {
+            date: new Date().toLocaleDateString("fr-FR"),
+            emotionBefore: emotionBefore,
+            intensityBefore: breathingIntensityBefore.value,
+            emotionAfter: emotionAfter,
+            intensityAfter: breathingIntensityAfter.value,
+            comment: comment
+        };
+
+        breathingEntries.unshift(newEntry);
+
+        localStorage.setItem(
+            "breathingEntries",
+            JSON.stringify(breathingEntries)
+        );
+
+        breathingFeedback.textContent =
+            "Ton exercice a bien été enregistré !";
+
+        breathingEmotionBefore.value = "";
+        breathingEmotionAfter.value = "";
+        breathingComment.value = "";
+
+        breathingIntensityBefore.value = 3;
+        breathingBeforeValue.textContent = "3 / 5";
+
+        breathingIntensityAfter.value = 3;
+        breathingAfterValue.textContent = "3 / 5";
+
+        displayBreathingEntries();
+    });
+}
+
+// Afficher les exercices enregistrés au chargement
+displayBreathingEntries();
+
+
+// =====================================
+// NAVIGATION VERS L'EXERCICE Q7
+// =====================================
+
+const openHelpButton = document.getElementById("open-help");
+const helpPanel = document.getElementById("help-panel");
+const backToExercisesFromHelp = document.getElementById("back-to-exercises-from-help");
+
+if (openHelpButton && helpPanel && exercisesPanel) {
+    openHelpButton.addEventListener("click", function () {
+        exercisesPanel.hidden = true;
+        helpPanel.hidden = false;
+        helpPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+if (backToExercisesFromHelp && helpPanel && exercisesPanel) {
+    backToExercisesFromHelp.addEventListener("click", function () {
+        helpPanel.hidden = true;
+        exercisesPanel.hidden = false;
+        exercisesPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+// =====================================
+// Q7 : ENREGISTREMENT DES EXERCICES
+// =====================================
+
+const helpDifficulty = document.getElementById("help-difficulty");
+const helpNeed = document.getElementById("help-need");
+const helpRequest = document.getElementById("help-request");
+
+const saveHelpButton = document.getElementById("save-help-entry");
+const helpFeedback = document.getElementById("help-feedback");
+const helpEntriesList = document.getElementById("help-entries-list");
+
+// Récupérer les exercices enregistrés
+let helpEntries = JSON.parse(localStorage.getItem("helpEntries")) || [];
+
+// Afficher l'historique
+function displayHelpEntries() {
+    helpEntriesList.innerHTML = "";
+
+    if (helpEntries.length === 0) {
+        helpEntriesList.innerHTML =
+            "<p>Aucun exercice enregistré pour le moment.</p>";
+        return;
+    }
+
+    helpEntries.forEach(function (entry, index) {
+        const card = document.createElement("article");
+        card.classList.add("emotion-entry-card");
+
+        const date = document.createElement("p");
+        date.classList.add("emotion-entry-date");
+        date.textContent = entry.date;
+
+        const difficulty = document.createElement("p");
+        difficulty.textContent = "Difficulté : " + entry.difficulty;
+
+        const need = document.createElement("p");
+        need.textContent = "Besoin : " + entry.need;
+
+        const people = document.createElement("p");
+        people.textContent = "Personnes de confiance : " + entry.people.join(", ");
+
+        const request = document.createElement("p");
+        request.textContent = "Demande formulée : " + entry.request;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.classList.add("delete-emotion-entry");
+        deleteButton.textContent = "Supprimer";
+
+        deleteButton.addEventListener("click", function () {
+            helpEntries.splice(index, 1);
+
+            localStorage.setItem("helpEntries", JSON.stringify(helpEntries));
+
+            displayHelpEntries();
+        });
+
+        card.append(date, difficulty, need, people, request, deleteButton);
+        helpEntriesList.appendChild(card);
+    });
+}
+
+// Enregistrer un exercice
+if (saveHelpButton) {
+    saveHelpButton.addEventListener("click", function () {
+        const difficulty = helpDifficulty.value.trim();
+        const need = helpNeed.value.trim();
+        const request = helpRequest.value.trim();
+
+        const selectedPeople = document.querySelectorAll(
+            'input[name="help-person"]:checked'
+        );
+
+        const people = Array.from(selectedPeople).map(function (checkbox) {
+            return checkbox.value;
+        });
+
+        if (!difficulty || !need || people.length === 0 || !request) {
+            helpFeedback.textContent =
+                "Merci de compléter toutes les étapes avant d'enregistrer.";
+            return;
+        }
+
+        const newEntry = {
+            date: new Date().toLocaleDateString("fr-FR"),
+            difficulty: difficulty,
+            need: need,
+            people: people,
+            request: request
+        };
+
+        helpEntries.unshift(newEntry);
+
+        localStorage.setItem("helpEntries", JSON.stringify(helpEntries));
+
+        helpFeedback.textContent =
+            "Ton exercice a bien été enregistré !";
+
+        helpDifficulty.value = "";
+        helpNeed.value = "";
+        helpRequest.value = "";
+
+        document.querySelectorAll('input[name="help-person"]').forEach(function (checkbox) {
+            checkbox.checked = false;
+        });
+
+        displayHelpEntries();
+    });
+}
+
+// Afficher les exercices enregistrés au chargement
+displayHelpEntries();
+
+
+// =====================================
+// NAVIGATION VERS L'EXERCICE Q8
+// =====================================
+
+const openDigitalSupportButton = document.getElementById("open-digital-support");
+const digitalSupportPanel = document.getElementById("digital-support-panel");
+const backToExercisesFromDigital = document.getElementById("back-to-exercises-from-digital");
+
+if (openDigitalSupportButton && digitalSupportPanel && exercisesPanel) {
+    openDigitalSupportButton.addEventListener("click", function () {
+        exercisesPanel.hidden = true;
+        digitalSupportPanel.hidden = false;
+        digitalSupportPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+if (backToExercisesFromDigital && digitalSupportPanel && exercisesPanel) {
+    backToExercisesFromDigital.addEventListener("click", function () {
+        digitalSupportPanel.hidden = true;
+        exercisesPanel.hidden = false;
+        exercisesPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+// =====================================
+// SAUVEGARDE DE L'EXERCICE Q8
+// =====================================
+
+const saveDigitalEntryButton = document.getElementById("save-digital-entry");
+const digitalFeedback = document.getElementById("digital-feedback");
+const digitalEntriesList = document.getElementById("digital-entries-list");
+
+const digitalFields = [
+    document.getElementById("digital-answer-1"),
+    document.getElementById("digital-human-1"),
+    document.getElementById("digital-answer-2"),
+    document.getElementById("digital-human-2"),
+    document.getElementById("digital-answer-3"),
+    document.getElementById("digital-human-3")
+];
+
+let digitalEntries = JSON.parse(localStorage.getItem("digitalEntries")) || [];
+
+function displayDigitalEntries() {
+    digitalEntriesList.innerHTML = "";
+
+    digitalEntries.forEach(function (entry, index) {
+        const card = document.createElement("div");
+        card.classList.add("emotion-entry-card");
+
+        const date = document.createElement("p");
+        date.classList.add("emotion-entry-date");
+        date.textContent = entry.date;
+
+        card.appendChild(date);
+
+        entry.answers.forEach(function (answer, answerIndex) {
+            const question = document.createElement("h4");
+            question.textContent = "Réponse " + (answerIndex + 1);
+
+            const answerText = document.createElement("p");
+            answerText.textContent = answer.digital;
+
+            const humanText = document.createElement("p");
+            humanText.textContent = "Aide humaine : " + answer.human;
+
+            card.appendChild(question);
+            card.appendChild(answerText);
+            card.appendChild(humanText);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Supprimer";
+        deleteButton.classList.add("delete-emotion-entry");
+
+        deleteButton.addEventListener("click", function () {
+            digitalEntries.splice(index, 1);
+            localStorage.setItem("digitalEntries", JSON.stringify(digitalEntries));
+            displayDigitalEntries();
+        });
+
+        card.appendChild(deleteButton);
+        digitalEntriesList.appendChild(card);
+    });
+}
+
+if (saveDigitalEntryButton && digitalFeedback && digitalEntriesList) {
+    saveDigitalEntryButton.addEventListener("click", function () {
+        const values = digitalFields.map(function (field) {
+            return field.value.trim();
+        });
+
+        if (values.some(function (value) {
+            return value === "";
+        })) {
+            digitalFeedback.textContent = "Merci de répondre aux six champs avant d'enregistrer.";
+            return;
+        }
+
+        const newEntry = {
+            date: new Date().toLocaleString("fr-FR"),
+            answers: [
+                { digital: values[0], human: values[1] },
+                { digital: values[2], human: values[3] },
+                { digital: values[4], human: values[5] }
+            ]
+        };
+
+        digitalEntries.push(newEntry);
+        localStorage.setItem("digitalEntries", JSON.stringify(digitalEntries));
+
+        digitalFields.forEach(function (field) {
+            field.value = "";
+        });
+
+        digitalFeedback.textContent = "Tes réponses ont bien été enregistrées.";
+        displayDigitalEntries();
+    });
+}
+
+displayDigitalEntries();
+
+
+// Navigation de l'exercice Q9 : dilemme éthique
+const openEthicsButton = document.getElementById("open-ethics");
+const ethicsPanel = document.getElementById("ethics-panel");
+const backToExercisesFromEthics = document.getElementById("back-to-exercises-from-ethics");
+
+if (openEthicsButton && ethicsPanel && exercisesPanel) {
+    openEthicsButton.addEventListener("click", function () {
+        exercisesPanel.hidden = true;
+        ethicsPanel.hidden = false;
+        ethicsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+if (backToExercisesFromEthics && ethicsPanel && exercisesPanel) {
+    backToExercisesFromEthics.addEventListener("click", function () {
+        ethicsPanel.hidden = true;
+        exercisesPanel.hidden = false;
+        exercisesPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+// Exercice Q9 : enregistrer et afficher les dilemmes éthiques
+const saveEthicsButton = document.getElementById("save-ethics-entry");
+const ethicsFeedback = document.getElementById("ethics-feedback");
+const ethicsEntriesList = document.getElementById("ethics-entries-list");
+
+function displayEthicsEntries() {
+    const entries = JSON.parse(localStorage.getItem("ethicsEntries")) || [];
+
+    ethicsEntriesList.innerHTML = "";
+
+    if (entries.length === 0) {
+        ethicsEntriesList.innerHTML = "<p>Aucun exercice enregistré pour le moment.</p>";
+        return;
+    }
+
+    entries.forEach(function (entry, index) {
+        const card = document.createElement("article");
+        card.className = "emotion-entry-card";
+
+        const date = document.createElement("p");
+        date.className = "emotion-entry-date";
+        date.textContent = entry.date;
+
+        const sections = [
+            ["Le dilemme éthique", entry.dilemma],
+            ["Les différents points de vue", entry.viewpoints],
+            ["Les conséquences possibles", entry.consequences],
+            ["Ma décision", entry.decision]
+        ];
+
+        card.appendChild(date);
+
+        sections.forEach(function (section) {
+            const heading = document.createElement("h3");
+            heading.textContent = section[0];
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent = section[1];
+
+            card.appendChild(heading);
+            card.appendChild(paragraph);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-emotion-entry";
+        deleteButton.textContent = "Supprimer";
+
+        deleteButton.addEventListener("click", function () {
+            const updatedEntries = JSON.parse(localStorage.getItem("ethicsEntries")) || [];
+            updatedEntries.splice(index, 1);
+            localStorage.setItem("ethicsEntries", JSON.stringify(updatedEntries));
+            displayEthicsEntries();
+        });
+
+        card.appendChild(deleteButton);
+        ethicsEntriesList.appendChild(card);
+    });
+}
+
+if (saveEthicsButton && ethicsFeedback && ethicsEntriesList) {
+    saveEthicsButton.addEventListener("click", function () {
+        const dilemma = document.getElementById("ethics-dilemma").value.trim();
+        const viewpoints = document.getElementById("ethics-viewpoints").value.trim();
+        const consequences = document.getElementById("ethics-consequences").value.trim();
+        const decision = document.getElementById("ethics-decision").value.trim();
+
+        if (!dilemma || !viewpoints || !consequences || !decision) {
+            ethicsFeedback.textContent = "Merci de compléter toutes les réponses avant d'enregistrer.";
+            return;
+        }
+
+        const entries = JSON.parse(localStorage.getItem("ethicsEntries")) || [];
+
+        const newEntry = {
+            date: new Date().toLocaleString("fr-FR"),
+            dilemma: dilemma,
+            viewpoints: viewpoints,
+            consequences: consequences,
+            decision: decision
+        };
+
+        entries.push(newEntry);
+        localStorage.setItem("ethicsEntries", JSON.stringify(entries));
+
+        document.getElementById("ethics-dilemma").value = "";
+        document.getElementById("ethics-viewpoints").value = "";
+        document.getElementById("ethics-consequences").value = "";
+        document.getElementById("ethics-decision").value = "";
+
+        ethicsFeedback.textContent = "Ton exercice a bien été enregistré.";
+        displayEthicsEntries();
+    });
+}
+
+displayEthicsEntries();
+
+
+// Navigation de l'exercice Q10 : confidentialité et consentement
+const openConfidentialityButton = document.getElementById("open-confidentiality");
+const confidentialityPanel = document.getElementById("confidentiality-panel");
+const backToExercisesFromConfidentiality = document.getElementById("back-to-exercises-from-confidentiality");
+
+if (openConfidentialityButton && confidentialityPanel && exercisesPanel) {
+    openConfidentialityButton.addEventListener("click", function () {
+        exercisesPanel.hidden = true;
+        confidentialityPanel.hidden = false;
+        confidentialityPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+if (backToExercisesFromConfidentiality && confidentialityPanel && exercisesPanel) {
+    backToExercisesFromConfidentiality.addEventListener("click", function () {
+        confidentialityPanel.hidden = true;
+        exercisesPanel.hidden = false;
+        exercisesPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+// Exercice Q10 : enregistrer et afficher les réponses
+const saveConfidentialityButton = document.getElementById("save-confidentiality-entry");
+const confidentialityFeedback = document.getElementById("confidentiality-feedback");
+const confidentialityEntriesList = document.getElementById("confidentiality-entries-list");
+
+function displayConfidentialityEntries() {
+    const entries = JSON.parse(localStorage.getItem("confidentialityEntries")) || [];
+
+    confidentialityEntriesList.innerHTML = "";
+
+    if (entries.length === 0) {
+        confidentialityEntriesList.innerHTML = "<p>Aucun exercice enregistré pour le moment.</p>";
+        return;
+    }
+
+    entries.forEach(function (entry, index) {
+        const card = document.createElement("article");
+        card.className = "emotion-entry-card";
+
+        const date = document.createElement("p");
+        date.className = "emotion-entry-date";
+        date.textContent = entry.date;
+        card.appendChild(date);
+
+        const sections = [
+            ["Situation 1 : une confidence partagée", entry.answer1],
+            ["Situation 2 : une photo de groupe", entry.answer2],
+            ["Situation 3 : des informations personnelles", entry.answer3],
+            ["Les principes à respecter", entry.principles]
+        ];
+
+        sections.forEach(function (section) {
+            const heading = document.createElement("h3");
+            heading.textContent = section[0];
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent = section[1];
+
+            card.appendChild(heading);
+            card.appendChild(paragraph);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-emotion-entry";
+        deleteButton.textContent = "Supprimer";
+
+        deleteButton.addEventListener("click", function () {
+            const updatedEntries = JSON.parse(localStorage.getItem("confidentialityEntries")) || [];
+            updatedEntries.splice(index, 1);
+            localStorage.setItem("confidentialityEntries", JSON.stringify(updatedEntries));
+            displayConfidentialityEntries();
+        });
+
+        card.appendChild(deleteButton);
+        confidentialityEntriesList.appendChild(card);
+    });
+}
+
+if (saveConfidentialityButton && confidentialityFeedback && confidentialityEntriesList) {
+    saveConfidentialityButton.addEventListener("click", function () {
+        const answer1 = document.getElementById("confidentiality-answer-1").value.trim();
+        const answer2 = document.getElementById("confidentiality-answer-2").value.trim();
+        const answer3 = document.getElementById("confidentiality-answer-3").value.trim();
+        const principles = document.getElementById("confidentiality-principles").value.trim();
+
+        if (!answer1 || !answer2 || !answer3 || !principles) {
+            confidentialityFeedback.textContent = "Merci de compléter toutes les réponses avant d'enregistrer.";
+            return;
+        }
+
+        const entries = JSON.parse(localStorage.getItem("confidentialityEntries")) || [];
+
+        const newEntry = {
+            date: new Date().toLocaleString("fr-FR"),
+            answer1: answer1,
+            answer2: answer2,
+            answer3: answer3,
+            principles: principles
+        };
+
+        entries.push(newEntry);
+        localStorage.setItem("confidentialityEntries", JSON.stringify(entries));
+
+        document.getElementById("confidentiality-answer-1").value = "";
+        document.getElementById("confidentiality-answer-2").value = "";
+        document.getElementById("confidentiality-answer-3").value = "";
+        document.getElementById("confidentiality-principles").value = "";
+
+        confidentialityFeedback.textContent = "Ton exercice a bien été enregistré.";
+        displayConfidentialityEntries();
+    });
+}
+
+displayConfidentialityEntries();

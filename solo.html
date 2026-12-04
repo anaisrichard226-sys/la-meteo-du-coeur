@@ -127,6 +127,129 @@
                 </button>
             </article>
 
+
+            <article class="exercise-card">
+                <p class="exercise-category">A1 – Reconnaître et nommer ses émotions</p>
+                <h2>📝 Comprendre mes émotions et mes besoins</h2>
+                <p>
+                    Apprends à identifier les situations qui provoquent tes émotions,
+                    les besoins associés et les demandes que tu pourrais formuler.
+                </p>
+                <button type="button" id="open-cnv">
+                    Commencer l'exercice
+                </button>
+            </article>
+
+            <!-- Exercice Q3 -->
+            <article class="exercise-card">
+                <p class="exercise-category">
+                    A2 – Réguler ses émotions
+                </p>
+
+                <h2>🌿 Apprendre à réguler mes émotions</h2>
+
+                <p>
+                    Découvre différentes stratégies pour faire face à une émotion forte
+                    et choisis celle qui pourrait t'aider dans une situation donnée.
+                </p>
+
+                <button type="button" id="open-regulation">
+                    Commencer l'exercice
+                </button>
+            </article>
+
+            <!-- Exercice Q4 -->
+<article class="exercise-card">
+    <p class="exercise-category">
+        A2 – Réguler ses émotions
+    </p>
+
+    <h2>🌬️ Faire le point sur mes émotions</h2>
+
+    <p>
+        Découvre une courte activité de respiration, puis observe
+        si ton état émotionnel évolue avant et après l'exercice.
+    </p>
+
+    <button type="button" id="open-breathing">
+        Commencer l'exercice
+    </button>
+</article>
+
+<!-- Exercice Q7 -->
+<article class="exercise-card">
+    <p class="exercise-category">
+        A4 – Vulnérabilité et demande d'aide
+    </p>
+
+    <h2>🤝 Apprendre à demander de l'aide</h2>
+
+    <p>
+        Apprends à reconnaître les situations dans lesquelles tu as besoin
+        de soutien et à formuler une demande auprès d'une personne de confiance.
+    </p>
+
+    <button type="button" id="open-help">
+        Commencer l'exercice
+    </button>
+</article>
+
+<!-- Exercice Q8 -->
+<article class="exercise-card">
+    <p class="exercise-category">
+        A4 – Vulnérabilité et discernement
+    </p>
+
+    <h2>💻 Les limites du soutien numérique</h2>
+
+    <p>
+        Découvre trois situations et apprends à reconnaître
+        quand un outil numérique peut aider et quand il est
+        important de demander un soutien humain.
+    </p>
+
+    <button type="button" id="open-digital-support">
+        Commencer l'exercice
+    </button>
+</article>
+
+<!-- Exercice Q9 -->
+<article class="exercise-card">
+    <p class="exercise-category">
+        A5 – Éthique et discernement
+    </p>
+
+    <h2>⚖️ Analyser un dilemme éthique</h2>
+
+    <p>
+        Apprends à examiner une situation délicate en prenant en compte
+        différents points de vue, les conséquences possibles et tes valeurs.
+    </p>
+
+    <button type="button" id="open-ethics">
+        Commencer l'exercice
+    </button>
+</article>
+
+<!-- Exercice Q10 -->
+<article class="exercise-card">
+    <p class="exercise-category">
+        A5 – Éthique et discernement
+    </p>
+
+    <h2>🔒 Respecter la confidentialité et le consentement</h2>
+
+    <p>
+        Apprends à protéger les informations personnelles des autres,
+        à respecter leur vie privée et à demander leur accord avant
+        de partager des informations les concernant.
+    </p>
+
+    <button type="button" id="open-confidentiality">
+        Commencer l'exercice
+    </button>
+</article>
+
         </section>
 
 
@@ -222,6 +345,631 @@
     </section>
 
 
+<!-- Exercice : grille de communication non violente -->
+<section id="cnv-panel" class="emotion-wheel-panel" hidden>
+
+    <button type="button" id="back-to-exercises-from-cnv">
+        ← Retour aux exercices
+    </button>
+
+    <div class="exercises-heading">
+        <p>EXERCICE A1 – QUESTION 2</p>
+        <h1>📝 Comprendre mes émotions et mes besoins</h1>
+        <p>
+            Prends le temps de réfléchir à une situation vécue
+            et à ce qu'elle a provoqué chez toi.
+        </p>
+    </div>
+
+    <div class="emotion-step">
+        <h2>1. Observation : que s'est-il passé ?</h2>
+        <p>Décris les faits de manière concrète, sans jugement.</p>
+        <textarea id="cnv-observation" rows="4" maxlength="1000"
+            placeholder="Exemple : Lors d'un travail de groupe, mes idées n'ont pas été prises en compte..."></textarea>
+    </div>
+
+    <div class="emotion-step">
+        <h2>2. Sentiment : qu'as-tu ressenti ?</h2>
+        <p>Identifie les émotions que cette situation a provoquées.</p>
+        <textarea id="cnv-feeling" rows="3" maxlength="500"
+            placeholder="Exemple : Je me suis senti·e frustré·e et déçu·e..."></textarea>
+    </div>
+
+    <div class="emotion-step">
+        <h2>3. Besoin : de quoi avais-tu besoin ?</h2>
+        <p>Essaie d'identifier ce qui était important pour toi.</p>
+        <textarea id="cnv-need" rows="3" maxlength="500"
+            placeholder="Exemple : J'avais besoin d'écoute et de reconnaissance..."></textarea>
+    </div>
+
+    <div class="emotion-step">
+        <h2>4. Demande : qu'aurais-tu aimé demander ?</h2>
+        <p>Formule une demande concrète et réalisable.</p>
+        <textarea id="cnv-request" rows="3" maxlength="500"
+            placeholder="Exemple : J'aimerais que chacun puisse présenter ses idées à tour de rôle..."></textarea>
+    </div>
+
+    <button type="button" id="save-cnv-entry">
+        Enregistrer mon exercice
+    </button>
+
+    <p id="cnv-feedback" aria-live="polite"></p>
+
+    <div class="emotion-history">
+        <h2>Mes exercices enregistrés</h2>
+        <div id="cnv-entries-list">
+            <p>Aucun exercice enregistré pour le moment.</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- Exercice Q3 : régulation des émotions -->
+<section id="regulation-panel" class="emotion-wheel-panel" hidden>
+
+    <button type="button" id="back-to-exercises-from-regulation">
+        ← Retour aux exercices
+    </button>
+
+    <div class="exercises-heading">
+        <p>EXERCICE A2 – QUESTION 3</p>
+        <h1>🌿 Apprendre à réguler mes émotions</h1>
+        <p>
+            Découvre différentes stratégies pour faire face à une émotion forte.
+            Il n'existe pas une seule bonne manière de réagir :
+            l'objectif est de trouver ce qui peut t'aider.
+        </p>
+    </div>
+
+    <div class="emotion-step">
+        <h2>1. Quelle situation souhaites-tu comprendre ?</h2>
+        <p>
+            Décris brièvement une situation qui a provoqué une émotion forte.
+            Tu peux aussi choisir une situation fictive.
+        </p>
+        <textarea id="regulation-situation" rows="4" maxlength="1000"
+            placeholder="Exemple : J'ai reçu une remarque qui m'a contrarié·e..."></textarea>
+    </div>
+
+    <div class="emotion-step">
+        <h2>2. Quelle émotion as-tu ressentie ?</h2>
+        <textarea id="regulation-emotion" rows="2" maxlength="300"
+            placeholder="Exemple : De la colère, de la tristesse, de la peur..."></textarea>
+    </div>
+
+    <div class="emotion-step">
+        <h2>3. Quelle stratégie pourrais-tu essayer ?</h2>
+        <p>Lis les propositions et choisis celle qui te semble la plus adaptée.</p>
+
+        <div class="emotion-options" id="regulation-strategies">
+            <button type="button" class="regulation-option" data-strategy="Prendre un moment pour respirer calmement">
+                🌬️ Prendre un moment pour respirer calmement
+            </button>
+
+            <button type="button" class="regulation-option" data-strategy="Prendre du recul et envisager une autre interprétation de la situation">
+                💭 Prendre du recul et envisager une autre interprétation
+            </button>
+
+            <button type="button" class="regulation-option" data-strategy="Écrire ce que je ressens">
+                ✍️ Écrire ce que je ressens
+            </button>
+
+            <button type="button" class="regulation-option" data-strategy="En parler à une personne de confiance">
+                💬 En parler à une personne de confiance
+            </button>
+
+            <button type="button" class="regulation-option" data-strategy="Faire une activité calme qui me fait du bien">
+                🌱 Faire une activité calme
+            </button>
+        </div>
+    </div>
+
+    <div class="emotion-step">
+        <h2>4. Pourquoi cette stratégie pourrait-elle t'aider ?</h2>
+        <textarea id="regulation-reason" rows="3" maxlength="500"
+            placeholder="Explique ce que cette stratégie pourrait t'apporter..."></textarea>
+    </div>
+
+    <button type="button" id="save-regulation-entry">
+        Enregistrer mon exercice
+    </button>
+
+    <p id="regulation-feedback" aria-live="polite"></p>
+
+    <div class="emotion-history">
+        <h2>Mes exercices enregistrés</h2>
+        <div id="regulation-entries-list">
+            <p>Aucun exercice enregistré pour le moment.</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- Exercice Q4 : respiration et évaluation émotionnelle -->
+<section id="breathing-panel" class="emotion-wheel-panel" hidden>
+
+    <button type="button" id="back-to-exercises-from-breathing">
+        ← Retour aux exercices
+    </button>
+
+    <div class="exercises-heading">
+        <p>EXERCICE A2 – QUESTION 4</p>
+        <h1>🌬️ Faire le point sur mes émotions</h1>
+        <p>
+            Prends un moment pour observer ton état émotionnel.
+            Tu vas ensuite réaliser une courte activité de respiration
+            et comparer tes ressentis avant et après.
+        </p>
+    </div>
+
+    <div class="emotion-step">
+        <h2>1. Comment te sens-tu avant l'activité ?</h2>
+
+        <label for="breathing-emotion-before">
+            Quelle émotion ressens-tu ?
+        </label>
+        <textarea id="breathing-emotion-before" rows="2" maxlength="300"
+            placeholder="Exemple : Je me sens stressé·e..."></textarea>
+
+        <label for="breathing-intensity-before">
+            Quelle est son intensité ?
+        </label>
+        <p>1 = très faible ; 5 = très forte</p>
+        <input type="range" id="breathing-intensity-before"
+            min="1" max="5" value="3">
+        <span id="breathing-before-value">3 / 5</span>
+    </div>
+
+    <div class="emotion-step">
+        <h2>2. Activité de respiration guidée</h2>
+        <p>
+            Installe-toi confortablement, si tu le souhaites.
+            Inspire doucement, puis expire tranquillement, sans forcer.
+            Recommence à ton rythme pendant quelques instants.
+        </p>
+        <p>
+            Tu peux arrêter à tout moment si tu ressens un inconfort.
+        </p>
+        <p>Quand tu as terminé, passe à l'étape suivante.</p>
+    </div>
+
+    <div class="emotion-step">
+        <h2>3. Comment te sens-tu après l'activité ?</h2>
+
+        <label for="breathing-emotion-after">
+            Quelle émotion ressens-tu maintenant ?
+        </label>
+        <textarea id="breathing-emotion-after" rows="2" maxlength="300"
+            placeholder="Exemple : Je me sens plus calme..."></textarea>
+
+        <label for="breathing-intensity-after">
+            Quelle est son intensité ?
+        </label>
+        <p>1 = très faible ; 5 = très forte</p>
+        <input type="range" id="breathing-intensity-after"
+            min="1" max="5" value="3">
+        <span id="breathing-after-value">3 / 5</span>
+    </div>
+
+    <div class="emotion-step">
+        <h2>4. Quel effet cette activité a-t-elle eu sur toi ?</h2>
+        <textarea id="breathing-comment" rows="4" maxlength="1000"
+            placeholder="As-tu remarqué un changement ? Comment expliques-tu tes ressentis ?"></textarea>
+    </div>
+
+    <button type="button" id="save-breathing-entry">
+        Enregistrer mon exercice
+    </button>
+
+    <p id="breathing-feedback" aria-live="polite"></p>
+
+    <div class="emotion-history">
+        <h2>Mes exercices enregistrés</h2>
+        <div id="breathing-entries-list">
+            <p>Aucun exercice enregistré pour le moment.</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- Exercice Q7 : demander de l'aide -->
+<section id="help-panel" class="emotion-wheel-panel" hidden>
+
+    <button type="button" id="back-to-exercises-from-help">
+        ← Retour aux exercices
+    </button>
+
+    <div class="exercises-heading">
+        <p>EXERCICE A4 – QUESTION 7</p>
+        <h1>🤝 Apprendre à demander de l'aide</h1>
+        <p>
+            Découvre une situation fictive et réfléchis à la manière
+            de demander du soutien à une personne de confiance.
+        </p>
+    </div>
+
+    <div class="emotion-step">
+        <h2>1. Lis la situation</h2>
+
+        <p>
+            Alex rencontre des difficultés dans un travail de groupe.
+            Il ne comprend pas certaines consignes, prend du retard
+            et commence à se sentir dépassé. Il hésite à en parler,
+            car il a peur de déranger les autres.
+        </p>
+    </div>
+
+    <div class="emotion-step">
+        <h2>2. Quelle difficulté rencontre Alex ?</h2>
+
+        <textarea id="help-difficulty" rows="3" maxlength="500"
+            placeholder="Explique ce qui pose problème à Alex..."></textarea>
+    </div>
+
+    <div class="emotion-step">
+        <h2>3. Pourquoi pourrait-il avoir besoin d'aide ?</h2>
+
+        <textarea id="help-need" rows="3" maxlength="500"
+            placeholder="Qu'est-ce qui pourrait l'aider à avancer ?"></textarea>
+    </div>
+
+    <div class="emotion-step">
+        <h2>4. Vers qui pourrait-il se tourner ?</h2>
+
+        <p>Choisis une ou plusieurs personnes de confiance.</p>
+
+        <div id="help-people-options">
+            <label>
+                <input type="checkbox" name="help-person" value="Un ami">
+                Un ami
+            </label>
+
+            <label>
+                <input type="checkbox" name="help-person" value="Un membre de sa famille">
+                Un membre de sa famille
+            </label>
+
+            <label>
+                <input type="checkbox" name="help-person" value="Un enseignant">
+                Un enseignant
+            </label>
+
+            <label>
+                <input type="checkbox" name="help-person" value="Un autre adulte de confiance">
+                Un autre adulte de confiance
+            </label>
+        </div>
+    </div>
+
+    <div class="emotion-step">
+        <h2>5. Comment pourrait-il formuler sa demande ?</h2>
+
+        <p>
+            Rédige un message simple pour expliquer sa difficulté
+            et demander un soutien concret.
+        </p>
+
+        <textarea id="help-request" rows="4" maxlength="1000"
+            placeholder="Exemple : J'ai du mal à comprendre certaines consignes. Est-ce que tu pourrais m'aider à les reprendre ?"></textarea>
+    </div>
+
+    <button type="button" id="save-help-entry">
+        Enregistrer mon exercice
+    </button>
+
+    <p id="help-feedback" aria-live="polite"></p>
+
+    <div class="emotion-history">
+        <h2>Mes exercices enregistrés</h2>
+        <div id="help-entries-list">
+            <p>Aucun exercice enregistré pour le moment.</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- Exercice Q8 : limites du soutien numérique -->
+<section id="digital-support-panel" class="emotion-wheel-panel" hidden>
+
+    <button type="button" id="back-to-exercises-from-digital">
+        ← Retour aux exercices
+    </button>
+
+    <div class="exercises-heading">
+        <p>EXERCICE A4 – QUESTION 8</p>
+        <h1>💻 Les limites du soutien numérique</h1>
+        <p>
+            Analyse trois situations pour comprendre ce qu'un outil
+            numérique peut apporter et quand un soutien humain est important.
+        </p>
+    </div>
+
+    <!-- Situation 1 -->
+    <div class="emotion-step">
+        <h2>1. Situation : une journée difficile</h2>
+
+        <p>
+            Sam a passé une mauvaise journée et souhaite mettre des mots
+            sur ses émotions. Il utilise une application de journal
+            émotionnel pour noter ce qu'il ressent.
+        </p>
+
+        <label for="digital-answer-1">
+            Que peut lui apporter cet outil numérique ?
+        </label>
+        <textarea id="digital-answer-1" rows="3" maxlength="500"
+            placeholder="Explique ce que l'application peut lui apporter..."></textarea>
+
+        <label for="digital-human-1">
+            Dans quelle situation pourrait-il avoir besoin d'en parler
+            à une personne de confiance ?
+        </label>
+        <textarea id="digital-human-1" rows="3" maxlength="500"
+            placeholder="Explique pourquoi un échange humain pourrait être utile..."></textarea>
+    </div>
+
+    <!-- Situation 2 -->
+    <div class="emotion-step">
+        <h2>2. Situation : une question importante</h2>
+
+        <p>
+            Lina se pose une question sur une difficulté personnelle.
+            Elle consulte un assistant numérique qui lui propose
+            plusieurs informations et conseils généraux.
+        </p>
+
+        <label for="digital-answer-2">
+            Pourquoi doit-elle garder un regard critique sur les réponses ?
+        </label>
+        <textarea id="digital-answer-2" rows="3" maxlength="500"
+            placeholder="Explique pourquoi les réponses numériques peuvent avoir des limites..."></textarea>
+
+        <label for="digital-human-2">
+            Vers qui pourrait-elle se tourner pour obtenir un accompagnement adapté ?
+        </label>
+        <textarea id="digital-human-2" rows="3" maxlength="500"
+            placeholder="Propose une personne ou un professionnel de confiance..."></textarea>
+    </div>
+
+    <!-- Situation 3 -->
+    <div class="emotion-step">
+        <h2>3. Situation : un besoin de soutien</h2>
+
+        <p>
+            Noa traverse une période difficile et utilise régulièrement
+            un outil numérique pour exprimer ses ressentis. Il réalise
+            qu'il aurait aussi besoin de parler avec quelqu'un.
+        </p>
+
+        <label for="digital-answer-3">
+            Quelles sont les limites de l'accompagnement numérique dans cette situation ?
+        </label>
+        <textarea id="digital-answer-3" rows="3" maxlength="500"
+            placeholder="Explique ce que l'outil ne peut pas remplacer..."></textarea>
+
+        <label for="digital-human-3">
+            Quelle démarche pourrait-il entreprendre pour obtenir du soutien humain ?
+        </label>
+        <textarea id="digital-human-3" rows="3" maxlength="500"
+            placeholder="Propose une démarche concrète..."></textarea>
+    </div>
+
+    <button type="button" id="save-digital-entry">
+        Enregistrer mon exercice
+    </button>
+
+    <p id="digital-feedback" aria-live="polite"></p>
+
+    <div class="emotion-history">
+        <h2>Mes exercices enregistrés</h2>
+        <div id="digital-entries-list">
+            <p>Aucun exercice enregistré pour le moment.</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- Exercice Q9 : analyser un dilemme éthique -->
+<section id="ethics-panel" class="emotion-wheel-panel" hidden>
+
+    <button type="button" id="back-to-exercises-from-ethics">
+        ← Retour aux exercices
+    </button>
+
+    <div class="exercises-heading">
+        <p>EXERCICE A5 – QUESTION 9</p>
+        <h1>⚖️ Analyser un dilemme éthique</h1>
+        <p>
+            Prends le temps d'examiner une situation sous plusieurs angles
+            avant de prendre une décision.
+        </p>
+    </div>
+
+    <div class="emotion-step">
+        <h2>1. Lis la situation</h2>
+
+        <p>
+            Dans le cadre d'un projet scolaire, ton groupe doit rendre
+            un travail commun. Une personne du groupe a très peu participé.
+            Les autres membres souhaitent pourtant inscrire son nom sur
+            le travail comme si elle avait contribué autant qu'eux,
+            pour éviter de lui causer des problèmes.
+        </p>
+
+        <p>
+            Tu dois réfléchir à cette proposition et décider
+            de la manière dont tu souhaites réagir.
+        </p>
+    </div>
+
+    <div class="emotion-step">
+        <h2>2. Quel est le dilemme éthique ?</h2>
+
+        <p>
+            Explique pourquoi cette situation pose un problème
+            et quelles valeurs peuvent entrer en conflit.
+        </p>
+
+        <textarea id="ethics-dilemma" rows="3" maxlength="700"
+            placeholder="Décris le problème et les valeurs concernées..."></textarea>
+    </div>
+
+    <div class="emotion-step">
+        <h2>3. Quels sont les différents points de vue ?</h2>
+
+        <p>
+            Essaie de comprendre la situation du point de vue
+            de chaque personne concernée.
+        </p>
+
+        <textarea id="ethics-viewpoints" rows="4" maxlength="1000"
+            placeholder="Présente les différents points de vue possibles..."></textarea>
+    </div>
+
+    <div class="emotion-step">
+        <h2>4. Quelles seraient les conséquences possibles ?</h2>
+
+        <p>
+            Réfléchis aux conséquences des différentes décisions
+            pour les personnes concernées.
+        </p>
+
+        <textarea id="ethics-consequences" rows="4" maxlength="1000"
+            placeholder="Quelles pourraient être les conséquences de chaque choix ?"></textarea>
+    </div>
+
+    <div class="emotion-step">
+        <h2>5. Quelle décision prendrais-tu ?</h2>
+
+        <p>
+            Justifie ton choix en tenant compte des différents
+            points de vue et des conséquences possibles.
+        </p>
+
+        <textarea id="ethics-decision" rows="4" maxlength="1000"
+            placeholder="Explique la décision que tu prendrais et pourquoi..."></textarea>
+    </div>
+
+    <button type="button" id="save-ethics-entry">
+        Enregistrer mon exercice
+    </button>
+
+    <p id="ethics-feedback" aria-live="polite"></p>
+
+    <div class="emotion-history">
+        <h2>Mes exercices enregistrés</h2>
+
+        <div id="ethics-entries-list">
+            <p>Aucun exercice enregistré pour le moment.</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- Exercice Q10 : confidentialité et consentement -->
+<section id="confidentiality-panel" class="emotion-wheel-panel" hidden>
+
+    <button type="button" id="back-to-exercises-from-confidentiality">
+        ← Retour aux exercices
+    </button>
+
+    <div class="exercises-heading">
+        <p>EXERCICE A5 – QUESTION 10</p>
+        <h1>🔒 Respecter la confidentialité et le consentement</h1>
+        <p>
+            Apprends à protéger les informations personnelles et à
+            respecter le choix de chacun avant de partager quelque chose.
+        </p>
+    </div>
+
+    <div class="emotion-step">
+        <h2>1. Situation : une confidence partagée</h2>
+
+        <p>
+            Un ami te raconte qu'il traverse une période difficile.
+            Il te demande de ne pas en parler aux autres.
+            Plus tard, une autre personne du groupe te demande
+            ce qui lui arrive.
+        </p>
+
+        <p>
+            Comment réagis-tu pour respecter sa confiance et sa vie privée ?
+        </p>
+
+        <textarea id="confidentiality-answer-1" rows="4" maxlength="1000"
+            placeholder="Explique ce que tu ferais et pourquoi..."></textarea>
+    </div>
+
+    <div class="emotion-step">
+        <h2>2. Situation : une photo de groupe</h2>
+
+        <p>
+            Lors d'une activité, tu prends une photo de plusieurs personnes.
+            Tu souhaites la publier sur un réseau social, mais tu n'as pas
+            demandé leur accord.
+        </p>
+
+        <p>
+            Que devrais-tu faire avant de publier cette photo ?
+        </p>
+
+        <textarea id="confidentiality-answer-2" rows="4" maxlength="1000"
+            placeholder="Explique comment tu procéderais..."></textarea>
+    </div>
+
+    <div class="emotion-step">
+        <h2>3. Situation : des informations personnelles</h2>
+
+        <p>
+            Tu participes à un projet dans lequel tu dois recueillir
+            des informations sur les membres d'un groupe.
+            Certaines informations ne sont pas nécessaires au projet.
+        </p>
+
+        <p>
+            Quelles précautions prendrais-tu pour respecter leur vie privée
+            et protéger leurs données personnelles ?
+        </p>
+
+        <textarea id="confidentiality-answer-3" rows="4" maxlength="1000"
+            placeholder="Indique les précautions que tu prendrais..."></textarea>
+    </div>
+
+    <div class="emotion-step">
+        <h2>4. Fais le point sur les principes à respecter</h2>
+
+        <p>
+            Pour chaque situation, pense aux trois principes suivants :
+        </p>
+
+        <ul>
+            <li>**Confidentialité :** ne pas divulguer les informations privées sans raison valable.</li>
+            <li>**Consentement :** demander l'accord des personnes avant de partager leurs informations ou leur image.</li>
+            <li>**Protection des données (RGPD) :** ne recueillir que les informations nécessaires et les protéger.</li>
+        </ul>
+
+        <textarea id="confidentiality-principles" rows="4" maxlength="1000"
+            placeholder="Explique comment ces trois principes s'appliquent aux situations..."></textarea>
+    </div>
+
+    <button type="button" id="save-confidentiality-entry">
+        Enregistrer mon exercice
+    </button>
+
+    <p id="confidentiality-feedback" aria-live="polite"></p>
+
+    <div class="emotion-history">
+        <h2>Mes exercices enregistrés</h2>
+
+        <div id="confidentiality-entries-list">
+            <p>Aucun exercice enregistré pour le moment.</p>
+        </div>
+    </div>
+
+</section>
+
+
 
 <!-- Journal émotionnel -->
 
@@ -272,6 +1020,8 @@
     </div>
 
 </section>
+
+
 
     </main>
 
