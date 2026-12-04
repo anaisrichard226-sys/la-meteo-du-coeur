@@ -648,3 +648,545 @@
 .delete-emotion-entry:hover {
     background-color: #F1E2E2;
 }
+
+
+
+/* ==============================
+   EXERCICE Q2 : COMMUNICATION NON VIOLENTE
+================================= */
+
+/* Zones de réponse */
+
+#cnv-panel textarea {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    box-sizing: border-box;
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #C9D5C9;
+    border-radius: 12px;
+    background-color: #F7F9F6;
+    color: #414A43;
+    font: inherit;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+#cnv-panel textarea:focus {
+    outline: none;
+    border-color: #718675;
+    box-shadow: 0 0 0 3px rgba(113, 134, 117, 0.15);
+}
+
+/* Bouton d'enregistrement */
+
+#save-cnv-entry {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #718675;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#save-cnv-entry:hover {
+    background-color: #566D5B;
+}
+
+/* Message de confirmation */
+
+#cnv-feedback {
+    margin-top: 15px;
+    color: #65796A;
+    font-weight: bold;
+}
+
+
+/* Espacement entre les cartes des exercices */
+
+.exercise-card + .exercise-card {
+    margin-top: 25px;
+}
+
+/* Bouton de l'exercice Q2 */
+
+#open-cnv {
+    margin-top: 15px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #718675;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#open-cnv:hover {
+    background-color: #566D5B;
+}
+
+
+/* =====================================
+   EXERCICE Q3 : RÉGULATION DES ÉMOTIONS
+===================================== */
+
+/* Boutons des stratégies */
+#regulation-strategies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.regulation-option {
+    padding: 14px 18px;
+    border: 1px solid #C9D5C9;
+    border-radius: 12px;
+    background-color: #F7F9F6;
+    color: #414A43;
+    font: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.regulation-option:hover {
+    background-color: #E8EEE7;
+    border-color: #718675;
+}
+
+/* Stratégie sélectionnée */
+.regulation-option.selected {
+    background-color: #718675;
+    border-color: #718675;
+    color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(113, 134, 117, 0.15);
+}
+
+/* Bouton d'enregistrement */
+#save-regulation-entry {
+    margin-top: 15px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #718675;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#save-regulation-entry:hover {
+    background-color: #566D5B;
+}
+
+/* Message de confirmation */
+#regulation-feedback {
+    margin-top: 15px;
+    color: #65796A;
+    font-weight: bold;
+}
+
+/* Bouton pour ouvrir l'exercice Q3 */
+#open-regulation {
+    margin-top: 15px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #718675;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#open-regulation:hover {
+    background-color: #566D5B;
+}
+
+
+/* =====================================
+   EXERCICE Q4 : RESPIRATION
+===================================== */
+
+/* Champs de texte */
+#breathing-panel textarea {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    box-sizing: border-box;
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #C9D5C9;
+    border-radius: 12px;
+    background-color: #F7F9F6;
+    color: #414A43;
+    font: inherit;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+#breathing-panel textarea:focus {
+    outline: none;
+    border-color: #718675;
+    box-shadow: 0 0 0 3px rgba(113, 134, 117, 0.15);
+}
+
+/* Curseurs d'intensité */
+#breathing-panel input[type="range"] {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 15px 0;
+    accent-color: #718675;
+}
+
+/* Valeurs des curseurs */
+#breathing-before-value,
+#breathing-after-value {
+    color: #65796A;
+    font-weight: bold;
+}
+
+/* Bouton d'enregistrement */
+#save-breathing-entry {
+    margin-top: 15px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #718675;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#save-breathing-entry:hover {
+    background-color: #566D5B;
+}
+
+/* Message de confirmation */
+#breathing-feedback {
+    margin-top: 15px;
+    color: #65796A;
+    font-weight: bold;
+}
+
+#open-breathing {
+    margin-top: 15px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #718675;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#open-breathing:hover {
+    background-color: #566D5B;
+}
+
+
+/* =====================================
+   EXERCICE Q7 : DEMANDER DE L'AIDE
+===================================== */
+
+/* Champs de texte */
+#help-panel textarea {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    box-sizing: border-box;
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #C9D5C9;
+    border-radius: 12px;
+    background-color: #F7F9F6;
+    color: #414A43;
+    font: inherit;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+#help-panel textarea:focus {
+    outline: none;
+    border-color: #718675;
+    box-shadow: 0 0 0 3px rgba(113, 134, 117, 0.15);
+}
+
+/* Cases à cocher */
+#help-people-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#help-people-options label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #414A43;
+    cursor: pointer;
+}
+
+#help-people-options input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #718675;
+    cursor: pointer;
+}
+
+/* Bouton d'enregistrement */
+#save-help-entry {
+    margin-top: 15px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #718675;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#save-help-entry:hover {
+    background-color: #566D5B;
+}
+
+/* Message de confirmation */
+#help-feedback {
+    margin-top: 15px;
+    color: #65796A;
+    font-weight: bold;
+}
+
+/* Bouton d'ouverture du Q7 */
+#open-help {
+    margin-top: 15px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #718675;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#open-help:hover {
+    background-color: #566D5B;
+}
+
+
+/* =====================================
+   EXERCICE Q8 - LIMITES DU SOUTIEN NUMÉRIQUE
+===================================== */
+
+#digital-support-panel textarea {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    box-sizing: border-box;
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #C9D5C9;
+    border-radius: 12px;
+    background-color: #F7F9F6;
+    color: #414A43;
+    font: inherit;
+    resize: vertical;
+}
+
+#digital-support-panel textarea:focus {
+    outline: none;
+    border-color: #718675;
+    box-shadow: 0 0 0 3px rgba(113, 134, 117, 0.15);
+}
+
+#save-digital-entry {
+    margin-top: 15px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #718675;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#save-digital-entry:hover {
+    background-color: #566D5B;
+}
+
+#digital-feedback {
+    margin-top: 15px;
+    color: #536B58;
+    font-weight: 600;
+}
+
+#open-digital-support {
+    cursor: pointer;
+}
+
+#open-digital-support {
+    margin-top: 15px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #718675;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#open-digital-support:hover {
+    background-color: #566D5B;
+}
+
+
+/* Bouton d'enregistrement de Q1 */
+#save-emotion-entry {
+    margin-top: 15px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #718675;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#save-emotion-entry:hover {
+    background-color: #566D5B;
+}
+
+/* Bouton retour aux exercices */
+#back-to-exercises-from-digital {
+    padding: 12px 18px;
+    border: 1px solid #AAB9AC;
+    border-radius: 10px;
+    background-color: transparent;
+    color: #414A43;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#back-to-exercises-from-digital:hover {
+    background-color: #E5EBE3;
+}
+
+
+/* Exercice Q9 : dilemme éthique */
+
+#ethics-panel textarea {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    box-sizing: border-box;
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #C9D5C9;
+    border-radius: 12px;
+    background-color: #F7F9F6;
+    color: #414A43;
+    font: inherit;
+    resize: vertical;
+}
+
+#ethics-panel textarea:focus {
+    outline: none;
+    border-color: #718675;
+    box-shadow: 0 0 0 3px rgba(113, 134, 117, 0.15);
+}
+
+#save-ethics-entry,
+#open-ethics {
+    margin-top: 15px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #718675;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#save-ethics-entry:hover,
+#open-ethics:hover {
+    background-color: #566D5B;
+}
+
+#ethics-feedback {
+    margin-top: 12px;
+    color: #566D5B;
+    font-weight: 600;
+}
+
+
+/* Exercice Q10 : confidentialité et consentement */
+
+#confidentiality-panel textarea {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    box-sizing: border-box;
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #C9D5C9;
+    border-radius: 12px;
+    background-color: #F7F9F6;
+    color: #414A43;
+    font: inherit;
+    resize: vertical;
+}
+
+#confidentiality-panel textarea:focus {
+    outline: none;
+    border-color: #718675;
+    box-shadow: 0 0 0 3px rgba(113, 134, 117, 0.15);
+}
+
+#save-confidentiality-entry,
+#open-confidentiality {
+    margin-top: 15px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: #718675;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#save-confidentiality-entry:hover,
+#open-confidentiality:hover {
+    background-color: #566D5B;
+}
+
+#confidentiality-feedback {
+    margin-top: 12px;
+    color: #566D5B;
+    font-weight: 600;
+}
