@@ -520,18 +520,52 @@
         <span id="breathing-before-value">3 / 5</span>
     </div>
 
-    <div class="emotion-step">
-        <h2>2. Activité de respiration guidée</h2>
-        <p>
-            Installe-toi confortablement, si tu le souhaites.
-            Inspire doucement, puis expire tranquillement, sans forcer.
-            Recommence à ton rythme pendant quelques instants.
-        </p>
-        <p>
-            Tu peux arrêter à tout moment si tu ressens un inconfort.
-        </p>
-        <p>Quand tu as terminé, passe à l'étape suivante.</p>
+    
+<div class="emotion-step">
+
+    <h2>2. Activité de respiration guidée</h2>
+
+    <p>
+        Installe-toi confortablement, si tu le souhaites.
+        Suis doucement le rythme du cercle pour respirer.
+        Ne force jamais ta respiration.
+    </p>
+
+    <p>
+        Tu peux arrêter à tout moment si tu ressens un inconfort.
+        Tu peux aussi respirer naturellement, sans retenir ton souffle.
+    </p>
+
+    <button type="button" id="start-guided-breathing">
+        Commencer la respiration
+    </button>
+
+    <div id="guided-breathing-area" class="guided-breathing-area" hidden>
+
+        <h3 id="guided-breathing-instruction">
+            Prêt·e à commencer ?
+        </h3>
+
+        <div id="guided-breathing-circle" class="guided-breathing-circle">
+            🌬️
+        </div>
+
+        <p id="guided-breathing-timer">4</p>
+
+        <p id="guided-breathing-cycle">Cycle 0</p>
+
+        <button type="button" id="stop-guided-breathing">
+            Arrêter l'exercice
+        </button>
+
     </div>
+
+    <p id="guided-breathing-feedback" aria-live="polite"></p>
+
+    <p>Quand tu as terminé, passe à l'étape suivante.</p>
+
+</div>
+
 
     <div class="emotion-step">
         <h2>3. Comment te sens-tu après l'activité ?</h2>

@@ -1440,3 +1440,106 @@ if (saveConfidentialityButton && confidentialityFeedback && confidentialityEntri
 }
 
 displayConfidentialityEntries();
+
+
+// =====================================
+// RESPIRATION GUIDÉE - EXERCICE Q4
+// =====================================
+
+const startGuidedBreathing = document.getElementById("start-guided-breathing");
+const stopGuidedBreathing = document.getElementById("stop-guided-breathing");
+
+const guidedBreathingArea = document.getElementById("guided-breathing-area");
+const guidedBreathingInstruction = document.getElementById("guided-breathing-instruction");
+const guidedBreathingCircle = document.getElementById("guided-breathing-circle");
+const guidedBreathingTimer = document.getElementById("guided-breathing-timer");
+const guidedBreathingCycle = document.getElementById("guided-breathing-cycle");
+const guidedBreathingFeedback = document.getElementById("guided-breathing-feedback");
+
+let guidedBreathingInterval = null;
+let guidedBreathingPhaseIndex = 0;
+let guidedBreathingSeconds = 0;
+let guidedBreathingCompletedCycles = 0;
+
+const guidedBreathingPhases = [
+    { name: "Inspire doucement", duration: 4, className: "inhale" },
+    { name: "Retiens doucement (si confortable)", duration: 4, className: "hold" },
+    { name: "Expire lentement", duration: 6, className: "exhale" }
+];
+
+function startGuidedBreathingPhase() {
+    const phase = guidedBreathingPhases[guidedBreathingPhaseIndex];
+
+    guidedBreathingInstruction.textContent = phase.name;
+    guidedBreathingCircle.className = "guided-breathing-circle " + phase.className;
+
+    guidedBreathingSeconds = phase.duration;
+    guidedBreathingTimer.textContent = guidedBreathingSeconds;
+
+    guidedBreathingInterval = setInterval(function() {
+        guidedBreathingSeconds--;
+        guidedBreathingTimer.textContent = guidedBreathingSeconds;
+
+        if (guidedBreathingSeconds <= 0) {
+            clearInterval(guidedBreathingInterval);
+
+            guidedBreathingPhaseIndex++;
+
+            if (guidedBreathingPhaseIndex >= guidedBreathingPhases.length) {
+                guidedBreathingPhaseIndex = 0;
+                guidedBreathingCompletedCycles++;
+
+                guidedBreathingCycle.textContent =
+                    "Cycle " + guidedBreathingCompletedCycles;
+
+                if (guidedBreathingCompletedCycles >= 3) {
+                    guidedBreathingInstruction.textContent =
+                        "🌷 Bravo ! Tu as pris un moment pour toi.";
+
+                    guidedBreathingCircle.className = "guided-breathing-circle";
+                    guidedBreathingTimer.textContent = "✓";
+                    guidedBreathingCycle.textContent = "3 cycles terminés";
+
+                    guidedBreathingFeedback.textContent =
+                        "Tu peux maintenant passer à l'étape suivante.";
+
+                    startGuidedBreathing.disabled = false;
+                    return;
+                }
+            }
+
+            startGuidedBreathingPhase();
+        }
+    }, 1000);
+}
+
+if (startGuidedBreathing && stopGuidedBreathing && guidedBreathingArea) {
+
+    startGuidedBreathing.addEventListener("click", function() {
+
+        guidedBreathingArea.hidden = false;
+        startGuidedBreathing.disabled = true;
+        guidedBreathingFeedback.textContent = "";
+
+        guidedBreathingPhaseIndex = 0;
+        guidedBreathingCompletedCycles = 0;
+        guidedBreathingCycle.textContent = "Cycle 0";
+
+        startGuidedBreathingPhase();
+    });
+
+    stopGuidedBreathing.addEventListener("click", function() {
+
+        clearInterval(guidedBreathingInterval);
+        guidedBreathingInterval = null;
+
+        guidedBreathingArea.hidden = true;
+        startGuidedBreathing.disabled = false;
+
+        guidedBreathingCircle.className = "guided-breathing-circle";
+        guidedBreathingInstruction.textContent = "Prêt·e à commencer ?";
+        guidedBreathingTimer.textContent = "4";
+        guidedBreathingCycle.textContent = "Cycle 0";
+        guidedBreathingFeedback.textContent = "Exercice arrêté.";
+    });
+}

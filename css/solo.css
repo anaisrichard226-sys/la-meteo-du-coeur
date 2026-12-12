@@ -1190,3 +1190,81 @@
     color: #566D5B;
     font-weight: 600;
 }
+
+/* =====================================
+   Respiration guidée - Exercice Q4
+===================================== */
+
+.guided-breathing-area {
+    margin-top: 25px;
+    padding: 25px;
+    text-align: center;
+    background-color: #F7F3EC;
+    border-radius: 18px;
+}
+
+.guided-breathing-area[hidden] {
+    display: none;
+}
+
+.guided-breathing-area h3 {
+    color: #414A43;
+    margin-bottom: 20px;
+}
+
+.guided-breathing-circle {
+    width: 130px;
+    height: 130px;
+    margin: 25px auto;
+    border-radius: 50%;
+    background-color: #DCE6DC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    transition: transform 1s ease-in-out;
+}
+
+.guided-breathing-circle.inhale,
+.guided-breathing-circle.hold {
+    transform: scale(1.4);
+}
+
+.guided-breathing-circle.exhale {
+    transform: scale(0.8);
+}
+
+#guided-breathing-timer {
+    font-size: 28px;
+    font-weight: bold;
+    color: #829486;
+}
+
+#guided-breathing-cycle {
+    color: #414A43;
+    margin-bottom: 20px;
+}
+
+#stop-guided-breathing {
+    background-color: #F0D9D8;
+    color: #414A43;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+#start-guided-breathing {
+    background-color: #829486;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+#guided-breathing-feedback {
+    color: #829486;
+    font-weight: bold;
+    margin-top: 15px;
+}
