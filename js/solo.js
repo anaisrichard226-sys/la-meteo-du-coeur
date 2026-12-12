@@ -1543,3 +1543,229 @@ if (startGuidedBreathing && stopGuidedBreathing && guidedBreathingArea) {
         guidedBreathingFeedback.textContent = "Exercice arrêté.";
     });
 }
+
+
+/* =====================================
+   NAVIGATION PRINCIPALE DE L'ESPACE SOLO
+===================================== */
+
+const soloMainViews = [
+    document.getElementById("solo-dashboard"),
+    document.getElementById("solo-community-view"),
+    document.getElementById("solo-profile-view"),
+    document.getElementById("solo-mentor-view"),
+    document.getElementById("exercises-panel"),
+    document.getElementById("journal-panel"),
+    document.getElementById("emotion-wheel-panel"),
+    document.getElementById("cnv-panel"),
+    document.getElementById("regulation-panel"),
+    document.getElementById("breathing-panel"),
+    document.getElementById("help-panel"),
+    document.getElementById("digital-support-panel"),
+    document.getElementById("ethics-panel"),
+    document.getElementById("confidentiality-panel")
+].filter(Boolean);
+
+const soloNavButtons = {
+    home: document.getElementById("solo-nav-home"),
+    community: document.getElementById("solo-nav-community"),
+    profile: document.getElementById("solo-nav-profile")
+};
+
+function showSoloView(viewId, activeNav) {
+    soloMainViews.forEach(function (view) {
+        view.hidden = view.id !== viewId;
+    });
+
+    Object.values(soloNavButtons).forEach(function (button) {
+        if (button) {
+            button.classList.remove("active");
+            button.removeAttribute("aria-current");
+        }
+    });
+
+    if (activeNav && soloNavButtons[activeNav]) {
+        soloNavButtons[activeNav].classList.add("active");
+        soloNavButtons[activeNav].setAttribute("aria-current", "page");
+    }
+
+    const currentView = document.getElementById(viewId);
+    if (currentView) {
+        currentView.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+}
+
+if (soloNavButtons.home) {
+    soloNavButtons.home.addEventListener("click", function () {
+        showSoloView("solo-dashboard", "home");
+    });
+}
+
+if (soloNavButtons.community) {
+    soloNavButtons.community.addEventListener("click", function () {
+        showSoloView("solo-community-view", "community");
+    });
+}
+
+if (soloNavButtons.profile) {
+    soloNavButtons.profile.addEventListener("click", function () {
+        showSoloView("solo-profile-view", "profile");
+    });
+}
+
+
+// La carte Mentor IA ouvre sa rubrique dédiée
+const openMentorButton = document.getElementById("open-mentor");
+
+if (openMentorButton) {
+    openMentorButton.addEventListener("click", function () {
+        showSoloView("solo-mentor-view", null);
+    });
+}
+
+
+/* =====================================
+   PROFIL SOLO : MODIFICATION LOCALE
+===================================== */
+
+const soloProfileForm = document.getElementById("solo-profile-form");
+const editSoloProfileButton = document.getElementById("edit-solo-profile");
+const cancelProfileEditButton = document.getElementById("cancel-profile-edit");
+const profilePseudonym = document.getElementById("profile-pseudonym");
+const profileDescription = document.getElementById("profile-description");
+const profileStatusDisplay = document.getElementById("profile-status-display");
+const pseudonymInput = document.getElementById("solo-pseudonym-input");
+const descriptionInput = document.getElementById("solo-description-input");
+const statusInput = document.getElementById("solo-status-input");
+const profileFeedback = document.getElementById("profile-feedback");
+
+function loadSoloProfile() {
+    const savedProfile = JSON.parse(localStorage.getItem("soloProfile") || "null");
+
+    if (!savedProfile) return;
+
+    profilePseudonym.textContent = savedProfile.pseudonym || "Mon pseudonyme";
+    profileDescription.textContent = savedProfile.description || "Un petit espace à moi, pour avancer à mon rythme.";
+    profileStatusDisplay.textContent = savedProfile.status || "Mon espace personnel";
+}
+
+function openProfileEditor() {
+    const savedProfile = JSON.parse(localStorage.getItem("soloProfile") || "null") || {};
+
+    pseudonymInput.value = savedProfile.pseudonym || (
+        profilePseudonym.textContent === "Mon pseudonyme" ? "" : profilePseudonym.textContent
+    );
+
+    descriptionInput.value = savedProfile.description || (
+        profileDescription.textContent.startsWith("Un petit espace") ? "" : profileDescription.textContent
+    );
+
+    statusInput.value = savedProfile.status || (
+        profileStatusDisplay.textContent === "Mon espace personnel" ? "" : profileStatusDisplay.textContent
+    );
+
+    soloProfileForm.hidden = false;
+    editSoloProfileButton.hidden = true;
+    profileFeedback.textContent = "";
+}
+
+if (editSoloProfileButton && soloProfileForm) {
+    editSoloProfileButton.addEventListener("click", openProfileEditor);
+}
+
+if (cancelProfileEditButton && soloProfileForm && editSoloProfileButton) {
+    cancelProfileEditButton.addEventListener("click", function () {
+        soloProfileForm.hidden = true;
+        editSoloProfileButton.hidden = false;
+        profileFeedback.textContent = "";
+    });
+}
+
+if (soloProfileForm) {
+    soloProfileForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const profile = {
+            pseudonym: pseudonymInput.value.trim() || "Mon pseudonyme",
+            description: descriptionInput.value.trim() || "Un petit espace à moi, pour avancer à mon rythme.",
+            status: statusInput.value.trim() || "Mon espace personnel"
+        };
+
+        localStorage.setItem("soloProfile", JSON.stringify(profile));
+
+        profilePseudonym.textContent = profile.pseudonym;
+        profileDescription.textContent = profile.description;
+        profileStatusDisplay.textContent = profile.status;
+
+        soloProfileForm.hidden = true;
+        editSoloProfileButton.hidden = false;
+        profileFeedback.textContent = "Ton profil a bien été mis à jour.";
+    });
+}
+
+loadSoloProfile();
+
+// Mentor personnel de démonstration : réponses locales, sans API.
+(function setupSoloDemoMentor() {
+    const form = document.getElementById("solo-mentor-form");
+    const input = document.getElementById("solo-mentor-input");
+    const conversation = document.getElementById("solo-mentor-conversation");
+    const status = document.getElementById("solo-mentor-status");
+    if (!form || !input || !conversation || !status) return;
+
+    const historyKey = "meteoDuCoeur.soloAssistant.v1";
+    const loadHistory = () => {
+        try {
+            const history = JSON.parse(localStorage.getItem(historyKey) || "[]");
+            return Array.isArray(history) ? history : [];
+        } catch (_) { return []; }
+    };
+    const saveMessage = (content, user) => {
+        const history = loadHistory();
+        history.push({ content, user, date: Date.now() });
+        try { localStorage.setItem(historyKey, JSON.stringify(history.slice(-60))); } catch (_) {}
+    };
+    const addMessage = (content, user = false, persist = true) => {
+        const bubble = document.createElement("div");
+        bubble.className = "solo-mentor-message" + (user ? " user" : "");
+        bubble.textContent = content;
+        conversation.appendChild(bubble);
+        conversation.scrollTop = conversation.scrollHeight;
+        if (persist) saveMessage(content, user);
+    };
+    const history = loadHistory();
+    if (history.length) {
+        conversation.textContent = "";
+        history.forEach(item => addMessage(item.content, Boolean(item.user), false));
+    }
+
+    const rules = [
+        { words: ["triste", "tristesse", "émotion", "ressens", "ressentir", "colère", "peur", "stress", "inquiet"], reply: "Pour commencer, essaie de nommer l’émotion qui se rapproche le plus de ce que tu ressens. À quel moment apparaît-elle ? Quelle intensité lui donnerais-tu de 1 à 5 ? Tu n’as pas besoin de trouver tout de suite une explication." },
+        { words: ["respir", "calme", "angoisse", "pression", "recentrer"], reply: "Si tu en as envie, pose les pieds au sol, relâche les épaules et respire doucement à ton rythme, sans forcer. Observe ensuite trois choses que tu vois autour de toi. Arrête si cela devient inconfortable." },
+        { words: ["aide", "parler", "confiance", "demander"], reply: "Tu peux préparer une phrase simple : « J’aimerais te parler de quelque chose qui me préoccupe. Est-ce que tu aurais un moment pour m’écouter ? » Choisis une personne adulte de confiance et un moment où tu te sens suffisamment à l’aise." },
+        { words: ["secret", "confidential", "vie privée", "donnée", "personnel"], reply: "Évite de partager des informations qui permettent de t’identifier. Cet assistant est une simulation et ne remplace pas un adulte de confiance ou un professionnel. Pour une situation importante, parle à une personne qui peut réellement t’accompagner." },
+        { words: ["conseil", "solution", "décision", "choisir"], reply: "On peut examiner la situation sans se précipiter : qu’est-ce qui s’est passé, qu’est-ce qui compte pour toi et quelles options respectent tes limites ? Tu peux aussi demander l’avis d’une personne de confiance." },
+        { words: ["fatigu", "dépass", "trop"], reply: "Tu as le droit de faire une pause et de ne pas tout résoudre maintenant. Essaie d’identifier une seule petite chose qui pourrait rendre les prochaines minutes plus faciles, puis envisage d’en parler à quelqu’un de confiance." }
+    ];
+    const getReply = message => {
+        const normalized = message.toLocaleLowerCase("fr");
+        const match = rules.find(rule => rule.words.some(word => normalized.includes(word)));
+        return match ? match.reply : "Je ne suis pas sûr d’avoir compris. Tu peux préciser ce que tu souhaites explorer : une émotion, une situation, un moyen de te recentrer ou une façon de demander de l’aide ?";
+    };
+
+    document.querySelectorAll("[data-solo-standalone-prompt]").forEach(button => {
+        button.addEventListener("click", () => {
+            input.value = button.dataset.soloStandalonePrompt || "";
+            input.focus();
+        });
+    });
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        const message = input.value.trim();
+        if (!message) return;
+        addMessage(message, true);
+        input.value = "";
+        window.setTimeout(() => addMessage(getReply(message)), 250);
+        status.textContent = "Assistant de démonstration : réponses préparées par le programme, sans IA réelle.";
+    });
+})();

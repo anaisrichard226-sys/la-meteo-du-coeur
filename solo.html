@@ -15,27 +15,16 @@
 <body class="solo-page">
 
     <header class="solo-header">
-        <a href="index.html" class="solo-logo">
-            La météo du cœur
-        </a>
+    <a href="index.html" class="solo-logo">
+        La météo du cœur
+    </a>
 
-        <div class="profile-menu">
-
-            <button type="button" id="profile-toggle" aria-expanded="false">
-                Mon profil
-            </button>
-
-            <div id="profile-dropdown" hidden>
-                <h3>Mon profil</h3>
-                <p>Mon pseudonyme</p>
-
-                <a href="choix-espace.html">
-                    Changer d'espace
-                </a>
-            </div>
-
-        </div>
-    </header>
+    <nav class="solo-nav" aria-label="Navigation principale">
+        <button type="button" id="solo-nav-home" class="active">Accueil</button>
+        <button type="button" id="solo-nav-community">Communauté</button>
+        <button type="button" id="solo-nav-profile">Mon profil</button>
+    </nav>
+</header>
 
     <main class="solo-container">
 
@@ -100,11 +89,137 @@
                 </button>
             </article>
 
+        <article class="solo-card">
+                <div class="solo-card-icon">✦</div>
+                <h2>Mon mentor IA</h2>
+                <p>
+                    Un espace pour réfléchir à mes émotions et trouver des pistes
+                    pour avancer à mon rythme.
+                </p>
+                <button type="button" id="open-mentor">
+                    Découvrir mon mentor
+                </button>
+            </article>
+
         </section>
 
         </div>
 
-        <!-- Écran des exercices -->
+        <!-- Vue Communauté -->
+    <section id="solo-community-view" class="solo-view" hidden>
+        <div class="solo-welcome">
+            <p class="solo-subtitle">MON ESPACE PERSONNEL</p>
+            <h1>Communauté</h1>
+            <p>
+                Un espace pour échanger, partager et découvrir
+                les expériences des autres.
+            </p>
+        </div>
+
+        <div class="solo-card">
+            <h2>La communauté arrive bientôt</h2>
+            <p>
+                Cette rubrique accueillera les échanges et les discussions.
+            </p>
+        </div>
+    </section>
+
+    <!-- Vue Mon profil -->
+    <section id="solo-profile-view" class="solo-view" hidden>
+        <div class="solo-view-heading">
+            <p class="solo-subtitle">MON ESPACE PERSONNEL</p>
+            <h1>Mon profil</h1>
+            <p>Un espace pour retrouver et personnaliser tes informations.</p>
+        </div>
+
+        <section class="solo-profile-card">
+            <div class="solo-profile-banner"></div>
+
+            <div class="solo-profile-content">
+                <div class="solo-profile-avatar" aria-hidden="true">🌷</div>
+
+                <div class="solo-profile-intro">
+                    <p class="solo-profile-status" id="profile-status-display">Mon espace personnel</p>
+                    <h2 id="profile-pseudonym">Mon pseudonyme</h2>
+                    <p id="profile-description">Un petit espace à moi, pour avancer à mon rythme.</p>
+                </div>
+
+                <button type="button" class="solo-button" id="edit-solo-profile">
+                    Modifier mon profil
+                </button>
+            </div>
+
+            <form id="solo-profile-form" class="solo-profile-form" hidden>
+                <label for="solo-pseudonym-input">Mon pseudonyme</label>
+                <input id="solo-pseudonym-input" type="text" maxlength="40" placeholder="Choisis un pseudonyme">
+
+                <label for="solo-description-input">Quelques mots sur moi</label>
+                <textarea id="solo-description-input" rows="3" maxlength="240"
+                    placeholder="Présente-toi en quelques mots..."></textarea>
+
+                <label for="solo-status-input">Mon statut</label>
+                <input id="solo-status-input" type="text" maxlength="60" placeholder="Ex. : Je prends du temps pour moi">
+
+                <div class="solo-profile-actions">
+                    <button type="submit" class="solo-button">Enregistrer</button>
+                    <button type="button" class="solo-button solo-button-secondary" id="cancel-profile-edit">Annuler</button>
+                </div>
+                <p id="profile-feedback" aria-live="polite"></p>
+            </form>
+        </section>
+
+       <section class="solo-space-switch">
+    <div>
+        <p class="solo-subtitle">ESPACE COLLECTIF</p>
+        <h2>Envie de partager ?</h2>
+        <p>Retrouve ton groupe ou découvre comment en créer ou en rejoindre un.</p>
+    </div>
+
+    <div class="solo-space-actions">
+        <a class="solo-button" href="choix-groupe.html">
+            Accéder à l'espace Groupe
+        </a>
+    </div>
+</section>
+    <!-- Vue Mentor IA -->
+    <section id="solo-mentor-view" class="solo-view" hidden>
+        <div class="solo-view-heading">
+            <p class="solo-subtitle">MON ESPACE PERSONNEL</p>
+            <h1>Mon mentor IA</h1>
+            <p>Un espace pour réfléchir à tes émotions et trouver des pistes à ton rythme.</p>
+        </div>
+
+        <section class="solo-mentor-card solo-mentor-chat-card">
+            <div class="solo-mentor-symbol" aria-hidden="true">✦</div>
+            <h2>Ton espace de réflexion</h2>
+            <p>
+                Tu peux écrire ce que tu souhaites explorer. Le mentor propose des pistes
+                préparées à l'avance pour t'aider à réfléchir, sans jugement.
+            </p>
+            <div class="solo-mentor-suggestions">
+                <p>Tu peux commencer par :</p>
+                <button type="button" data-solo-standalone-prompt="Aide-moi à mettre des mots sur ce que je ressens.">Mettre des mots sur une émotion</button>
+                <button type="button" data-solo-standalone-prompt="Propose-moi un petit exercice pour me recentrer.">Trouver un moment de calme</button>
+                <button type="button" data-solo-standalone-prompt="Aide-moi à préparer une demande d’aide à une personne de confiance.">Préparer une demande d’aide</button>
+            </div>
+            <div class="solo-mentor-conversation" id="solo-mentor-conversation" aria-live="polite">
+                <div class="solo-mentor-message">Bonjour. Je suis là pour t’aider à réfléchir à ton rythme. Par quoi souhaites-tu commencer ?</div>
+            </div>
+            <form class="solo-mentor-form" id="solo-mentor-form">
+                <label class="sr-only" for="solo-mentor-input">Ton message</label>
+                <textarea id="solo-mentor-input" maxlength="2000" rows="2" placeholder="Écris ton message…" required></textarea>
+                <button type="submit">Envoyer ↗</button>
+            </form>
+            <p class="solo-prototype-note" id="solo-mentor-status">
+                Assistant de démonstration : réponses préparées par le programme, sans IA réelle.
+                Évite de partager des informations personnelles. Pour une difficulté importante,
+                adresse-toi à une personne adulte de confiance.
+            </p>
+        </section>
+    </section>
+
+
+    <!-- Écran des exercices -->
         <section id="exercises-panel" class="exercises-panel" hidden>
 
             <button type="button" id="back-from-exercises">
