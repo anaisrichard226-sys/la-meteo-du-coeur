@@ -1268,3 +1268,923 @@
     font-weight: bold;
     margin-top: 15px;
 }
+
+
+/* Ajouts de navigation, profil et mentor Solo */
+:root {
+    --solo-cream: #F7F3EC;
+    --solo-white: #FFFCF8;
+    --solo-sage: #DCE6DC;
+    --solo-sage-dark: #829486;
+    --solo-green: #35483D;
+    --solo-green-soft: #687A6C;
+    --solo-lavender: #E9DDF0;
+    --solo-pink: #F0D9D8;
+    --solo-text: #59665C;
+    --solo-border: rgba(53, 72, 61, 0.12);
+    --solo-shadow: 0 12px 35px rgba(53, 72, 61, 0.07);
+}
+.solo-header { gap: 30px; flex-wrap: wrap; }
+.solo-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.solo-nav button {
+    border: 0;
+    border-radius: 25px;
+    padding: 10px 17px;
+    background: transparent;
+    color: var(--solo-green-soft);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.solo-nav button:hover,
+.solo-nav button.active {
+    background: var(--solo-sage);
+    color: var(--solo-green);
+}
+
+.solo-container {
+    width: min(1450px, 100%);
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 54px 7% 90px;
+}
+
+.solo-welcome {
+    max-width: 850px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.solo-subtitle {
+    margin: 0 0 12px;
+    color: var(--solo-green-soft);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.solo-welcome h1,
+.solo-view-heading h1 {
+    margin: 0 0 14px;
+    font-size: clamp(2.5rem, 5vw, 3.7rem);
+    font-weight: 600;
+}
+
+.solo-welcome > p:last-child,
+.solo-view-heading > p:last-child {
+    margin: 0;
+    color: var(--solo-text);
+    font-size: 1rem;
+}
+
+.solo-weather {
+    margin: 0 auto 34px;
+    padding: 34px;
+    border: 1px solid rgba(53, 72, 61, .06);
+    border-radius: 12px 34px 12px 12px;
+    background: var(--solo-sage);
+    text-align: center;
+}
+
+.solo-weather h2 {
+    margin: 0 0 10px;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.solo-weather > p {
+    margin: 0;
+}
+
+.mood-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 24px;
+}
+
+.mood-options button {
+    min-width: 105px;
+    padding: 14px 17px;
+    border: 1px solid transparent;
+    border-radius: 15px;
+    background: var(--solo-white);
+    color: var(--solo-green);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.mood-options button span {
+    display: block;
+    margin-top: 5px;
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+.mood-options button:hover,
+.mood-options button.selected {
+    transform: translateY(-3px);
+    border-color: var(--solo-green-soft);
+    background: var(--solo-lavender);
+}
+
+#mood-message {
+    margin: 18px 0 0;
+    color: var(--solo-green);
+    font-weight: 700;
+}
+
+.solo-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.solo-card {
+    display: flex;
+    min-height: 270px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+    border: 1px solid var(--solo-border);
+    border-radius: 12px 34px 12px 12px;
+    background: var(--solo-white);
+    box-shadow: var(--solo-shadow);
+    text-align: left;
+}
+
+.solo-card-icon {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    border-radius: 18px;
+    background: var(--solo-lavender);
+    font-size: 1.7rem;
+}
+
+.solo-card:nth-child(2) .solo-card-icon {
+    background: var(--solo-sage);
+}
+
+.solo-card:nth-child(3) .solo-card-icon {
+    background: var(--solo-pink);
+}
+
+.solo-card h2 {
+    margin: 20px 0 8px;
+    font-size: 1.9rem;
+    font-weight: 600;
+}
+
+.solo-card p {
+    flex: 1;
+    margin: 0 0 18px;
+    color: var(--solo-text);
+    line-height: 1.7;
+}
+
+.solo-button,
+.solo-card button,
+.solo-profile-actions button,
+.exercise-card button,
+#save-emotion-entry,
+#save-cnv-entry,
+#save-regulation-entry,
+#save-breathing-entry,
+#save-help-entry,
+#save-digital-entry,
+#save-ethics-entry,
+#save-confidentiality-entry,
+#save-ethics-entry,
+#save-confidentiality-entry,
+.journal-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 19px;
+    border: 0;
+    border-radius: 25px;
+    background: var(--solo-sage-dark);
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.solo-button:hover,
+.solo-card button:hover,
+.solo-profile-actions button:hover,
+.exercise-card button:hover,
+#save-emotion-entry:hover,
+#save-cnv-entry:hover,
+#save-regulation-entry:hover,
+#save-breathing-entry:hover,
+#save-help-entry:hover,
+#save-digital-entry:hover,
+#save-ethics-entry:hover,
+#save-confidentiality-entry:hover,
+.journal-save:hover {
+    background: #657B6A;
+    transform: translateY(-1px);
+}
+
+.solo-button-secondary {
+    background: var(--solo-lavender);
+    color: var(--solo-green);
+}
+
+.solo-button-secondary:hover {
+    background: #DCCBE7;
+}
+
+.solo-view {
+    width: 100%;
+}
+
+.solo-view-heading {
+    max-width: 850px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.solo-view-heading h1 {
+    margin: 0 0 14px;
+    font-size: clamp(2.5rem, 5vw, 3.6rem);
+}
+
+#solo-community-view > .solo-card {
+    max-width: 760px;
+    min-height: auto;
+    margin: 0 auto;
+}
+
+/* Profil */
+
+.solo-profile-card,
+.solo-space-switch,
+.solo-mentor-card {
+    overflow: hidden;
+    max-width: 980px;
+    margin: 0 auto 26px;
+    border: 1px solid var(--solo-border);
+    border-radius: 12px 34px 12px 12px;
+    background: var(--solo-white);
+    box-shadow: var(--solo-shadow);
+}
+
+.solo-profile-banner {
+    height: 145px;
+    background: linear-gradient(115deg, var(--solo-sage), var(--solo-lavender) 58%, var(--solo-pink));
+}
+
+.solo-profile-content {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 0 34px 30px;
+}
+
+.solo-profile-avatar {
+    display: grid;
+    width: 100px;
+    height: 100px;
+    flex: 0 0 100px;
+    place-items: center;
+    margin-top: -48px;
+    border: 6px solid var(--solo-white);
+    border-radius: 50%;
+    background: var(--solo-cream);
+    font-size: 2.4rem;
+}
+
+.solo-profile-intro {
+    flex: 1;
+    min-width: 0;
+}
+
+.solo-profile-status {
+    display: inline-block;
+    margin: 0 0 7px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: var(--solo-sage);
+    color: var(--solo-green);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.solo-profile-intro h2 {
+    margin: 0 0 5px;
+    font-size: 2rem;
+}
+
+.solo-profile-intro p:last-child {
+    margin: 0;
+}
+
+.solo-profile-form {
+    display: grid;
+    gap: 10px;
+    padding: 0 34px 30px;
+}
+
+.solo-profile-form label {
+    margin-top: 7px;
+    color: var(--solo-green);
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.solo-profile-form input,
+.solo-profile-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--solo-border);
+    border-radius: 12px;
+    background: var(--solo-cream);
+    color: var(--solo-text);
+    font: inherit;
+}
+
+.solo-profile-actions,
+.solo-space-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.solo-space-switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 28px 34px;
+}
+
+.solo-space-switch h2 {
+    margin: 0 0 8px;
+    font-size: 2rem;
+}
+
+.solo-space-switch p:last-child {
+    margin: 0;
+}
+
+/* Mentor IA */
+
+.solo-mentor-card {
+    max-width: 760px;
+    padding: 42px;
+    text-align: center;
+}
+
+.solo-mentor-symbol {
+    display: grid;
+    width: 68px;
+    height: 68px;
+    place-items: center;
+    margin: 0 auto 18px;
+    border-radius: 22px;
+    background: var(--solo-pink);
+    color: var(--solo-green);
+    font-size: 2rem;
+}
+
+.solo-mentor-card h2 {
+    margin: 0 0 12px;
+    font-size: 2.1rem;
+}
+
+.solo-prototype-note {
+    margin: 25px 0 0;
+    padding: 15px 18px;
+    border-radius: 12px;
+    background: var(--solo-lavender);
+    color: var(--solo-green);
+    font-size: .9rem;
+}
+
+/* Exercices et journal */
+
+.exercises-panel,
+.journal-panel,
+.emotion-wheel-panel {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 30px 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.exercises-heading,
+.journal-heading {
+    margin: 24px 0 34px;
+    text-align: left;
+}
+
+.exercises-heading > p:first-child {
+    color: var(--solo-green-soft);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.exercises-heading h1,
+.journal-heading h2 {
+    margin: 10px 0;
+    color: var(--solo-green);
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 600;
+}
+
+.exercises-heading > p:last-child,
+.journal-heading p {
+    color: var(--solo-text);
+    line-height: 1.7;
+}
+
+.exercise-card,
+.emotion-step,
+.journal-panel,
+.emotion-entry-card {
+    border: 1px solid var(--solo-border);
+    border-radius: 12px 30px 12px 12px;
+    background: var(--solo-white);
+    box-shadow: var(--solo-shadow);
+}
+
+.exercise-card {
+    max-width: none;
+    margin-top: 22px;
+    padding: 28px 32px;
+    border-left: 5px solid var(--solo-sage-dark);
+}
+
+.exercise-card h2 {
+    margin: 8px 0;
+    font-size: 1.9rem;
+}
+
+.exercise-category {
+    color: var(--solo-green-soft);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.exercise-card > p:not(.exercise-category) {
+    color: var(--solo-text);
+    line-height: 1.7;
+}
+
+.exercise-card button {
+    margin-top: 12px;
+}
+
+.exercise-card + .exercise-card {
+    margin-top: 22px;
+}
+
+.emotion-step {
+    margin: 22px 0;
+    padding: 26px 30px;
+    box-shadow: none;
+}
+
+.emotion-step h2 {
+    margin-top: 0;
+    color: var(--solo-green);
+    font-size: 1.55rem;
+}
+
+.emotion-step > p {
+    color: var(--solo-text);
+    line-height: 1.7;
+}
+
+.emotion-options button,
+#no-secondary-emotion,
+.regulation-option {
+    border: 1px solid rgba(53, 72, 61, .18);
+    border-radius: 12px;
+    background: var(--solo-cream);
+    color: var(--solo-green);
+    font: inherit;
+}
+
+.emotion-options button:hover,
+#no-secondary-emotion:hover,
+.regulation-option:hover {
+    border-color: var(--solo-green-soft);
+    background: var(--solo-sage);
+}
+
+.emotion-options button.selected,
+#no-secondary-emotion.selected,
+.regulation-option.selected {
+    border-color: var(--solo-green-soft);
+    background: var(--solo-sage-dark);
+    color: white;
+}
+
+.emotion-step textarea,
+#cnv-panel textarea,
+#regulation-panel textarea,
+#breathing-panel textarea,
+#help-panel textarea,
+#digital-support-panel textarea,
+#ethics-panel textarea,
+#confidentiality-panel textarea,
+#journal-entry {
+    width: 100%;
+    max-width: 720px;
+    box-sizing: border-box;
+    margin-top: 12px;
+    padding: 14px 16px;
+    border: 1px solid rgba(53, 72, 61, .2);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--solo-text);
+    font: inherit;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.emotion-step textarea:focus,
+#cnv-panel textarea:focus,
+#regulation-panel textarea:focus,
+#breathing-panel textarea:focus,
+#help-panel textarea:focus,
+#digital-support-panel textarea:focus,
+#ethics-panel textarea:focus,
+#confidentiality-panel textarea:focus,
+#journal-entry:focus,
+.solo-profile-form input:focus,
+.solo-profile-form textarea:focus {
+    outline: 2px solid rgba(130, 148, 134, .35);
+    border-color: var(--solo-green-soft);
+}
+
+.emotion-step input[type="range"],
+#breathing-panel input[type="range"] {
+    accent-color: var(--solo-green-soft);
+}
+
+#save-emotion-entry,
+#save-cnv-entry,
+#save-regulation-entry,
+#save-breathing-entry,
+#save-help-entry,
+#save-digital-entry,
+#save-ethics-entry,
+#save-confidentiality-entry {
+    margin-top: 14px;
+}
+
+.emotion-history {
+    margin-top: 34px;
+}
+
+.emotion-history h2,
+.journal-history h3 {
+    color: var(--solo-green);
+    font-size: 1.7rem;
+}
+
+.emotion-entry-card {
+    margin: 16px 0;
+    padding: 22px;
+    box-shadow: none;
+}
+
+.emotion-entry-date {
+    color: var(--solo-green-soft);
+    font-weight: 700;
+}
+
+.delete-emotion-entry,
+.delete-entry {
+    margin-top: 12px;
+    padding: 9px 15px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--solo-pink);
+    color: var(--solo-green);
+    font: inherit;
+    cursor: pointer;
+}
+
+.delete-emotion-entry:hover,
+.delete-entry:hover {
+    background: #E8C4C2;
+}
+
+#back-from-exercises,
+#back-to-dashboard,
+#back-to-exercises,
+#back-to-exercises-from-cnv,
+#back-to-exercises-from-regulation,
+#back-to-exercises-from-breathing,
+#back-to-exercises-from-help,
+#back-to-exercises-from-digital,
+#back-to-exercises-from-ethics,
+#back-to-exercises-from-confidentiality {
+    padding: 0;
+    margin: 0 0 20px;
+    border: 0;
+    background: transparent;
+    color: var(--solo-green-soft);
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#back-from-exercises:hover,
+#back-to-dashboard:hover,
+#back-to-exercises:hover,
+#back-to-exercises-from-cnv:hover,
+#back-to-exercises-from-regulation:hover,
+#back-to-exercises-from-breathing:hover,
+#back-to-exercises-from-help:hover,
+#back-to-exercises-from-digital:hover,
+#back-to-exercises-from-ethics:hover,
+#back-to-exercises-from-confidentiality:hover {
+    color: var(--solo-green);
+    text-decoration: underline;
+}
+
+.journal-panel {
+    padding: 32px;
+}
+
+#journal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#journal-form label {
+    color: var(--solo-green);
+    font-weight: 700;
+}
+
+.journal-hint {
+    color: var(--solo-green-soft);
+    font-size: .85rem;
+}
+
+.journal-save {
+    align-self: flex-start;
+}
+
+.journal-history {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--solo-border);
+}
+
+.journal-entry-card {
+    margin-top: 14px;
+    padding: 20px;
+    border: 1px solid var(--solo-border);
+    border-radius: 14px;
+    background: var(--solo-cream);
+}
+
+.journal-entry-card h4 {
+    color: var(--solo-green-soft);
+}
+
+.journal-entry-card p {
+    white-space: pre-wrap;
+    line-height: 1.7;
+}
+
+.journal-feedback,
+#cnv-feedback,
+#regulation-feedback,
+#breathing-feedback,
+#help-feedback,
+#digital-feedback,
+#ethics-feedback,
+#confidentiality-feedback,
+#profile-feedback {
+    color: var(--solo-green-soft);
+    font-weight: 700;
+}
+
+
+/* Adaptation aux écrans plus petits */
+
+@media (max-width: 900px) {
+    .solo-features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .solo-space-switch {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 650px) {
+    .solo-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px 5%;
+    }
+
+    .solo-logo {
+        font-size: 1.6rem;
+    }
+
+    .solo-nav {
+        justify-content: flex-start;
+        width: 100%;
+        gap: 3px;
+    }
+
+    .solo-nav button {
+        padding: 9px 11px;
+        font-size: .82rem;
+    }
+
+    .solo-container {
+        padding: 35px 5% 60px;
+    }
+
+    .solo-features {
+        grid-template-columns: 1fr;
+    }
+
+    .solo-weather {
+        padding: 25px 16px;
+    }
+
+    .solo-weather h2 {
+        font-size: 1.65rem;
+    }
+
+    .mood-options {
+        gap: 8px;
+    }
+
+    .mood-options button {
+        min-width: 88px;
+        padding: 11px;
+    }
+
+    .solo-card,
+    .exercise-card,
+    .emotion-step,
+    .journal-panel {
+        padding: 22px;
+    }
+
+    .solo-profile-content {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 0 22px 24px;
+    }
+
+    .solo-profile-content .solo-button {
+        width: 100%;
+    }
+
+    .solo-profile-form {
+        padding: 0 22px 24px;
+    }
+
+    .solo-space-switch,
+    .solo-mentor-card {
+        padding: 24px;
+    }
+
+    .solo-space-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .solo-space-actions a {
+        width: 100%;
+    }
+
+    .exercises-heading h1,
+    .solo-view-heading h1 {
+        font-size: 2.3rem;
+    }
+}
+
+/* Mentor personnel simulé */
+.solo-mentor-chat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.solo-mentor-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+.solo-mentor-suggestions p {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--solo-green, #35483D);
+    font-weight: 700;
+}
+.solo-mentor-suggestions button {
+    border: 1px solid #DCE6DC;
+    border-radius: 22px;
+    padding: 10px 15px;
+    background: #F7F3EC;
+    color: #35483D;
+    font: inherit;
+    cursor: pointer;
+}
+.solo-mentor-suggestions button:hover {
+    background: #DCE6DC;
+}
+.solo-mentor-conversation {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 360px;
+    min-height: 130px;
+    overflow-y: auto;
+    padding: 18px;
+    border: 1px solid #E8E3DA;
+    border-radius: 18px;
+    background: #F7F3EC;
+}
+.solo-mentor-message {
+    align-self: flex-start;
+    max-width: 88%;
+    padding: 12px 16px;
+    border-radius: 16px 16px 16px 4px;
+    background: #DCE6DC;
+    color: #35483D;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.solo-mentor-message.user {
+    align-self: flex-end;
+    border-radius: 16px 16px 4px 16px;
+    background: #E9DDF0;
+}
+.solo-mentor-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+.solo-mentor-form textarea {
+    flex: 1;
+    min-height: 58px;
+    resize: vertical;
+    border: 1px solid #D9DED5;
+    border-radius: 14px;
+    padding: 13px 15px;
+    background: #FFFCF8;
+    color: #35483D;
+    font: inherit;
+}
+.solo-mentor-form button {
+    border: 0;
+    border-radius: 24px;
+    padding: 13px 20px;
+    background: #829486;
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.solo-mentor-form button:hover {
+    background: #657B6A;
+}
+.solo-prototype-note {
+    font-size: .82rem;
+    line-height: 1.6;
+}
+@media (max-width: 640px) {
+    .solo-mentor-form { flex-direction: column; align-items: stretch; }
+    .solo-mentor-form button { width: 100%; }
+    .solo-mentor-message { max-width: 96%; }
+}
