@@ -1293,7 +1293,8 @@
     gap: 10px;
 }
 
-.solo-nav button {
+.solo-nav button,
+.solo-nav a {
     border: 0;
     border-radius: 25px;
     padding: 10px 17px;
@@ -1301,12 +1302,16 @@
     color: var(--solo-green-soft);
     font-size: 0.9rem;
     font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
     cursor: pointer;
     transition: background-color .2s ease, color .2s ease;
 }
 
 .solo-nav button:hover,
-.solo-nav button.active {
+.solo-nav button.active,
+.solo-nav a:hover,
+.solo-nav a.active {
     background: var(--solo-sage);
     color: var(--solo-green);
 }

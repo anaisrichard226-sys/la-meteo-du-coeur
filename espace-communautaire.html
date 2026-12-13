@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Espace communautaire | La météo du cœur</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="communaute-page">
+
+    <!-- EN-TÊTE -->
+    <header class="communaute-header">
+
+        <a href="index.html" class="communaute-logo">
+            ☀️ La météo du cœur
+        </a>
+
+        <nav class="communaute-navigation">
+            <a href="#ma-meteo">Ma météo</a>
+            <a href="#mur-soutien">Mur du soutien</a>
+            <a href="#salon-ecoute">Salon d'écoute</a>
+            <a href="#salles-parole">Salles de parole</a>
+        </nav>
+
+        <div class="communaute-introduction">
+            <span class="communaute-petit-titre">UN ESPACE POUR TOI</span>
+
+            <h1>Tu n'es pas seul(e) ici 💛</h1>
+
+            <p>
+                Un endroit où tu peux être toi-même,
+                partager tes émotions et trouver du soutien.
+            </p>
+        </div>
+
+    </header>
+
+
+    <main class="communaute-contenu">
+
+        <!-- METEO DU JOUR -->
+        <section class="communaute-carte" id="ma-meteo">
+
+            <div class="communaute-titre-section">
+                <span>🌤️</span>
+                <div>
+                    <h2>Ma météo du jour</h2>
+                    <p>Comment te sens-tu aujourd'hui ?</p>
+                </div>
+            </div>
+
+            <div class="communaute-meteo-choix">
+
+                <button type="button" class="meteo-bouton"
+                    data-meteo="Soleil">
+                    ☀️
+                    <span>Soleil</span>
+                </button>
+
+                <button type="button" class="meteo-bouton"
+                    data-meteo="Éclaircies">
+                    🌤️
+                    <span>Éclaircies</span>
+                </button>
+
+                <button type="button" class="meteo-bouton"
+                    data-meteo="Pluie">
+                    🌧️
+                    <span>Pluie</span>
+                </button>
+
+                <button type="button" class="meteo-bouton"
+                    data-meteo="Orage">
+                    ⛈️
+                    <span>Orage</span>
+                </button>
+
+            </div>
+
+            <p id="communaute-meteo-statut" aria-live="polite">
+                Choisis la météo qui représente ta journée.
+            </p>
+
+        </section>
+
+
+        <!-- MUR DU SOUTIEN -->
+        <section class="communaute-carte" id="mur-soutien">
+
+            <div class="communaute-titre-section">
+                <span>💛</span>
+                <div>
+                    <h2>Le mur du soutien</h2>
+                    <p>Un petit mot peut illuminer une journée.</p>
+                </div>
+            </div>
+
+            <form id="communaute-formulaire">
+
+                <label for="communaute-message">
+                    Tu souhaites partager quelque chose ?
+                </label>
+
+                <textarea
+                    id="communaute-message"
+                    placeholder="Écris ce que tu as sur le cœur..."
+                    rows="4"
+                    required
+                    maxlength="500"></textarea>
+
+                <div class="communaute-formulaire-bas">
+
+                    <small>Ton message sera affiché sous un pseudonyme.</small>
+
+                    <button type="submit" id="communaute-publier">
+                        Publier mon message ✨
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p id="communaute-publication-statut"
+                aria-live="polite"></p>
+
+            <div id="communaute-fil">
+
+                <article class="communaute-publication">
+
+                    <div class="publication-auteur">
+                        <span class="publication-avatar">☁️</span>
+                        <strong>Nuage 27</strong>
+                    </div>
+
+                    <p>
+                        Même si aujourd'hui est difficile,
+                        n'oublie pas que tu as le droit de prendre ton temps. 💛
+                    </p>
+
+                    <div class="publication-reactions">
+
+                        <button type="button" data-reaction="present">
+                            Je suis là 💛 <span>0</span>
+                        </button>
+
+                        <button type="button" data-reaction="moi-aussi">
+                            Moi aussi 🫂 <span>0</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SALON D'ECOUTE -->
+        <section class="communaute-carte" id="salon-ecoute">
+
+            <div class="communaute-titre-section">
+                <span>🫂</span>
+                <div>
+                    <h2>Le salon d'écoute</h2>
+                    <p>Parfois, parler fait déjà du bien.</p>
+                </div>
+            </div>
+
+            <div class="communaute-ecoute-contenu">
+
+                <div class="ecoute-illustration">💬</div>
+
+                <div>
+                    <h3>Tu as besoin de parler ?</h3>
+
+                    <p>
+                        Tu peux demander à être mis en relation
+                        avec une personne disponible pour t'écouter,
+                        sans jugement.
+                    </p>
+
+                    <button type="button" class="communaute-action"
+                        id="demander-ecoute">
+                        J'aimerais parler
+                    </button>
+
+                    <p id="ecoute-statut" aria-live="polite"></p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+       
+<!-- SALLES DE PAROLE -->
+<section class="communaute-carte" id="salles-parole">
+
+    <div class="communaute-titre-section">
+        <span>🌷</span>
+        <div>
+            <h2>Les salles de parole</h2>
+            <p>Choisis un espace qui correspond à ce que tu souhaites partager.</p>
+        </div>
+    </div>
+
+    <div class="communaute-salles">
+
+        <button class="salle-carte" data-salle="etudes" type="button">
+            <span>📚</span>
+            <h3>Études</h3>
+            <p>Parler des cours, du stress et des examens.</p>
+        </button>
+
+        <button class="salle-carte" data-salle="famille" type="button">
+            <span>🏡</span>
+            <h3>Famille</h3>
+            <p>Partager ses joies et ses difficultés familiales.</p>
+        </button>
+
+        <button class="salle-carte" data-salle="amitie" type="button">
+            <span>🧸</span>
+            <h3>Amitié</h3>
+            <p>Échanger sur les relations et les amitiés.</p>
+        </button>
+
+        <button class="salle-carte" data-salle="amour" type="button">
+            <span>💌</span>
+            <h3>Amour</h3>
+            <p>Parler des sentiments et des relations amoureuses.</p>
+        </button>
+
+    </div>
+
+    <div id="salle-details" class="salle-details" hidden>
+
+        <h3 id="salle-nom"></h3>
+
+        <p id="salle-description"></p>
+
+        <button type="button" id="rejoindre-salle">
+            Rejoindre la salle 🌷
+        </button>
+
+        <p id="salle-statut" aria-live="polite"></p>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+
+    <!-- PIED DE PAGE -->
+    <footer class="communaute-footer">
+        <p>La météo du cœur ☀️</p>
+        <span>Chaque émotion mérite d'être écoutée. 💛</span>
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
+
