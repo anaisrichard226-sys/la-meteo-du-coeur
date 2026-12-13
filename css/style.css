@@ -1688,3 +1688,666 @@ body {
     }
 }
 
+/* Connexion : pastilles météo et badge code */
+.login-page .auth-decoration {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.login-page .auth-decoration span {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    font-size: 1.4rem;
+}
+
+.login-page .auth-decoration span:nth-child(1) {
+    background-color: var(--lavender);
+    transform: rotate(-8deg);
+}
+
+.login-page .auth-decoration span:nth-child(2) {
+    background-color: var(--sage);
+    transform: translateY(5px);
+}
+
+.login-page .auth-decoration span:nth-child(3) {
+    background-color: var(--pink);
+    transform: rotate(8deg);
+}
+
+.login-page .login-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.login-page .login-card-heading .login-title {
+    width: auto;
+    margin: 0;
+}
+
+.login-page .login-code-badge {
+    flex-shrink: 0;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background-color: var(--lavender);
+    color: #263B46;
+    font: 600 0.85rem monospace;
+}
+
+/* ESPACE COMMUNAUTAIRE */
+
+
+/* ==============================
+   STYLE GENERAL
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.communaute-page {
+    font-family: Arial, sans-serif;
+    background-color: #F7F3EC;
+    color: #414A43;
+    line-height: 1.6;
+}
+
+/* ==============================
+   EN-TETE
+============================== */
+
+.communaute-header {
+    background-color: #829486;
+    color: white;
+    padding: 25px 7% 55px;
+}
+
+.communaute-logo {
+    color: white;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.communaute-navigation {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.communaute-navigation a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.communaute-navigation a:hover {
+    text-decoration: underline;
+}
+
+.communaute-introduction {
+    text-align: center;
+    max-width: 700px;
+    margin: 55px auto 0;
+}
+
+.communaute-petit-titre {
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.communaute-introduction h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.communaute-introduction p {
+    font-size: 17px;
+}
+
+/* ==============================
+   CONTENU PRINCIPAL
+============================== */
+
+.communaute-contenu {
+    width: 88%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.communaute-carte {
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+}
+
+.communaute-titre-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.communaute-titre-section > span {
+    font-size: 35px;
+}
+
+.communaute-titre-section h2 {
+    color: #536D5D;
+    font-size: 23px;
+}
+
+.communaute-titre-section p {
+    color: #858D85;
+    font-size: 14px;
+}
+
+/* ==============================
+   METEO DU JOUR
+============================== */
+
+.communaute-meteo-choix {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.meteo-bouton {
+    background-color: #F7F3EC;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    padding: 20px 10px;
+    cursor: pointer;
+    font-size: 30px;
+    transition: 0.3s;
+}
+
+.meteo-bouton span {
+    display: block;
+    font-size: 14px;
+    margin-top: 8px;
+    color: #414A43;
+}
+
+.meteo-bouton:hover {
+    background-color: #E9DDF0;
+    transform: translateY(-3px);
+}
+
+.meteo-bouton.active {
+    border-color: #829486;
+    background-color: #DCE6DC;
+}
+
+#communaute-meteo-statut {
+    text-align: center;
+    margin-top: 20px;
+    color: #829486;
+}
+
+/* ==============================
+   MUR DU SOUTIEN
+============================== */
+
+#communaute-formulaire label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#communaute-message {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #DCE6DC;
+    border-radius: 12px;
+    background-color: #FAF9F6;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    resize: vertical;
+}
+
+#communaute-message:focus {
+    outline: 2px solid #829486;
+}
+
+.communaute-formulaire-bas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.communaute-formulaire-bas small {
+    color: #858D85;
+}
+
+#communaute-publier,
+.communaute-action {
+    background-color: #829486;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 13px 22px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+#communaute-publier:hover,
+.communaute-action:hover {
+    background-color: #536D5D;
+}
+
+#communaute-publication-statut {
+    margin-top: 15px;
+    color: #536D5D;
+}
+
+.communaute-publication {
+    background-color: #F7F3EC;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.publication-auteur {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.publication-avatar {
+    font-size: 25px;
+}
+
+.publication-reactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.publication-reactions button {
+    background-color: white;
+    border: 1px solid #DCE6DC;
+    border-radius: 20px;
+    padding: 9px 14px;
+    cursor: pointer;
+    color: #536D5D;
+}
+
+.publication-reactions button:hover {
+    background-color: #E9DDF0;
+}
+
+/* ==============================
+   SALON D'ECOUTE
+============================== */
+
+.communaute-ecoute-contenu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background-color: #E9DDF0;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.ecoute-illustration {
+    font-size: 55px;
+}
+
+.communaute-ecoute-contenu h3 {
+    margin-bottom: 8px;
+    color: #536D5D;
+}
+
+.communaute-ecoute-contenu p {
+    margin-bottom: 15px;
+}
+
+/* ==============================
+   SALLES DE PAROLE
+============================== */
+
+.communaute-salles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.salle-carte {
+    background-color: #F7F3EC;
+    padding: 22px 15px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.salle-carte:hover {
+    background-color: #DCE6DC;
+    transform: translateY(-4px);
+}
+
+.salle-carte > span {
+    font-size: 32px;
+}
+
+.salle-carte h3 {
+    color: #536D5D;
+    margin: 10px 0;
+}
+
+.salle-carte p {
+    font-size: 13px;
+}
+
+/* ==============================
+   PIED DE PAGE
+============================== */
+
+.communaute-footer {
+    background-color: #829486;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.communaute-footer p {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* ==============================
+   ADAPTATION TELEPHONE
+============================== */
+
+@media screen and (max-width: 700px) {
+
+    .communaute-header {
+        padding: 25px 5% 40px;
+    }
+
+    .communaute-navigation {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .communaute-introduction h1 {
+        font-size: 28px;
+    }
+
+    .communaute-contenu {
+        width: 92%;
+    }
+
+    .communaute-carte {
+        padding: 22px 17px;
+    }
+
+    .communaute-meteo-choix {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .communaute-salles {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .communaute-ecoute-contenu {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .communaute-formulaire-bas {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* Salles de parole interactives */
+
+button.salle-carte {
+    width: 100%;
+    border: 2px solid transparent;
+    font-family: inherit;
+    color: #414A43;
+    cursor: pointer;
+}
+
+button.salle-carte:focus-visible {
+    outline: 2px solid #536D5D;
+}
+
+.salle-details {
+    background-color: #E9DDF0;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 25px;
+}
+
+.salle-details h3 {
+    color: #536D5D;
+    margin-bottom: 10px;
+}
+
+.salle-details p {
+    margin-bottom: 15px;
+}
+
+#rejoindre-salle {
+    background-color: #829486;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 22px;
+    cursor: pointer;
+}
+
+#rejoindre-salle:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+#salle-statut {
+    margin-top: 15px;
+    color: #536D5D;
+}
+
+
+/* ===== AMELIORATION DU DESIGN ===== */
+
+/* Défilement doux */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Cartes principales */
+.communaute-contenu section {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.communaute-contenu section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(65, 74, 67, 0.10);
+}
+
+/* Boutons */
+.communaute-contenu button {
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.communaute-contenu button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+}
+
+.communaute-contenu button:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+
+/* Champs de texte */
+.communaute-contenu textarea {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.communaute-contenu textarea:focus {
+    outline: none;
+    border-color: #829486;
+    box-shadow: 0 0 0 3px rgba(130, 148, 134, 0.18);
+}
+
+/* Petits détails */
+.communaute-contenu h2 {
+    letter-spacing: 0.3px;
+}
+
+
+/* ===== CARTES PLUS ELEGANTES ===== */
+
+/* Cartes des différentes sections */
+.communaute-contenu section {
+    border: 1px solid #E8E5DC;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 5px 18px rgba(65, 74, 67, 0.06);
+}
+
+/* Boutons météo */
+.meteo-bouton {
+    border: 1px solid #E2E8E1;
+    border-radius: 14px;
+    padding: 12px 18px;
+    background: #F4F6F1;
+    color: #414A43;
+    font-weight: 600;
+}
+
+.meteo-bouton.active {
+    background: #829486;
+    color: white;
+    border-color: #829486;
+}
+
+/* Cartes des salles */
+.salle-carte {
+    border: 1px solid #E5E3DC;
+    border-radius: 18px;
+    padding: 20px;
+    background: #FAF9F5;
+    box-shadow: 0 4px 12px rgba(65, 74, 67, 0.05);
+}
+
+.salle-carte:hover {
+    background: #EDF1EB;
+    border-color: #829486;
+}
+
+/* Boutons principaux */
+#communaute-publier,
+#demander-ecoute,
+#rejoindre-salle {
+    border: none;
+    border-radius: 14px;
+    padding: 12px 22px;
+    background: #829486;
+    color: white;
+    font-weight: 600;
+}
+
+/* Publications */
+#communaute-fil article {
+    border-radius: 18px;
+    border: 1px solid #EAE7DF;
+    padding: 20px;
+    margin-bottom: 16px;
+    background: #FFFEFC;
+}
+
+
+/* ===== NOUVEL EN-TETE ===== */
+
+.communaute-page header {
+    background: linear-gradient(135deg, #829486, #A3B4A3);
+    padding: 28px 20px;
+    box-shadow: 0 4px 15px rgba(65, 74, 67, 0.12);
+}
+
+/* Titre du site */
+.communaute-page header h1 {
+    color: #FFFFFF;
+    letter-spacing: 1px;
+    font-size: 2rem;
+}
+
+/* Navigation */
+.communaute-page header nav a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+}
+
+.communaute-page header nav a:hover {
+    opacity: 0.75;
+    text-decoration: underline;
+}
+
+/* Adaptation téléphone */
+@media (max-width: 700px) {
+    .communaute-page header {
+        padding: 22px 14px;
+    }
+
+    .communaute-page header h1 {
+        font-size: 1.6rem;
+    }
+}
+
+
+/* ===== PETITES DECORATIONS ===== */
+
+.communaute-contenu h2 {
+    color: #647968;
+    text-align: center;
+}
+
+.communaute-contenu section h2 {
+    margin-bottom: 20px;
+}
+
+/* Animation douce des décorations */
+.communaute-page header h1 {
+    animation: apparition 1s ease;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
