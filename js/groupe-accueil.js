@@ -8,6 +8,65 @@ document.addEventListener("DOMContentLoaded", () => {
   const storageKey = "meteoDuCoeur.groupHome.v2";
   const $ = (selector) => document.querySelector(selector);
 
+  // Afficher les informations du groupe sélectionné
+let selectedGroup = null;
+
+try {
+    selectedGroup = JSON.parse(
+        sessionStorage.getItem("meteoSelectedGroup")
+    );
+} catch (error) {
+    selectedGroup = null;
+}
+
+if (selectedGroup) {
+    const groupName = document.getElementById("gh-group-name");
+    const groupDescription = document.getElementById("gh-group-description");
+
+    if (groupName) {
+        groupName.textContent = selectedGroup.name;
+    }
+
+    if (groupDescription) {
+        groupDescription.textContent = selectedGroup.description;
+    }
+
+    // Afficher les membres du groupe
+const members = Array.isArray(selectedGroup.members)
+    ? selectedGroup.members
+    : [];
+
+const memberCount = document.getElementById("gh-member-count");
+const avatarStack = document.getElementById("gh-avatar-stack");
+
+if (memberCount) {
+    memberCount.textContent =
+        members.length + (members.length > 1 ? " membres" : " membre");
+}
+
+if (avatarStack) {
+    avatarStack.innerHTML = "";
+
+    const avatarColors = [
+        "avatar-peach",
+        "avatar-lilac",
+        "avatar-sage",
+        "avatar-cream"
+    ];
+
+    members.slice(0, 4).forEach((pseudo, index) => {
+        const avatar = document.createElement("span");
+
+        avatar.className =
+            "gh-avatar " + avatarColors[index % avatarColors.length];
+
+        avatar.textContent = pseudo.charAt(0).toUpperCase();
+
+        avatarStack.appendChild(avatar);
+    });
+}
+}
+
   // Navigation par vues : une section visible à la fois.
   function showView(name) {
     document.querySelectorAll(".gh-view").forEach((view) => {
@@ -691,6 +750,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("#ai-status").textContent = "Assistant de démonstration actif : réponses préparées par le programme.";
   });
 
+  
   // Profil et personnalisation de l'espace groupe.
   const soloKey = `${storageKey}.solo`;
 
@@ -704,14 +764,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function saveSolo(patch) {
     try {
-      localStorage.setItem(soloKey, JSON.stringify({ ...readSolo(), ...patch }));
+      localStorage.setItem(soloKey, JSON.stringify({
+        ...readSolo(),
+        ...patch
+      }));
       return true;
     } catch (_) {
       return false;
     }
   }
 
-  function renderSoloProfile(profile = readSolo().profile || {}) {
+  // Récupérer les informations du compte de démonstration
+  function getInitialGroupProfile() {
+    const savedProfile = readSolo().profile || {};
+
+    let demoUser = {};
+
+    try {
+      demoUser = JSON.parse(
+        sessionStorage.getItem("meteoDemoUser")
+      ) || {};
+    } catch (error) {
+      demoUser = {};
+    }
+
+    return {
+      ...savedProfile,
+      name: savedProfile.name || demoUser.pseudo || "",
+      handle: savedProfile.handle || demoUser.pseudo || "",
+      email: savedProfile.email || demoUser.email || "",
+      bio: savedProfile.bio || "",
+      status: savedProfile.status || "Disponible"
+    };
+  }
+
+  function renderSoloProfile(profile = getInitialGroupProfile()) {
     const name = profile.name || "Mon profil";
     const handle = profile.handle || "monpseudo";
     const initial = (profile.name || "M").trim().charAt(0).toUpperCase();
@@ -724,7 +811,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     $("#solo-name-preview").textContent = name;
     $("#solo-handle-preview").textContent = `@${handle.replace(/^@/, "")}`;
-    $("#solo-bio-preview").textContent = profile.bio || "Ajoute quelques mots pour te présenter…";
+    $("#solo-bio-preview").textContent =
+      profile.bio || "Ajoute quelques mots pour te présenter…";
     $("#solo-status-preview").textContent = profile.status || "Disponible";
 
     const avatar = $("#solo-avatar-preview");
@@ -739,7 +827,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  renderSoloProfile();
+  renderSoloProfile(getInitialGroupProfile());
+
 
   $("#solo-profile-form").addEventListener("submit", (event) => {
     event.preventDefault();

@@ -283,4 +283,75 @@ if (boutonRejoindre) {
 }
 
 
-   
+
+// =====================================
+// INSCRIPTION ET CONNEXION - MODE DEMO
+// =====================================
+
+// INSCRIPTION
+const signupForm = document.getElementById("signup-form");
+
+if (signupForm) {
+    signupForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const pseudo = document.getElementById("pseudo").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
+
+        if (password !== confirmPassword) {
+            alert("Les deux mots de passe ne correspondent pas.");
+            return;
+        }
+
+        // On conserve uniquement les informations de démonstration.
+        // Le mot de passe n'est jamais enregistré.
+        const utilisateur = {
+            email: email,
+            pseudo: pseudo
+        };
+
+        sessionStorage.setItem(
+            "meteoDemoUser",
+            JSON.stringify(utilisateur)
+        );
+
+        alert("Inscription de démonstration réussie ! Bienvenue " + pseudo + " 🌤️");
+
+        window.location.href = "choix-espace.html";
+    });
+}
+
+
+// CONNEXION
+const loginForm = document.getElementById("login-form");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        if (!email || !password) {
+            alert("Merci de remplir tous les champs.");
+            return;
+        }
+
+        // Connexion fictive pour la présentation.
+        const utilisateur = {
+            email: email,
+            pseudo: email.split("@")[0]
+        };
+
+        sessionStorage.setItem(
+            "meteoDemoUser",
+            JSON.stringify(utilisateur)
+        );
+
+        alert("Connexion de démonstration réussie ! Bienvenue 🌤️");
+
+        window.location.href = "choix-espace.html";
+    });
+}
