@@ -2351,3 +2351,55 @@ html {
     }
 }
 
+
+
+
+
+/* Bouton de connexion */
+.login-page .auth-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background-color: #6D607F;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.login-page .auth-button:hover {
+    background-color: #554966;
+}
+
+#login-message {
+    margin-top: 15px;
+    text-align: center;
+}
+
+
+/* Accès direct aux espaces depuis l'accueil */
+.home-page .spaces-access {
+    display: flex;
+    justify-content: center;
+    margin-top: 65px;
+}
+
+.home-page .spaces-access a {
+    display: inline-block;
+    padding: 14px 30px;
+    background-color: #35483D;
+    color: #F7F3EC;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.home-page .spaces-access a:hover {
+    background-color: #829486;
+    transform: translateY(-2px);
+}
