@@ -284,15 +284,16 @@ if (boutonRejoindre) {
 
 
 
+
 // =====================================
-// INSCRIPTION ET CONNEXION - MODE DEMO
+// INSCRIPTION ET CONNEXION AVEC SUPABASE
 // =====================================
 
 // INSCRIPTION
 const signupForm = document.getElementById("signup-form");
 
 if (signupForm) {
-    signupForm.addEventListener("submit", function (event) {
+    signupForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const email = document.getElementById("email").value.trim();
@@ -305,53 +306,116 @@ if (signupForm) {
             return;
         }
 
-        // On conserve uniquement les informations de démonstration.
-        // Le mot de passe n'est jamais enregistré.
-        const utilisateur = {
-            email: email,
-            pseudo: pseudo
-        };
+        if (!window.supabaseClient) {
+            alert("La connexion au serveur est indisponible.");
+            return;
+        }
 
-        sessionStorage.setItem(
-            "meteoDemoUser",
-            JSON.stringify(utilisateur)
-        );
+        try {
+            const { data, error } = await window.supabaseClient.auth.signUp({
+                email: email,
+                password: password,
+                options: {
+                    data: {
+                        pseudo: pseudo
+                    }
+                }
+            });
 
-        alert("Inscription de démonstration réussie ! Bienvenue " + pseudo + " 🌤️");
+            if (error) {
+                alert("Erreur lors de l'inscription : " + error.message);
+                return;
+            }
 
-        window.location.href = "choix-espace.html";
+            // Si la confirmation par e-mail est désactivée,
+            // l'utilisateur dispose immédiatement d'une session.
+            if (data.session) {
+                sessionStorage.setItem(
+                    "meteoDemoUser",
+                    JSON.stringify({
+                        email: email,
+                        pseudo: pseudo
+                    })
+                );
+
+                alert("Bienvenue " + pseudo + " ! Ton compte a été créé.");
+
+                window.location.href = "choix-espace.html";
+            } else {
+                // Si la confirmation est activée dans Supabase.
+                alert(
+                    "Ton compte a été créé ! Consulte ta boîte mail " +
+                    "pour confirmer ton adresse, puis connecte-toi."
+                );
+            }
+
+        } catch (error) {
+            console.error(error);
+            alert("Une erreur inattendue est survenue pendant l'inscription.");
+        }
     });
 }
 
 
+// =====================================
 // CONNEXION
+// =====================================
+
 const loginForm = document.getElementById("login-form");
 
 if (loginForm) {
-    loginForm.addEventListener("submit", function (event) {
+    loginForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
 
-        if (!email || !password) {
-            alert("Merci de remplir tous les champs.");
+        if (!window.supabaseClient) {
+            alert("La connexion au serveur est indisponible.");
             return;
         }
 
-        // Connexion fictive pour la présentation.
-        const utilisateur = {
-            email: email,
-            pseudo: email.split("@")[0]
-        };
+        try {
+            const { data, error } =
+                await window.supabaseClient.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
 
-        sessionStorage.setItem(
-            "meteoDemoUser",
-            JSON.stringify(utilisateur)
-        );
+            if (error) {
+                alert("Impossible de se connecter : " + error.message);
+                return;
+            }
 
-        alert("Connexion de démonstration réussie ! Bienvenue 🌤️");
+            // Récupérer le pseudonyme enregistré dans le profil.
+            const { data: profile } = await window.supabaseClient
+                .from("profiles")
+                .select("pseudo")
+                .eq("id", data.user.id)
+                .maybeSingle();
 
-        window.location.href = "choix-espace.html";
+            const pseudo =
+                profile?.pseudo ||
+                data.user.user_metadata?.pseudo ||
+                email.split("@")[0];
+
+            // Conserver ces informations pour les anciennes pages
+            // qui les utilisent encore. Aucun mot de passe n'est stocké.
+            sessionStorage.setItem(
+                "meteoDemoUser",
+                JSON.stringify({
+                    email: email,
+                    pseudo: pseudo
+                })
+            );
+
+            alert("Connexion réussie ! Bienvenue " + pseudo + " 🌤️");
+
+            window.location.href = "choix-espace.html";
+
+        } catch (error) {
+            console.error(error);
+            alert("Une erreur inattendue est survenue pendant la connexion.");
+        }
     });
 }

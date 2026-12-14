@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rejoindre un groupe - La météo du cœur</title>
+    <title>Mes groupes - La météo du cœur</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/rejoindre-groupe.css">
 </head>
@@ -22,14 +22,28 @@
             <p class="join-group-eyebrow">Un espace à partager</p>
             <h1>Retrouvons-nous au même endroit.</h1>
             <p>
-                Saisis le code d'invitation qui t'a été communiqué
-                pour découvrir le groupe et demander à le rejoindre.
+                Retrouve tes groupes ou rejoins un nouvel espace
+                grâce à un code d'invitation.
             </p>
         </section>
 
+        <!-- GROUPES DEJA REJOINTS -->
+        <section class="my-groups-section">
+            <h2>Mes groupes : </h2>
+
+            <div id="my-groups-list">
+                <p id="groups-loading">Chargement de tes groupes...</p>
+            </div>
+        </section>
+
+        <!-- REJOINDRE UN NOUVEAU GROUPE -->
         <section class="join-group-form-section">
+
+            <h2>Rejoindre un nouveau groupe</h2>
+
             <form id="join-group-form">
                 <label for="invite-code">Code d'invitation</label>
+
                 <input
                     type="text"
                     id="invite-code"
@@ -40,7 +54,6 @@
 
                 <button type="submit">Découvrir le groupe</button>
             </form>
-
 
             <div id="group-preview" class="group-preview" hidden>
                 <p class="preview-eyebrow">Groupe trouvé</p>
@@ -64,6 +77,8 @@
 
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
     <script src="js/rejoindre-groupe.js"></script>
 
 </body>

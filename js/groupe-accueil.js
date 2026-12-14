@@ -3,12 +3,54 @@
    Le mentor collectif fonctionne localement avec des réponses préparées.
 */
 document.addEventListener("DOMContentLoaded", () => {
-  const API_BASE = window.GROUP_API_BASE || "";
-  const GROUP_ID = window.GROUP_ID || "demo-group";
-  const storageKey = "meteoDuCoeur.groupHome.v2";
+
+  const client = window.supabaseClient;
+
+async function verifierConnexion() {
+    const { data, error } = await client.auth.getUser();
+
+    if (error || !data.user) {
+        window.location.href = "connexion.html";
+        return false;
+    }
+
+    return true;
+}
+
+verifierConnexion();
+verifierConnexion();
+
+window.addEventListener("pageshow", () => {
+    verifierConnexion();
+});
+
   const $ = (selector) => document.querySelector(selector);
 
-  // Afficher les informations du groupe sélectionné
+  // Déconnexion Supabase
+const logoutButton = $("#logout-button");
+
+if (logoutButton) {
+    logoutButton.addEventListener("click", async () => {
+        logoutButton.disabled = true;
+        logoutButton.textContent = "Déconnexion...";
+
+        const client = window.supabaseClient;
+        const { error } = await client.auth.signOut();
+
+        if (error) {
+            console.error("Erreur de déconnexion :", error);
+            alert("Impossible de se déconnecter. Réessaie.");
+            logoutButton.disabled = false;
+            logoutButton.textContent = "Déconnexion";
+            return;
+        }
+
+        sessionStorage.removeItem("meteoSelectedGroup");
+        window.location.href = "connexion.html";
+    });
+}
+
+  // Afficher les informations du groupe sélectionné depuis Supabase
 let selectedGroup = null;
 
 try {
@@ -19,33 +61,84 @@ try {
     selectedGroup = null;
 }
 
-if (selectedGroup) {
-    const groupName = document.getElementById("gh-group-name");
-    const groupDescription = document.getElementById("gh-group-description");
+async function loadSelectedGroup() {
+    const client = window.supabaseClient;
 
-    if (groupName) {
-        groupName.textContent = selectedGroup.name;
+    const memberCount = document.getElementById("gh-member-count");
+    const avatarStack = document.getElementById("gh-avatar-stack");
+
+    if (!client) {
+        if (memberCount) {
+            memberCount.textContent = "Connexion indisponible";
+        }
+        return;
     }
 
-    if (groupDescription) {
-        groupDescription.textContent = selectedGroup.description;
-    }
+    try {
+        // Vérifier la connexion
+        const { data: userData, error: userError } =
+            await client.auth.getUser();
 
-    // Afficher les membres du groupe
-const members = Array.isArray(selectedGroup.members)
-    ? selectedGroup.members
-    : [];
+        if (userError || !userData.user) {
+            window.location.href = "connexion.html";
+            return;
+        }
 
-const memberCount = document.getElementById("gh-member-count");
-const avatarStack = document.getElementById("gh-avatar-stack");
+        if (!selectedGroup || !selectedGroup.id) {
+            if (memberCount) {
+                memberCount.textContent = "Aucun groupe sélectionné";
+            }
+            return;
+        }
 
-if (memberCount) {
-    memberCount.textContent =
-        members.length + (members.length > 1 ? " membres" : " membre");
+        // Récupérer les informations actualisées du groupe
+        const { data: group, error: groupError } = await client
+            .from("groups")
+            .select("id, name, description, max_members")
+            .eq("id", selectedGroup.id)
+            .single();
+
+        if (groupError) throw groupError;
+
+        // Récupérer tous les membres grâce à la fonction SQL sécurisée
+        const { data: members, error: membersError } = await client
+            .rpc("get_group_members", {
+                p_group_id: selectedGroup.id
+            });
+
+        if (membersError) throw membersError;
+
+        // Mettre à jour le groupe sélectionné
+        selectedGroup = {
+            ...selectedGroup,
+            ...group,
+            members: members || []
+        };
+
+        // Signaler que les membres du groupe sont chargés
+document.dispatchEvent(
+    new CustomEvent("membres-groupe-charges", {
+        detail: { userId: userData.user.id }
+    })
+);
+
+
+// Actualiser les informations de la discussion collective
+const chatGroupName = document.getElementById("gh-chat-group-name");
+const chatMemberSummary = document.getElementById("gh-chat-member-summary");
+const chatMembers = document.getElementById("gh-chat-members");
+
+if (chatGroupName) {
+    chatGroupName.textContent = group.name;
 }
 
-if (avatarStack) {
-    avatarStack.innerHTML = "";
+if (chatMemberSummary) {
+    chatMemberSummary.textContent =
+        `Une conversation commune pour ${members.length} membre${members.length > 1 ? "s" : ""}.`;
+}
+
+if (chatMembers) {
+    chatMembers.replaceChildren();
 
     const avatarColors = [
         "avatar-peach",
@@ -54,18 +147,93 @@ if (avatarStack) {
         "avatar-cream"
     ];
 
-    members.slice(0, 4).forEach((pseudo, index) => {
-        const avatar = document.createElement("span");
+    members.forEach((member, index) => {
+        const container = document.createElement("div");
+        container.className = "gh-chat-member";
 
+        const avatar = document.createElement("span");
         avatar.className =
             "gh-avatar " + avatarColors[index % avatarColors.length];
 
-        avatar.textContent = pseudo.charAt(0).toUpperCase();
+        const name = member.display_name || member.pseudo || "Membre";
+        avatar.textContent = name.charAt(0).toUpperCase();
 
-        avatarStack.appendChild(avatar);
+        const information = document.createElement("span");
+
+        const strong = document.createElement("strong");
+        strong.textContent = name;
+
+        const role = document.createElement("small");
+        role.textContent =
+            member.role === "owner" ? "Créateur du groupe" : "Membre";
+
+        information.append(strong, role);
+        container.append(avatar, information);
+        chatMembers.appendChild(container);
     });
 }
+
+
+        sessionStorage.setItem(
+            "meteoSelectedGroup",
+            JSON.stringify(selectedGroup)
+        );
+
+        // Afficher le nom et la description
+        document.getElementById("gh-group-name").textContent =
+            group.name;
+
+        document.getElementById("gh-group-description").textContent =
+            group.description || "Un espace à partager.";
+
+        // Afficher le nombre de membres
+        const currentCount = members.length;
+        const maxMembers = group.max_members || 5;
+
+        if (memberCount) {
+            memberCount.textContent =
+                `${currentCount} / ${maxMembers} membres`;
+        }
+
+        // Afficher les avatars
+        if (avatarStack) {
+            avatarStack.replaceChildren();
+
+            const avatarColors = [
+                "avatar-peach",
+                "avatar-lilac",
+                "avatar-sage",
+                "avatar-cream"
+            ];
+
+            members.slice(0, 4).forEach((member, index) => {
+                const avatar = document.createElement("span");
+
+                avatar.className =
+                    "gh-avatar " +
+                    avatarColors[index % avatarColors.length];
+
+                const displayName =
+                    member.display_name || member.pseudo || "?";
+
+                avatar.textContent =
+                    displayName.charAt(0).toUpperCase();
+
+                avatarStack.appendChild(avatar);
+            });
+        }
+
+    } catch (error) {
+        console.error("Erreur lors du chargement du groupe :", error);
+
+        if (memberCount) {
+            memberCount.textContent =
+                "Impossible de charger les membres.";
+        }
+    }
 }
+
+loadSelectedGroup();
 
   // Navigation par vues : une section visible à la fois.
   function showView(name) {
@@ -245,7 +413,8 @@ if (avatarStack) {
   const exerciseList = $("#exercise-list");
   let currentExercise = "";
 
-  function openExercise(id) {
+
+  async function openExercise(id) {
     const item = groupExercises[id];
     if (!item) return;
 
@@ -269,21 +438,42 @@ if (avatarStack) {
     fillList("#exercise-steps", item.steps);
     fillList("#exercise-prompts", item.prompts);
 
-    const notes = readExerciseNotes();
-    $("#exercise-notes").value = notes[id] || "";
-    $("#exercise-save-status").textContent = "Les notes restent locales à cet appareil.";
+    $("#exercise-notes").value = "";
+    $("#exercise-save-status").textContent = "Chargement de tes notes...";
 
     exerciseList.hidden = true;
     $(".gh-exercise-guidance").hidden = true;
     exerciseDetail.hidden = false;
     exerciseDetail.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
 
-  function readExerciseNotes() {
     try {
-      return JSON.parse(localStorage.getItem(`${storageKey}.exerciseNotes`)) || {};
-    } catch (_) {
-      return {};
+      if (!selectedGroup?.id) {
+        throw new Error("Ton groupe est encore en cours de chargement.");
+      }
+
+      const { data: userData, error: userError } = await client.auth.getUser();
+
+      if (userError) throw userError;
+      if (!userData.user) throw new Error("Tu dois être connecté.");
+
+      const { data, error } = await client
+        .from("group_exercise_notes")
+        .select("note")
+        .eq("group_id", selectedGroup.id)
+        .eq("user_id", userData.user.id)
+        .eq("exercise_id", id)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      $("#exercise-notes").value = data?.note || "";
+      $("#exercise-save-status").textContent = data
+        ? "Ta dernière note a été chargée. ♡"
+        : "Tu n'as pas encore enregistré de note pour cet exercice.";
+    } catch (error) {
+      console.error("Erreur de chargement des notes :", error);
+      $("#exercise-save-status").textContent =
+        error.message || "Impossible de charger tes notes.";
     }
   }
 
@@ -297,341 +487,596 @@ if (avatarStack) {
     $(".gh-exercise-guidance").hidden = false;
   });
 
-  $("#exercise-save").addEventListener("click", () => {
-    const notes = readExerciseNotes();
-    notes[currentExercise] = $("#exercise-notes").value.trim();
+  $("#exercise-save").addEventListener("click", async () => {
+    const saveButton = $("#exercise-save");
+    const status = $("#exercise-save-status");
 
-    try {
-      localStorage.setItem(`${storageKey}.exerciseNotes`, JSON.stringify(notes));
-      $("#exercise-save-status").textContent = "Notes enregistrées sur cet appareil. ♡";
-    } catch (_) {
-      $("#exercise-save-status").textContent = "Impossible d’enregistrer les notes sur cet appareil.";
-    }
-  });
+    if (!currentExercise) return;
 
-  function readLocal() {
-    try {
-      return JSON.parse(localStorage.getItem(storageKey)) || { mood: null, messages: [] };
-    } catch (_) {
-      return { mood: null, messages: [] };
-    }
-  }
-
-  function saveLocal(data) {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(data));
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
-
-  // Météo émotionnelle : enregistrement local tant qu'une API n'est pas branchée.
-  let selectedMood = "";
-
-  document.querySelectorAll(".gh-mood-option").forEach((button) => {
-    button.addEventListener("click", () => {
-      selectedMood = button.dataset.mood;
-      document.querySelectorAll(".gh-mood-option").forEach((item) => {
-        item.setAttribute("aria-pressed", String(item === button));
-      });
-    });
-  });
-
-  $("#mood-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const feedback = $("#mood-feedback");
-
-    if (!selectedMood) {
-      feedback.textContent = "Choisis une météo avant de la déposer.";
+    if (!selectedGroup?.id) {
+      status.textContent = "Ton groupe n'est pas encore chargé.";
       return;
     }
 
-    const data = readLocal();
-    data.mood = {
-      label: selectedMood,
-      note: $("#mood-note").value.trim(),
-      date: new Date().toISOString()
-    };
+    saveButton.disabled = true;
+    status.textContent = "Enregistrement en cours...";
 
-    feedback.textContent = saveLocal(data)
-      ? "Ta météo a été enregistrée sur cet appareil. ♡"
-      : "Impossible d’enregistrer la météo.";
+    try {
+      const { data: userData, error: userError } = await client.auth.getUser();
 
-    if (feedback.textContent.includes("enregistrée")) {
-      $("#mood-note").value = "";
+      if (userError) throw userError;
+      if (!userData.user) throw new Error("Tu dois être connecté.");
+
+      const { error } = await client
+        .from("group_exercise_notes")
+        .upsert({
+          group_id: selectedGroup.id,
+          user_id: userData.user.id,
+          exercise_id: currentExercise,
+          note: $("#exercise-notes").value.trim(),
+          updated_at: new Date().toISOString()
+        }, {
+          onConflict: "group_id,user_id,exercise_id"
+        });
+
+      if (error) throw error;
+
+      status.textContent = "Tes notes ont bien été enregistrées dans ton espace personnel. ♡";
+    } catch (error) {
+      console.error("Erreur d'enregistrement des notes :", error);
+      status.textContent = error.message || "Impossible d'enregistrer les notes.";
+    } finally {
+      saveButton.disabled = false;
     }
   });
 
-  // Discussion : si GROUP_API_BASE est défini, le navigateur utilise les routes API.
+
+
+// Météo émotionnelle : enregistrement dans Supabase.
+let selectedMood = "";
+
+document.querySelectorAll(".gh-mood-option").forEach((button) => {
+  button.addEventListener("click", () => {
+    selectedMood = button.dataset.mood;
+
+    document.querySelectorAll(".gh-mood-option").forEach((item) => {
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+  });
+});
+
+$("#mood-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const feedback = $("#mood-feedback");
+  const moodNote = $("#mood-note");
+  const submitButton = $("#mood-form").querySelector('button[type="submit"]');
+
+  if (!selectedMood) {
+    feedback.textContent = "Choisis une météo avant de la déposer.";
+    return;
+  }
+
+  if (!selectedGroup?.id) {
+    feedback.textContent = "Ton groupe est encore en cours de chargement. Réessaie dans un instant.";
+    return;
+  }
+
+  if (submitButton) submitButton.disabled = true;
+
+  try {
+    const { data: userData, error: userError } = await client.auth.getUser();
+
+    if (userError) throw userError;
+    if (!userData.user) throw new Error("Tu dois être connecté.");
+
+    const { error } = await client
+      .from("group_moods")
+      .upsert({
+        group_id: selectedGroup.id,
+        user_id: userData.user.id,
+        mood_label: selectedMood,
+        note: moodNote.value.trim(),
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: "group_id,user_id"
+      });
+
+    if (error) throw error;
+
+    feedback.textContent = "Ta météo a bien été enregistrée dans ton espace personnel. ♡";
+    moodNote.value = "";
+
+  } catch (error) {
+    console.error("Erreur d'enregistrement de la météo :", error);
+    feedback.textContent = error.message || "Impossible d'enregistrer ta météo.";
+  } finally {
+    if (submitButton) submitButton.disabled = false;
+  }
+});
+
+
+  // Charger la dernière météo enregistrée dans Supabase.
+  async function loadSavedMood() {
+    if (!selectedGroup?.id) return;
+
+    try {
+      const { data: userData, error: userError } = await client.auth.getUser();
+
+      if (userError) throw userError;
+      if (!userData.user) return;
+
+      const { data, error } = await client
+        .from("group_moods")
+        .select("mood_label, note")
+        .eq("group_id", selectedGroup.id)
+        .eq("user_id", userData.user.id)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (data) {
+        selectedMood = data.mood_label;
+        $("#mood-note").value = data.note || "";
+
+        document.querySelectorAll(".gh-mood-option").forEach((button) => {
+          button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.mood === selectedMood)
+          );
+        });
+
+        $("#mood-feedback").textContent =
+          "Ta dernière météo a été chargée. ♡";
+      }
+    } catch (error) {
+      console.error("Erreur de chargement de la météo :", error);
+    }
+  }
+
+  // Charger la météo lorsque les informations du groupe sont disponibles.
+  document.addEventListener("membres-groupe-charges", loadSavedMood);
+
+  // Vérifier si le groupe est déjà chargé.
+  if (selectedGroup?.id) {
+    loadSavedMood();
+  }
+
+
+
+  // =========================================
+  // DISCUSSION COLLECTIVE AVEC SUPABASE
+  // =========================================
+
   const messagesEl = $("#chat-messages");
   const chatStatus = $("#chat-status");
   const chatFeedback = $("#chat-feedback");
+  const chatForm = $("#chat-form");
+  const chatInput = $("#chat-input");
 
-  function addChatMessage(message, own = false) {
+
+  let currentUserId = null;
+  let isSendingMessage = false;
+
+  // Afficher un message
+  function addChatMessage(message) {
     const article = document.createElement("article");
-    article.className = `gh-chat-bubble${own ? " own" : ""}`;
+
+    const own = message.user_id === currentUserId;
+    article.className = `gh-chat-bubble${own ? " own" : " received"}`;
 
     const author = document.createElement("strong");
-    author.textContent = message.author || (own ? "Moi" : "Membre");
+    author.textContent = message.author_name || "Membre";
 
     const body = document.createElement("p");
-    body.textContent = message.text || "";
+    body.textContent = message.content || "";
 
     const time = document.createElement("small");
-    time.textContent = message.createdAt
-      ? new Date(message.createdAt).toLocaleTimeString("fr-FR", {
+    time.textContent = message.created_at
+      ? new Date(message.created_at).toLocaleTimeString("fr-FR", {
           hour: "2-digit",
           minute: "2-digit"
         })
-      : "À l’instant";
+      : "";
 
     article.append(author, body, time);
-    messagesEl.append(article);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
+    messagesEl.appendChild(article);
   }
 
-  function localMessages() {
-    return readLocal().messages || [];
-  }
-
-  function renderLocalMessages() {
-    messagesEl.querySelectorAll(".gh-chat-bubble.local").forEach((node) => node.remove());
-
-    localMessages().forEach((message) => {
-      addChatMessage(message, message.author === "Moi");
-      messagesEl.lastElementChild.classList.add("local");
-    });
-  }
-
+  // Charger les messages du groupe
   async function loadMessages() {
-    if (!API_BASE) {
-      renderLocalMessages();
+    if (!client || !selectedGroup || !selectedGroup.id) {
+      chatStatus.textContent = "Groupe indisponible";
       return;
     }
 
     try {
-      const response = await fetch(
-        `${API_BASE}/groups/${encodeURIComponent(GROUP_ID)}/messages`,
-        { credentials: "include" }
-      );
+      const { data, error } = await client
+        .from("group_messages")
+        .select("id, group_id, user_id, author_name, content, created_at")
+        .eq("group_id", selectedGroup.id)
+        .order("created_at", { ascending: true });
 
-      if (!response.ok) throw new Error("Chargement indisponible");
+      if (error) throw error;
 
-      const data = await response.json();
-      messagesEl.querySelectorAll(".gh-chat-bubble").forEach((node) => node.remove());
-      (data.messages || []).forEach((message) => addChatMessage(message, message.isMine));
+      messagesEl.replaceChildren();
+
+      if (!data || data.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "gh-private-empty";
+        empty.textContent = "Aucun message pour le moment. Lance la conversation ! ♡";
+        messagesEl.appendChild(empty);
+      } else {
+        data.forEach((message) => addChatMessage(message));
+      }
+
+      messagesEl.scrollTop = messagesEl.scrollHeight;
 
       chatStatus.textContent = "Conversation synchronisée";
-      chatFeedback.textContent = "Les messages sont chargés depuis le serveur du groupe.";
-    } catch (_) {
-      chatStatus.textContent = "Serveur indisponible";
-      chatFeedback.textContent = "Impossible de joindre le serveur. Vérifie la connexion ou réessaie plus tard.";
+      chatFeedback.textContent = "Les messages sont partagés entre les membres du groupe.";
+    } catch (error) {
+      console.error("Erreur de chargement des messages :", error);
+      chatStatus.textContent = "Erreur de synchronisation";
+      chatFeedback.textContent = "Impossible de charger les messages.";
     }
   }
 
-  $("#chat-form").addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const input = $("#chat-input");
-    const text = input.value.trim();
-
-    if (!text) return;
-
-    if (API_BASE) {
-      try {
-        const response = await fetch(
-          `${API_BASE}/groups/${encodeURIComponent(GROUP_ID)}/messages`,
-          {
-            method: "POST",
-            credentials: "include",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text })
-          }
-        );
-
-        if (!response.ok) throw new Error("Envoi impossible");
-
-        const result = await response.json();
-        addChatMessage(
-          result.message || { author: "Moi", text, createdAt: new Date().toISOString() },
-          true
-        );
-        input.value = "";
-      } catch (_) {
-        chatFeedback.textContent = "Le message n’a pas pu être envoyé au serveur.";
-      }
-    } else {
-      const data = readLocal();
-      data.messages = data.messages || [];
-      data.messages.push({
-        author: "Moi",
-        text,
-        createdAt: new Date().toISOString()
-      });
-
-      if (saveLocal(data)) {
-        addChatMessage(data.messages[data.messages.length - 1], true);
-        messagesEl.lastElementChild.classList.add("local");
-        input.value = "";
-      }
-
-      chatFeedback.textContent = "Message enregistré uniquement sur cet appareil (mode démonstration).";
-    }
-  });
-
-  loadMessages();
-
-  if (API_BASE) {
-    window.setInterval(loadMessages, 8000);
-  }
-
-
-  // =========================================
-  // DISCUSSIONS PRIVÉES
-  // =========================================
-
-  const privateStorageKey = `meteoDuCoeur.privateMessages.${GROUP_ID}.v1`;
-
-  const privateContacts = document.querySelectorAll("[data-private-contact]");
-  const privateMessagesEl = $("#private-chat-messages");
-  const privateChatName = $("#private-chat-name");
-  const privateChatStatus = $("#private-chat-status");
-  const privateChatForm = $("#private-chat-form");
-  const privateChatInput = $("#private-chat-input");
-  const privateChatFeedback = $("#private-chat-feedback");
-
-  let activePrivateContact = "";
-
-  function readPrivateMessages() {
-    try {
-      return JSON.parse(localStorage.getItem(privateStorageKey)) || {};
-    } catch (_) {
-      return {};
-    }
-  }
-
-  function savePrivateMessages(messages) {
-    try {
-      localStorage.setItem(privateStorageKey, JSON.stringify(messages));
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function renderPrivateMessages(contactName) {
-    if (!privateMessagesEl) return;
-
-    privateMessagesEl.replaceChildren();
-
-    const conversations = readPrivateMessages();
-    const messages = conversations[contactName] || [];
-
-    if (messages.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "gh-private-empty";
-      empty.textContent = `Pas encore de messages avec ${contactName}. Tu peux commencer la conversation ! ♡`;
-      privateMessagesEl.append(empty);
+  // Vérifier le compte connecté
+  async function initializeGroupChat() {
+    if (!client) {
+      chatStatus.textContent = "Connexion indisponible";
       return;
     }
 
-    messages.forEach((message) => {
-      const article = document.createElement("article");
-      article.className = `gh-chat-bubble${message.author === "Moi" ? " own" : ""}`;
+    try {
+      const { data, error } = await client.auth.getUser();
 
-      const author = document.createElement("strong");
-      author.textContent = message.author;
-
-      const body = document.createElement("p");
-      body.textContent = message.text;
-
-      const time = document.createElement("small");
-      time.textContent = message.createdAt
-        ? new Date(message.createdAt).toLocaleTimeString("fr-FR", {
-            hour: "2-digit",
-            minute: "2-digit"
-          })
-        : "";
-
-      article.append(author, body, time);
-      privateMessagesEl.append(article);
-    });
-
-    privateMessagesEl.scrollTop = privateMessagesEl.scrollHeight;
-  }
-
-  function selectPrivateContact(contactName) {
-    activePrivateContact = contactName;
-
-    privateContacts.forEach((button) => {
-      const selected = button.dataset.privateContact === contactName;
-
-      button.classList.toggle("is-selected", selected);
-      button.setAttribute("aria-pressed", String(selected));
-    });
-
-    privateChatName.textContent = contactName;
-    privateChatStatus.textContent = "Conversation privée";
-
-    privateChatFeedback.textContent =
-      "Démonstration : les messages restent enregistrés sur cet appareil.";
-
-    renderPrivateMessages(contactName);
-  }
-
-  // Sélection d'un membre
-  privateContacts.forEach((button) => {
-    button.addEventListener("click", () => {
-      selectPrivateContact(button.dataset.privateContact);
-    });
-  });
-
-  // Envoi d'un message privé
-  if (privateChatForm) {
-    privateChatForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      const messageText = privateChatInput.value.trim();
-
-      if (!messageText) return;
-
-      if (!activePrivateContact) {
-        privateChatFeedback.textContent =
-          "Choisis d'abord un membre pour commencer une conversation.";
+      if (error || !data.user) {
+        window.location.href = "connexion.html";
         return;
       }
 
-      const conversations = readPrivateMessages();
+      currentUserId = data.user.id;
 
-      if (!conversations[activePrivateContact]) {
-        conversations[activePrivateContact] = [];
+      if (!selectedGroup || !selectedGroup.id) {
+        chatStatus.textContent = "Aucun groupe sélectionné";
+        return;
       }
 
-      conversations[activePrivateContact].push({
-        author: "Moi",
-        text: messageText,
-        createdAt: new Date().toISOString()
-      });
+      await loadMessages();
 
-      if (savePrivateMessages(conversations)) {
-        privateChatInput.value = "";
-        renderPrivateMessages(activePrivateContact);
+      // Actualiser les messages toutes les 5 secondes
+      window.setInterval(loadMessages, 5000);
 
-        privateChatFeedback.textContent =
-          "Ton message a été enregistré sur cet appareil. ♡";
-      } else {
-        privateChatFeedback.textContent =
-          "Impossible d'enregistrer le message sur cet appareil.";
+    } catch (error) {
+      console.error("Erreur d'initialisation de la discussion :", error);
+      chatStatus.textContent = "Connexion impossible";
+    }
+  }
+
+  // Envoyer un message
+  if (chatForm) {
+    chatForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (isSendingMessage) return;
+
+      const messageText = chatInput.value.trim();
+
+      if (!messageText) return;
+
+      if (messageText.length > 2000) {
+        chatFeedback.textContent = "Le message est trop long.";
+        return;
+      }
+
+      isSendingMessage = true;
+
+      const sendButton = chatForm.querySelector('button[type="submit"]');
+      if (sendButton) sendButton.disabled = true;
+
+      try {
+        const { error } = await client.rpc("send_group_message", {
+          p_group_id: selectedGroup.id,
+          p_message: messageText
+        });
+
+        if (error) throw error;
+
+        chatInput.value = "";
+        chatFeedback.textContent = "Message envoyé ! ♡";
+
+        await loadMessages();
+
+      } catch (error) {
+        console.error("Erreur d'envoi du message :", error);
+        chatFeedback.textContent =
+          error.message || "Impossible d'envoyer le message.";
+      } finally {
+        isSendingMessage = false;
+        if (sendButton) sendButton.disabled = false;
       }
     });
   }
 
-  // Ouverture automatique de la première conversation
-  if (privateContacts.length > 0) {
-    selectPrivateContact(privateContacts[0].dataset.privateContact);
-  }
+  initializeGroupChat();
+
+
+// =========================================
+// DISCUSSIONS PRIVÉES - SUPABASE
+// =========================================
+
+const privateContactsList = $("#private-contacts-list");
+const privateMessagesEl = $("#private-chat-messages");
+const privateChatName = $("#private-chat-name");
+const privateChatStatus = $("#private-chat-status");
+const privateChatForm = $("#private-chat-form");
+const privateChatInput = $("#private-chat-input");
+const privateChatFeedback = $("#private-chat-feedback");
+
+let privateCurrentUserId = null;
+let activePrivateContact = null;
+let privateMessagesTimer = null;
+let isSendingPrivateMessage = false;
+
+// Afficher les membres du groupe
+function renderPrivateContacts(userId) {
+    privateCurrentUserId = userId;
+
+    if (!privateContactsList || !selectedGroup) return;
+
+    privateContactsList.replaceChildren();
+
+    const members = (selectedGroup.members || []).filter(
+        (member) => member.user_id !== userId
+    );
+
+    if (members.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "gh-private-empty";
+        empty.textContent = "Aucun autre membre dans ce groupe pour le moment.";
+        privateContactsList.appendChild(empty);
+        return;
+    }
+
+    const avatarColors = [
+        "avatar-peach",
+        "avatar-lilac",
+        "avatar-sage",
+        "avatar-cream"
+    ];
+
+    members.forEach((member, index) => {
+        const name = member.display_name || member.pseudo || "Membre";
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "gh-private-contact";
+        button.dataset.privateContact = member.user_id;
+        button.setAttribute("aria-pressed", "false");
+
+        const avatar = document.createElement("span");
+        avatar.className =
+            "gh-avatar " + avatarColors[index % avatarColors.length];
+        avatar.textContent = name.charAt(0).toUpperCase();
+
+        const information = document.createElement("span");
+
+        const strong = document.createElement("strong");
+        strong.textContent = name;
+
+        const status = document.createElement("small");
+        status.textContent = "Conversation privée";
+
+        information.append(strong, status);
+        button.append(avatar, information);
+
+        button.addEventListener("click", () => {
+            selectPrivateContact(member);
+        });
+
+        privateContactsList.appendChild(button);
+    });
+
+    if (privateChatName) {
+        privateChatName.textContent = "Choisis une conversation";
+    }
+
+    if (privateChatStatus) {
+        privateChatStatus.textContent = "Messages privés";
+    }
+
+    if (privateMessagesEl) {
+        privateMessagesEl.replaceChildren();
+
+        const empty = document.createElement("p");
+        empty.className = "gh-private-empty";
+        empty.textContent = "Choisis un membre pour commencer une conversation.";
+        privateMessagesEl.appendChild(empty);
+    }
+}
+
+// Attendre que les membres du groupe soient chargés
+document.addEventListener("membres-groupe-charges", (event) => {
+    renderPrivateContacts(event.detail.userId);
+});
+
+// Sélectionner un membre
+function selectPrivateContact(member) {
+    activePrivateContact = member;
+
+    if (privateMessagesTimer) {
+        clearInterval(privateMessagesTimer);
+        privateMessagesTimer = null;
+    }
+
+    const name = member.display_name || member.pseudo || "Membre";
+
+    document.querySelectorAll("[data-private-contact]").forEach((button) => {
+        const selected = button.dataset.privateContact === member.user_id;
+
+        button.classList.toggle("is-selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+    });
+
+    if (privateChatName) {
+        privateChatName.textContent = name;
+    }
+
+    if (privateChatStatus) {
+        privateChatStatus.textContent = "Conversation privée";
+    }
+
+    loadPrivateMessages();
+
+    privateMessagesTimer = setInterval(loadPrivateMessages, 5000);
+}
+
+// Charger les messages de la conversation
+async function loadPrivateMessages() {
+    if (!activePrivateContact || !selectedGroup || !privateCurrentUserId) {
+        return;
+    }
+
+    const contactId = activePrivateContact.user_id;
+
+    try {
+        const { data, error } = await client
+            .from("private_messages")
+            .select("id, sender_id, recipient_id, content, created_at")
+            .eq("group_id", selectedGroup.id)
+            .or(
+                `and(sender_id.eq.${privateCurrentUserId},recipient_id.eq.${contactId}),and(sender_id.eq.${contactId},recipient_id.eq.${privateCurrentUserId})`
+            )
+            .order("created_at", { ascending: true });
+
+        if (error) throw error;
+
+        // Ne pas afficher les résultats d'une ancienne conversation
+        if (
+            !activePrivateContact ||
+            activePrivateContact.user_id !== contactId
+        ) {
+            return;
+        }
+
+        privateMessagesEl.replaceChildren();
+
+        if (!data || data.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "gh-private-empty";
+            empty.textContent =
+                "Pas encore de messages avec ce membre. Tu peux commencer la conversation ! ♡";
+            privateMessagesEl.appendChild(empty);
+        } else {
+            data.forEach((message) => {
+                const own = message.sender_id === privateCurrentUserId;
+
+                const article = document.createElement("article");
+                article.className =
+                    `gh-chat-bubble${own ? " own" : ""}`;
+
+                const author = document.createElement("strong");
+                author.textContent = own
+                    ? "Moi"
+                    : (
+                        activePrivateContact.display_name ||
+                        activePrivateContact.pseudo ||
+                        "Membre"
+                    );
+
+                const body = document.createElement("p");
+                body.textContent = message.content;
+
+                const time = document.createElement("small");
+                time.textContent = new Date(
+                    message.created_at
+                ).toLocaleTimeString("fr-FR", {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+
+                article.append(author, body, time);
+                privateMessagesEl.appendChild(article);
+            });
+        }
+
+        privateMessagesEl.scrollTop = privateMessagesEl.scrollHeight;
+
+        if (privateChatFeedback) {
+            privateChatFeedback.textContent =
+                "Tes messages privés sont synchronisés avec Supabase. ♡";
+        }
+
+    } catch (error) {
+        console.error("Erreur de chargement des messages privés :", error);
+
+        if (privateChatFeedback) {
+            privateChatFeedback.textContent =
+                "Impossible de charger cette conversation.";
+        }
+    }
+}
+
+// Envoyer un message privé
+if (privateChatForm) {
+    privateChatForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const messageText = privateChatInput.value.trim();
+
+        if (!messageText || isSendingPrivateMessage) return;
+
+        if (!activePrivateContact) {
+            privateChatFeedback.textContent =
+                "Choisis d'abord un membre pour commencer une conversation.";
+            return;
+        }
+
+        if (!selectedGroup) {
+            privateChatFeedback.textContent =
+                "Aucun groupe sélectionné.";
+            return;
+        }
+
+        isSendingPrivateMessage = true;
+
+        try {
+            const { error } = await client.rpc("send_private_message", {
+                p_group_id: selectedGroup.id,
+                p_recipient_id: activePrivateContact.user_id,
+                p_message: messageText
+            });
+
+            if (error) throw error;
+
+            privateChatInput.value = "";
+
+            await loadPrivateMessages();
+
+            privateChatFeedback.textContent =
+                "Ton message a bien été envoyé. ♡";
+
+        } catch (error) {
+            console.error("Erreur d'envoi du message privé :", error);
+
+            privateChatFeedback.textContent =
+                error.message || "Impossible d'envoyer le message.";
+        } finally {
+            isSendingPrivateMessage = false;
+        }
+    });
+}
+
+// Récupérer les membres si leur chargement a déjà eu lieu
+if (selectedGroup && selectedGroup.members) {
+    client.auth.getUser().then(({ data, error }) => {
+        if (!error && data.user) {
+            renderPrivateContacts(data.user.id);
+        }
+    });
+}
+
 
   // Navigation entre les deux onglets
   document.querySelectorAll("[data-chat-tab]").forEach((tab) => {
@@ -750,58 +1195,41 @@ if (avatarStack) {
     $("#ai-status").textContent = "Assistant de démonstration actif : réponses préparées par le programme.";
   });
 
-  
-  // Profil et personnalisation de l'espace groupe.
-  const soloKey = `${storageKey}.solo`;
 
-  function readSolo() {
-    try {
-      return JSON.parse(localStorage.getItem(soloKey)) || {};
-    } catch (_) {
-      return {};
-    }
-  }
 
-  function saveSolo(patch) {
-    try {
-      localStorage.setItem(soloKey, JSON.stringify({
-        ...readSolo(),
-        ...patch
-      }));
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
 
-  // Récupérer les informations du compte de démonstration
-  function getInitialGroupProfile() {
-    const savedProfile = readSolo().profile || {};
+  // Charger le profil depuis Supabase.
+  async function getInitialGroupProfile() {
+    const { data: userData, error: userError } = await client.auth.getUser();
 
-    let demoUser = {};
+    if (userError) throw userError;
+    if (!userData.user) throw new Error("Tu dois être connecté.");
 
-    try {
-      demoUser = JSON.parse(
-        sessionStorage.getItem("meteoDemoUser")
-      ) || {};
-    } catch (error) {
-      demoUser = {};
-    }
+    const user = userData.user;
+
+    const { data, error } = await client
+      .from("profiles")
+      .select("pseudo, name, handle, bio, status, avatar_url, theme")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (error) throw error;
 
     return {
-      ...savedProfile,
-      name: savedProfile.name || demoUser.pseudo || "",
-      handle: savedProfile.handle || demoUser.pseudo || "",
-      email: savedProfile.email || demoUser.email || "",
-      bio: savedProfile.bio || "",
-      status: savedProfile.status || "Disponible"
+      name: data?.name || data?.pseudo || user.user_metadata?.pseudo || "",
+      handle: data?.handle || data?.pseudo || user.user_metadata?.pseudo || "",
+      email: user.email || "",
+      bio: data?.bio || "",
+      status: data?.status || "Disponible",
+      avatar: data?.avatar_url || "",
+      theme: data?.theme || "nature"
     };
   }
 
-  function renderSoloProfile(profile = getInitialGroupProfile()) {
+  function renderSoloProfile(profile) {
     const name = profile.name || "Mon profil";
     const handle = profile.handle || "monpseudo";
-    const initial = (profile.name || "M").trim().charAt(0).toUpperCase();
+    const initial = name.trim().charAt(0).toUpperCase() || "M";
 
     $("#solo-name").value = profile.name || "";
     $("#solo-handle").value = profile.handle || "";
@@ -827,28 +1255,75 @@ if (avatarStack) {
     }
   }
 
-  renderSoloProfile(getInitialGroupProfile());
+  // Initialiser le profil.
+  let currentSoloProfile = {};
+
+  async function initializeSoloProfile() {
+    try {
+      currentSoloProfile = await getInitialGroupProfile();
+      renderSoloProfile(currentSoloProfile);
+applySoloTheme(currentSoloProfile.theme || "nature", false);
+$("#solo-profile-status").textContent = "";
+    } catch (error) {
+      console.error("Erreur de chargement du profil :", error);
+      $("#solo-profile-status").textContent =
+        error.message || "Impossible de charger le profil.";
+    }
+  }
+
+  initializeSoloProfile();
 
 
-  $("#solo-profile-form").addEventListener("submit", (event) => {
+  // Enregistrer les modifications du profil.
+  $("#solo-profile-form").addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const profile = {
-      name: $("#solo-name").value.trim(),
-      handle: $("#solo-handle").value.trim().replace(/^@/, ""),
-      email: $("#solo-email").value.trim(),
-      bio: $("#solo-bio").value.trim(),
-      status: $("#solo-status").value,
-      avatar: readSolo().profile?.avatar || ""
-    };
+    const saveButton = $("#solo-profile-form").querySelector('button[type="submit"]');
+    if (saveButton) saveButton.disabled = true;
 
-    if (saveSolo({ profile })) {
-      renderSoloProfile(profile);
-      $("#solo-profile-status").textContent = "Profil enregistré sur cet appareil.";
-    } else {
-      $("#solo-profile-status").textContent = "Enregistrement impossible sur cet appareil.";
+    try {
+      const { data: userData, error: userError } = await client.auth.getUser();
+
+      if (userError) throw userError;
+      if (!userData.user) throw new Error("Tu dois être connecté.");
+
+      const profile = {
+        name: $("#solo-name").value.trim(),
+        handle: $("#solo-handle").value.trim().replace(/^@/, ""),
+        bio: $("#solo-bio").value.trim(),
+        status: $("#solo-status").value
+      };
+
+      const { error } = await client
+        .from("profiles")
+        .upsert({
+          id: userData.user.id,
+          pseudo: profile.name,
+          ...profile
+        }, { onConflict: "id" });
+
+      if (error) throw error;
+
+      currentSoloProfile = {
+        ...currentSoloProfile,
+        ...profile,
+        email: userData.user.email || "",
+        avatar: currentSoloProfile.avatar || ""
+      };
+
+      renderSoloProfile(currentSoloProfile);
+      $("#solo-profile-status").textContent =
+        "Profil enregistré dans ton compte. ♡";
+
+    } catch (error) {
+      console.error("Erreur d'enregistrement du profil :", error);
+      $("#solo-profile-status").textContent =
+        error.message || "Impossible d'enregistrer le profil.";
+    } finally {
+      if (saveButton) saveButton.disabled = false;
     }
   });
+
 
   // Ouvrir directement l'éditeur du profil.
   $("#solo-edit-profile").addEventListener("click", () => {
@@ -856,49 +1331,118 @@ if (avatarStack) {
     $("#solo-name").focus({ preventScroll: true });
   });
 
-  // Photo de profil stockée localement dans cette démonstration.
-  $("#solo-avatar-file").addEventListener("change", (event) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
+  // Photo de profil enregistrée dans Supabase Storage.
+  $("#solo-avatar-file").addEventListener("change", async (event) => {
+  const file = event.target.files?.[0];
+  if (!file) return;
 
-    if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 2 * 1024 * 1024) {
-      $("#solo-profile-status").textContent = "Choisis une image PNG, JPG ou WebP de 2 Mo maximum.";
-      event.target.value = "";
-      return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      const current = readSolo().profile || {};
-
-      if (saveSolo({ profile: { ...current, avatar: String(reader.result) } })) {
-        renderSoloProfile({ ...current, avatar: String(reader.result) });
-        $("#solo-profile-status").textContent = "Photo de profil enregistrée sur cet appareil.";
-      } else {
-        $("#solo-profile-status").textContent = "Impossible d’enregistrer cette photo sur cet appareil.";
-      }
-    };
-
-    reader.readAsDataURL(file);
-  });
-
-  function applySoloTheme(theme) {
-    const allowed = ["nature", "lavande", "rose", "nuit"];
-    const selected = allowed.includes(theme) ? theme : "nature";
-
-    document.body.dataset.soloTheme = selected === "nature" ? "" : selected;
-
-    document.querySelectorAll("[data-theme-choice]").forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.themeChoice === selected));
-    });
-
-    saveSolo({ theme: selected });
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 2 * 1024 * 1024) {
+    $("#solo-profile-status").textContent =
+      "Choisis une image PNG, JPG ou WebP de 2 Mo maximum.";
+    event.target.value = "";
+    return;
   }
 
+  const input = event.target;
+  input.disabled = true;
+
+  try {
+    const { data: userData, error: userError } = await client.auth.getUser();
+
+    if (userError) throw userError;
+    if (!userData.user) throw new Error("Tu dois être connecté.");
+
+    const user = userData.user;
+
+    const extension = file.type === "image/jpeg" ? "jpg" :
+      file.type === "image/png" ? "png" : "webp";
+
+    const filePath = `${user.id}/${Date.now()}.${extension}`;
+
+    const { error: uploadError } = await client.storage
+      .from("avatars")
+      .upload(filePath, file, {
+        contentType: file.type,
+        cacheControl: "3600"
+      });
+
+    if (uploadError) throw uploadError;
+
+    const { data: urlData } = client.storage
+      .from("avatars")
+      .getPublicUrl(filePath);
+
+    const avatarUrl = urlData.publicUrl;
+
+    const { error: updateError } = await client
+      .from("profiles")
+      .update({ avatar_url: avatarUrl })
+      .eq("id", user.id);
+
+    if (updateError) throw updateError;
+
+    currentSoloProfile = {
+      ...currentSoloProfile,
+      avatar: avatarUrl
+    };
+
+    renderSoloProfile(currentSoloProfile);
+
+    $("#solo-profile-status").textContent =
+      "Photo de profil enregistrée dans ton compte. ♡";
+
+  } catch (error) {
+    console.error("Erreur d'enregistrement de la photo :", error);
+    $("#solo-profile-status").textContent =
+      error.message || "Impossible d'enregistrer cette photo.";
+  } finally {
+    input.disabled = false;
+    input.value = "";
+  }
+});
+
+  async function applySoloTheme(theme, save = true) {
+  const allowed = ["nature", "lavande", "rose", "nuit"];
+  const selected = allowed.includes(theme) ? theme : "nature";
+
+  document.body.dataset.soloTheme = selected === "nature" ? "" : selected;
+
   document.querySelectorAll("[data-theme-choice]").forEach((button) => {
-    button.addEventListener("click", () => applySoloTheme(button.dataset.themeChoice));
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.themeChoice === selected)
+    );
   });
 
-  applySoloTheme(readSolo().theme || "nature");
+  if (!save) return;
+
+  try {
+    const { data: userData, error: userError } = await client.auth.getUser();
+
+    if (userError) throw userError;
+    if (!userData.user) throw new Error("Tu dois être connecté.");
+
+    const { error } = await client
+      .from("profiles")
+      .update({ theme: selected })
+      .eq("id", userData.user.id);
+
+    if (error) throw error;
+
+    currentSoloProfile.theme = selected;
+    $("#solo-profile-status").textContent = "Thème enregistré dans ton compte. ♡";
+
+  } catch (error) {
+    console.error("Erreur d'enregistrement du thème :", error);
+    $("#solo-profile-status").textContent =
+      error.message || "Impossible d'enregistrer le thème.";
+  }
+}
+
+document.querySelectorAll("[data-theme-choice]").forEach((button) => {
+  button.addEventListener("click", () => {
+    applySoloTheme(button.dataset.themeChoice);
+  });
+});
+
 });

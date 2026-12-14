@@ -10,6 +10,12 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/solo.css">
+
+    <style>
+    body {
+        visibility: hidden;
+    }
+</style>
 </head>
 
 <body class="solo-page">
@@ -23,6 +29,7 @@
         <button type="button" id="solo-nav-home" class="active">Accueil</button>
       <a href="espace-communautaire.html" id="solo-nav-community" class="solo-nav-button">Communauté</a>
         <button type="button" id="solo-nav-profile">Mon profil</button>
+        <button id="solo-logout" type="button">Déconnexion</button>
     </nav>
 </header>
 
@@ -180,6 +187,7 @@
             Accéder à l'espace Groupe
         </a>
     </div>
+</section>
 </section>
     <!-- Vue Mentor IA -->
     <section id="solo-mentor-view" class="solo-view" hidden>
@@ -1174,6 +1182,8 @@
 
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
     <script src="js/solo.js"></script>
 
 </body>
