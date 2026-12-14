@@ -2,7 +2,7 @@
 const createGroupForm = document.getElementById("create-group-form");
 
 if (createGroupForm) {
-    createGroupForm.addEventListener("submit", function (event) {
+    createGroupForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const name = document.getElementById("group-name").value.trim();
@@ -14,49 +14,71 @@ if (createGroupForm) {
             return;
         }
 
-        // Récupération des groupes déjà créés
-        let groups = {};
-
-        try {
-            groups = JSON.parse(localStorage.getItem("meteoDemoGroups")) || {};
-        } catch (error) {
-            groups = {};
+        if (!window.supabaseClient) {
+            alert("La connexion au serveur est indisponible.");
+            return;
         }
 
-        // Création d'un code d'invitation unique
-        let inviteCode;
-
-        do {
-            inviteCode = "METEO-" + Math.random()
-                .toString(36)
-                .substring(2, 6)
-                .toUpperCase();
-        } while (groups[inviteCode]);
-
-        const newGroup = {
-            name: name,
-            description: description || "Un espace pour partager et échanger ensemble.",
-            creator: pseudo,
-            inviteCode: inviteCode,
-            members: [pseudo]
-        };
-
-        groups[inviteCode] = newGroup;
-
-        localStorage.setItem("meteoDemoGroups", JSON.stringify(groups));
-
-        sessionStorage.setItem(
-            "meteoSelectedGroup",
-            JSON.stringify(newGroup)
+        const submitButton = createGroupForm.querySelector(
+            'button[type="submit"]'
         );
 
-        alert(
-            "Ton groupe a été créé ! 🎉\n\n" +
-            "Nom : " + name + "\n" +
-            "Code d'invitation : " + inviteCode +
-            "\n\nConserve ce code pour inviter d'autres personnes."
-        );
+        if (submitButton) submitButton.disabled = true;
 
-        window.location.href = "groupe-accueil.html";
+        try {
+            // Vérifier que l'utilisateur est connecté
+            const { data: userData, error: userError } =
+                await window.supabaseClient.auth.getUser();
+
+            if (userError || !userData.user) {
+                alert("Tu dois être connecté pour créer un groupe.");
+                window.location.href = "connexion.html";
+                return;
+            }
+
+            // Créer le groupe dans Supabase
+            const { data, error } = await window.supabaseClient.rpc(
+                "create_group",
+                {
+                    p_name: name,
+                    p_description: description,
+                    p_member_name: pseudo
+                }
+            );
+
+            if (error) {
+                console.error(error);
+                alert("Impossible de créer le groupe : " + error.message);
+                return;
+            }
+
+            const newGroup = Array.isArray(data) ? data[0] : data;
+
+            if (!newGroup) {
+                alert("Le groupe n'a pas pu être créé.");
+                return;
+            }
+
+            // Conserver le groupe sélectionné pour la page suivante
+            sessionStorage.setItem(
+                "meteoSelectedGroup",
+                JSON.stringify(newGroup)
+            );
+
+            alert(
+                "Ton groupe a été créé ! 🎉\n\n" +
+                "Nom : " + newGroup.name + "\n" +
+                "Code d'invitation : " + newGroup.invite_code +
+                "\n\nConserve ce code pour inviter d'autres personnes."
+            );
+
+            window.location.href = "groupe-accueil.html";
+
+        } catch (error) {
+            console.error(error);
+            alert("Une erreur inattendue est survenue.");
+        } finally {
+            if (submitButton) submitButton.disabled = false;
+        }
     });
 }

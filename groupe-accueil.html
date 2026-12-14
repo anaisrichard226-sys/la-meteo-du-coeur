@@ -12,8 +12,9 @@
 <header class="gh-header">
 <a class="gh-brand" href="index.html">La météo <em>du cœur</em></a>
 <nav aria-label="Navigation de l’espace groupe" class="gh-nav">
-<button class="gh-nav-link is-current" data-view="accueil" type="button">Accueil</button>
-<button class="gh-nav-link" data-view="profil" type="button">Mon profil</button>
+    <button class="gh-nav-link is-current" data-view="accueil" type="button">Accueil</button>
+    <button class="gh-nav-link" data-view="profil" type="button">Mon profil</button>
+    <button class="gh-nav-link" id="logout-button" type="button">Déconnexion</button>
 </nav>
 </header>
 
@@ -141,41 +142,29 @@
 
         <div class="gh-chat-layout">
 
-            <aside class="gh-chat-aside gh-panel">
-                <p class="gh-eyebrow">SALON PRIVÉ</p>
-                <h2>Les jours en couleurs</h2>
-                <p class="gh-muted">Une conversation commune pour les 4 membres.</p>
 
-                <div class="gh-chat-member">
-                    <span class="gh-avatar avatar-peach">A</span>
-                    <span><strong>Amélie</strong><small>Administratrice</small></span>
-                </div>
+<aside class="gh-chat-aside gh-panel">
+    <p class="gh-eyebrow">SALON PRIVÉ</p>
 
-                <div class="gh-chat-member">
-                    <span class="gh-avatar avatar-lilac">L</span>
-                    <span><strong>Lucas</strong><small>Membre</small></span>
-                </div>
+    <h2 id="gh-chat-group-name">Mon groupe</h2>
 
-                <div class="gh-chat-member">
-                    <span class="gh-avatar avatar-sage">S</span>
-                    <span><strong>Sarah</strong><small>Membre</small></span>
-                </div>
+    <p class="gh-muted" id="gh-chat-member-summary">
+        Chargement des membres...
+    </p>
 
-                <div class="gh-chat-member">
-                    <span class="gh-avatar avatar-cream">M</span>
-                    <span><strong>Moi</strong><small>Membre</small></span>
-                </div>
+    <div id="gh-chat-members"></div>
 
-                <button class="gh-ai-shortcut" data-view="assistant" type="button">
-                    ✧ Consulter l’assistant IA
-                </button>
-            </aside>
+    <button class="gh-ai-shortcut" data-view="assistant" type="button">
+        ✧ Consulter l’assistant IA
+    </button>
+</aside>
+
 
             <section class="gh-chat-panel gh-panel">
                 <div class="gh-chat-top">
                     <div>
                         <strong>Conversation du groupe</strong>
-                        <small id="chat-status">Mode démonstration locale</small>
+                        <small id="chat-status">Connexion à la discussion...</small>
                     </div>
                     <span class="gh-private"><span></span> Privé</span>
                 </div>
@@ -184,12 +173,6 @@
                     aria-live="polite"
                     class="gh-chat-messages"
                     id="chat-messages">
-                    <div class="gh-chat-date">Aujourd’hui</div>
-                    <article class="gh-chat-bubble received">
-                        <strong>Amélie</strong>
-                        <p>Bienvenue dans notre espace de discussion ! Vous pouvez laisser un message ici. ♡</p>
-                        <small>Exemple</small>
-                    </article>
                 </div>
 
                 <form class="gh-chat-form" id="chat-form">
@@ -204,8 +187,9 @@
                 </form>
 
                 <p class="gh-note" id="chat-feedback">
-                    Démonstration : les messages restent sur cet appareil.
-                    Pour une vraie conversation partagée, un serveur et une base de données sont nécessaires.
+                    <p class="gh-note" id="chat-feedback">
+    Les messages sont partagés avec les membres du groupe.
+</p>
                 </p>
             </section>
 
@@ -217,35 +201,16 @@
 
         <div class="gh-private-chat-layout">
 
-            <aside class="gh-private-contacts gh-panel">
-                <p class="gh-eyebrow">MES CONVERSATIONS</p>
-                <h2>Les membres</h2>
-                <p class="gh-muted">Choisis un membre pour lui écrire en privé.</p>
 
-                <button class="gh-private-contact" data-private-contact="Amélie" type="button" aria-pressed="false">
-                    <span class="gh-avatar avatar-peach">A</span>
-                    <span>
-                        <strong>Amélie</strong>
-                        <small>Administratrice</small>
-                    </span>
-                </button>
+<aside class="gh-private-contacts gh-panel">
+    <p class="gh-eyebrow">MES CONVERSATIONS</p>
+    <h2>Les membres</h2>
+    <p class="gh-muted">Choisis un membre pour lui écrire en privé.</p>
 
-                <button class="gh-private-contact" data-private-contact="Lucas" type="button" aria-pressed="false">
-                    <span class="gh-avatar avatar-lilac">L</span>
-                    <span>
-                        <strong>Lucas</strong>
-                        <small>Membre</small>
-                    </span>
-                </button>
-
-                <button class="gh-private-contact" data-private-contact="Sarah" type="button" aria-pressed="false">
-                    <span class="gh-avatar avatar-sage">S</span>
-                    <span>
-                        <strong>Sarah</strong>
-                        <small>Membre</small>
-                    </span>
-                </button>
-            </aside>
+    <div id="private-contacts-list">
+        <p class="gh-private-empty">Chargement des membres...</p>
+    </div>
+</aside>
 
             <section class="gh-chat-panel gh-panel">
 
@@ -285,9 +250,11 @@
                     </button>
                 </form>
 
-                <p class="gh-note" id="private-chat-feedback">
-                    Démonstration : les messages privés sont conservés sur cet appareil.
-                </p>
+
+<p class="gh-note" id="chat-feedback">
+    Les messages sont partagés avec les membres du groupe.
+</p>
+
 
             </section>
         </div>
@@ -363,6 +330,8 @@
 <p>Un espace pour accueillir toutes les météos.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
 <script src="js/groupe-accueil.js"></script>
 </body>
 </html>
