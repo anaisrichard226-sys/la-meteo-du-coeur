@@ -1688,3 +1688,179 @@ body {
     }
 }
 
+
+/* =========================================
+   NOUVEL UNIVERS - PAGE D'ACCUEIL
+========================================= */
+
+.home-page .discover {
+    padding: 100px 10%;
+    background-color: #FFFFFF;
+}
+
+.home-page .discover-heading {
+    max-width: 650px;
+    margin-bottom: 45px;
+}
+
+.home-page .discover-heading h2 {
+    color: #35483D;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(2.8rem, 4vw, 4rem);
+    font-weight: 500;
+    line-height: 1.05;
+    margin-bottom: 18px;
+}
+
+.home-page .discover-heading h2 span {
+    display: block;
+    color: #829486;
+    font-style: italic;
+}
+
+.home-page .discover-heading > p:last-child {
+    color: #657067;
+    line-height: 1.8;
+}
+
+.home-page .discover-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.home-page .discover-card {
+    min-height: 340px;
+    padding: 30px;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.home-page .mood-preview {
+    background-color: #E9DDF0;
+    color: #35483D;
+}
+
+.home-page .pet-preview {
+    background-color: #DCE6DC;
+    color: #35483D;
+    align-items: center;
+    text-align: center;
+}
+
+.home-page .moments-preview {
+    background-color: #F7E9E5;
+    color: #35483D;
+}
+
+.home-page .discover-icon {
+    font-size: 1.7rem;
+    margin-bottom: 22px;
+}
+
+.home-page .discover-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    margin-bottom: 16px;
+}
+
+.home-page .discover-card h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.home-page .mood-bubbles {
+    display: flex;
+    gap: 10px;
+    margin: 8px 0 18px;
+    flex-wrap: wrap;
+}
+
+.home-page .mood-bubbles span {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+    font-size: 1.3rem;
+}
+
+.home-page .mystery-egg {
+    width: 105px;
+    height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+    font-size: 3.5rem;
+    margin: 5px 0 20px;
+}
+
+.home-page .discover-note {
+    color: #657067;
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+.home-page .moment-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px;
+    margin: 5px 0 18px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 14px;
+}
+
+.home-page .moment-message span {
+    font-size: 1.6rem;
+}
+
+.home-page .moment-message p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 900px) {
+    .home-page .discover {
+        padding: 75px 8%;
+    }
+
+    .home-page .discover-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .home-page .moments-preview {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 550px) {
+    .home-page .discover {
+        padding: 65px 7%;
+    }
+
+    .home-page .discover-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-page .moments-preview {
+        grid-column: auto;
+    }
+
+    .home-page .discover-card {
+        min-height: 300px;
+    }
+}
