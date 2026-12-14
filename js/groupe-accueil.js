@@ -18,7 +18,6 @@ async function verifierConnexion() {
 }
 
 verifierConnexion();
-verifierConnexion();
 
 window.addEventListener("pageshow", () => {
     verifierConnexion();
@@ -1096,44 +1095,45 @@ if (selectedGroup && selectedGroup.members) {
   });
 
 
-  // Assistant collectif simulé : réponses préparées en JavaScript, sans API.
-  const aiConversation = $("#ai-conversation");
-  const aiInput = $("#ai-input");
-  const aiHistoryKey = "meteoDuCoeur.groupAssistant.v1";
+  // Assistant collectif avec Gemini
+const aiConversation = $("#ai-conversation");
+const aiInput = $("#ai-input");
+const aiStatus = $("#ai-status");
+const aiHistoryKey = "meteoDuCoeur.groupAssistant.v1";
 
-  const groupWelcome = "Bonjour ! Je peux vous aider à mieux communiquer, organiser une activité ou réfléchir ensemble à une situation. Que souhaitez-vous aborder ?";
+const groupWelcome = "Bonjour ! Je peux vous aider à mieux communiquer, organiser une activité ou réfléchir ensemble à une situation. Que souhaitez-vous aborder ?";
 
-  let groupHistory = [];
+let groupHistory = [];
 
-  try {
+try {
     groupHistory = JSON.parse(localStorage.getItem(aiHistoryKey) || "[]");
-  } catch (_) {
+} catch (_) {
     groupHistory = [];
-  }
+}
 
-  function renderGroupHistory() {
+function renderGroupHistory() {
     aiConversation.replaceChildren();
 
     const entries = groupHistory.length
-      ? groupHistory
-      : [{ text: groupWelcome, user: false }];
+        ? groupHistory
+        : [{ text: groupWelcome, user: false }];
 
     entries.forEach((entry) => {
-      const bubble = document.createElement("div");
-      bubble.className = `gh-ai-message${entry.user ? " user" : ""}`;
-      bubble.textContent = entry.text;
-      aiConversation.append(bubble);
+        const bubble = document.createElement("div");
+        bubble.className = `gh-ai-message${entry.user ? " user" : ""}`;
+        bubble.textContent = entry.text;
+        aiConversation.append(bubble);
     });
 
     aiConversation.scrollTop = aiConversation.scrollHeight;
-  }
+}
 
-  function addAiMessage(text, user = false) {
+function addAiMessage(text, user = false) {
     groupHistory.push({ text, user });
     groupHistory = groupHistory.slice(-50);
 
     try {
-      localStorage.setItem(aiHistoryKey, JSON.stringify(groupHistory));
+        localStorage.setItem(aiHistoryKey, JSON.stringify(groupHistory));
     } catch (_) {}
 
     const bubble = document.createElement("div");
@@ -1141,48 +1141,18 @@ if (selectedGroup && selectedGroup.members) {
     bubble.textContent = text;
     aiConversation.append(bubble);
     aiConversation.scrollTop = aiConversation.scrollHeight;
-  }
+}
 
-  function groupAssistantReply(message) {
-    const text = message.toLowerCase();
+renderGroupHistory();
 
-    if (/conflit|désaccord|dispute|tension|fâch/.test(text)) {
-      return "Pour aborder un désaccord, proposez un temps de parole où chacun peut expliquer son point de vue sans être interrompu. Essayez de distinguer les faits, les ressentis et les besoins. Vous pouvez ensuite chercher une solution acceptable pour les personnes concernées, sans obliger tout le monde à être d’accord.";
-    }
-
-    if (/écout|reformul|parler|discussion|communi/.test(text)) {
-      return "Vous pouvez essayer l’écoute active : une personne parle pendant deux minutes, l’autre écoute sans interrompre, puis reformule ce qu’elle a compris. La personne qui a parlé confirme ou précise. Faites ensuite l’inverse. Chacun peut passer son tour.";
-    }
-
-    if (/activité|jeu|exercice|ensemble|collectif/.test(text)) {
-      return "Voici une activité courte : chacun choisit un mot qui représente son humeur du jour et explique, s’il le souhaite, pourquoi. Les autres écoutent sans commenter ni chercher à résoudre. Terminez en choisissant une petite action collective agréable.";
-    }
-
-    if (/question|reformul|formul/.test(text)) {
-      return "Pour rendre une question plus ouverte et bienveillante, commencez par « Comment… », « Qu’est-ce qui pourrait… » ou « De quoi aurais-tu besoin… ? ». Évitez les formulations qui supposent une faute ou imposent une réponse. Chacun doit pouvoir ne pas répondre.";
-    }
-
-    if (/décision|choisir|vote|accord/.test(text)) {
-      return "Pour prendre une décision ensemble, définissez d’abord le sujet, puis laissez chacun proposer une option et expliquer ses raisons. Reformulez les points d’accord et de désaccord. Vérifiez que la décision est comprise et que personne ne se sent forcé de participer.";
-    }
-
-    if (/bienveill|respect|règle|cadre|sécur/.test(text)) {
-      return "Vous pouvez établir quelques règles communes : écouter sans interrompre, éviter les jugements, respecter la confidentialité, demander l’accord avant de partager une information et laisser à chacun le droit de passer son tour.";
-    }
-
-    return "Je peux vous proposer des pistes pour mieux vous écouter, préparer une discussion, gérer un désaccord ou imaginer une activité collective. Peux-tu préciser la situation ou ce que vous souhaitez faire ensemble ?";
-  }
-
-  renderGroupHistory();
-
-  document.querySelectorAll("[data-prompt]").forEach((button) => {
+document.querySelectorAll("[data-prompt]").forEach((button) => {
     button.addEventListener("click", () => {
-      aiInput.value = button.dataset.prompt;
-      aiInput.focus();
+        aiInput.value = button.dataset.prompt;
+        aiInput.focus();
     });
-  });
+});
 
-  $("#ai-form").addEventListener("submit", (event) => {
+$("#ai-form").addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const prompt = aiInput.value.trim();
@@ -1190,11 +1160,36 @@ if (selectedGroup && selectedGroup.members) {
 
     addAiMessage(prompt, true);
     aiInput.value = "";
-    addAiMessage(groupAssistantReply(prompt));
 
-    $("#ai-status").textContent = "Assistant de démonstration actif : réponses préparées par le programme.";
-  });
+    aiStatus.textContent = "Gemini réfléchit...";
 
+    try {
+        const { data, error } = await client.functions.invoke(
+    "gemini-assistant",
+    {
+        body: {
+            message: prompt,
+            space: "groupe",
+            history: groupHistory.slice(-21, -1)
+        }
+    }
+);
+
+        if (error) throw error;
+        if (!data?.reply) throw new Error("Réponse Gemini vide.");
+
+        addAiMessage(data.reply);
+        aiStatus.textContent = "Assistant IA actif.";
+    } catch (error) {
+        console.error("Erreur assistant Groupe :", error);
+        aiStatus.textContent = "L'assistant est momentanément indisponible.";
+        const errorBubble = document.createElement("div");
+errorBubble.className = "gh-ai-message";
+errorBubble.textContent = "Je rencontre un problème technique. Vous pouvez réessayer dans un instant.";
+aiConversation.append(errorBubble);
+aiConversation.scrollTop = aiConversation.scrollHeight;
+    }
+});
 
 
 

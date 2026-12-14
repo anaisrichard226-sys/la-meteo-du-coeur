@@ -1738,53 +1738,7 @@ function setupSoloDemoMentor() {
     mentorHistory.forEach(function (item) {
         addMessage(item.content, Boolean(item.user), false);
     });
-
-    const rules = [
-        {
-            words: [
-                "triste", "tristesse", "émotion", "ressens",
-                "ressentir", "colère", "peur", "stress", "inquiet"
-            ],
-            reply: "Pour commencer, essaie de nommer l’émotion qui se rapproche le plus de ce que tu ressens. À quel moment apparaît-elle ? Quelle intensité lui donnerais-tu de 1 à 5 ? Tu n’as pas besoin de trouver tout de suite une explication."
-        },
-        {
-            words: [
-                "respir", "calme", "angoisse", "pression", "recentrer"
-            ],
-            reply: "Si tu en as envie, pose les pieds au sol, relâche les épaules et respire doucement à ton rythme, sans forcer. Observe ensuite trois choses que tu vois autour de toi. Arrête si cela devient inconfortable."
-        },
-        {
-            words: ["aide", "parler", "confiance", "demander"],
-            reply: "Tu peux préparer une phrase simple : « J’aimerais te parler de quelque chose qui me préoccupe. Est-ce que tu aurais un moment pour m’écouter ? » Choisis une personne adulte de confiance et un moment où tu te sens suffisamment à l’aise."
-        },
-        {
-            words: [
-                "secret", "confidential", "vie privée", "donnée", "personnel"
-            ],
-            reply: "Évite de partager des informations qui permettent de t’identifier. Cet assistant est une simulation et ne remplace pas un adulte de confiance ou un professionnel. Pour une situation importante, parle à une personne qui peut réellement t’accompagner."
-        },
-        {
-            words: ["conseil", "solution", "décision", "choisir"],
-            reply: "On peut examiner la situation sans se précipiter : qu’est-ce qui s’est passé, qu’est-ce qui compte pour toi et quelles options respectent tes limites ? Tu peux aussi demander l’avis d’une personne de confiance."
-        },
-        {
-            words: ["fatigu", "dépass", "trop"],
-            reply: "Tu as le droit de faire une pause et de ne pas tout résoudre maintenant. Essaie d’identifier une seule petite chose qui pourrait rendre les prochaines minutes plus faciles, puis envisage d’en parler à quelqu’un de confiance."
-        }
-    ];
-
-    function getReply(message) {
-        const normalized = message.toLocaleLowerCase("fr");
-
-        const match = rules.find(function (rule) {
-            return rule.words.some(word => normalized.includes(word));
-        });
-
-        return match
-            ? match.reply
-            : "Je ne suis pas sûr d’avoir compris. Tu peux préciser ce que tu souhaites explorer : une émotion, une situation, un moyen de te recentrer ou une façon de demander de l’aide ?";
-    }
-
+        
     document.querySelectorAll("[data-solo-standalone-prompt]").forEach(
         function (button) {
             button.addEventListener("click", function () {
@@ -1794,7 +1748,7 @@ function setupSoloDemoMentor() {
         }
     );
 
-    form.addEventListener("submit", function (event) {
+    form.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const message = input.value.trim();
@@ -1803,12 +1757,45 @@ function setupSoloDemoMentor() {
         addMessage(message, true);
         input.value = "";
 
-        window.setTimeout(function () {
-            addMessage(getReply(message));
-        }, 250);
+        status.textContent = "Le Mentor IA prépare sa réponse...";
 
-        status.textContent =
-            "Assistant de démonstration : réponses préparées par le programme, sans IA réelle.";
+        try {
+            const { data, error } =
+                await supabaseClient.functions.invoke(
+                    "gemini-assistant",
+                    {
+                        body: {
+    message: message,
+    space: "solo",
+    history: mentorHistory
+        .slice(-21, -1)
+        .map((item) => ({
+            text: item.content,
+            user: Boolean(item.user)
+        }))
+}
+                    }
+                );
+
+            if (error) {
+                console.error("Erreur Mentor IA :", error);
+                throw new Error("Impossible de contacter le Mentor IA.");
+            }
+
+            if (!data || !data.reply) {
+                throw new Error("La réponse du Mentor IA est vide.");
+            }
+
+            addMessage(data.reply);
+
+            status.textContent = "Mentor IA connecté à Gemini.";
+
+        } catch (error) {
+            console.error(error);
+
+            status.textContent =
+                "Le Mentor IA est momentanément indisponible. Réessaie plus tard.";
+        }
     });
 }
 
